@@ -1,0 +1,191 @@
+import React from "react";
+import { FaPhone, } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
+
+
+import { FaRegEnvelope, FaRegClock } from "react-icons/fa";
+import { FiInstagram, FiLinkedin } from "react-icons/fi"; // outline brand icons
+
+const ContactPage = () => {
+
+    const handlewhtsapp = () => {
+
+        window.open("https://wa.me/919999999999", "_blank");
+
+    }
+    return (
+        <div className="min-h-screen bg-black/90 flex flex-col  px-3 lg:px-6 pt-16 pb-5">
+            {/* Subheading */}
+            <h4 className="text-base text-blue-600 ml-4 lg:ml-0 uppercase tracking-widest mb-8">
+                Contact Us
+            </h4>
+            <h2 className="hidden lg:block lg:text-6xl text-white/80 navlogo uppercase tracking-widest mb-8">
+                Let's Work Together
+            </h2>
+            <h2 className="text-4xl lg:hidden text-white/80 navlogo ml-4 uppercase tracking-widest mb-8">
+                Let's Work 
+            </h2>
+            <h2 className="text-4xl lg:hidden text-white/80 navlogo ml-4 uppercase tracking-widest mb-8">
+                Together
+            </h2>
+
+            {/* Main Section */}
+            <div className="w-full max-w-7xl flex flex-col lg:flex-row gap-12 my-10">
+                {/* Left Side: Info Boxes */}
+                <div className="w-full lg:w-1/2 flex-col flex gap-10 ">
+
+                    <div className="bg-white/2 rounded-xl shadow-lg p-2 md:p-4 lg:p-6 flex flex-col items-center  hover:shadow-2xl transition-shadow ">
+                        {/* Top circular image */}
+                        <div className="max-w-[90%]">
+                            <img
+                                src="/prof.jpg"
+                                alt="Profile"
+                                className="w-30 h-30 rounded-full mb-2 object-cover"
+                            />
+
+                            {/* Heading */}
+                            <h3 className="text-5xl font-semibold text-white mb-2 iceland">
+                                Speak With Us Now
+                            </h3>
+
+
+                            {/* Short description */}
+                            <p className="text-gray-300 text-sm mb-15">
+                                Schedule a call with our expert team to discuss your project requirements in detail. We’ll understand your goals, suggest the best solutions, and provide a clear roadmap to help you achieve results efficiently and effectively.
+                            </p>
+
+
+                            {/* CTA buttons */}
+
+
+                            <div className="flex flex-col lg:flex-row gap-5 w-full">
+                                {/* Book a Call Button */}
+                                <div className="flex flex-col lg:flex-row  lg:gap-5 gap-3 w-full">
+                                    {/* Book a Call Button */}
+                                    <button className="relative overflow-hidden group rounded-lg py-2 px-4 bg-white cursor-pointer text-black   lg:w-1/2 w-full mb-3 lg:mb-0">
+                                        {/* Sliding overlay */}
+                                        <span className="absolute inset-0 bg-blue-500 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
+
+                                        {/* Button content */}
+                                        <span className="relative text-xl flex items-center gap-2 justify-center group-hover:text-white transition-colors duration-300 iceland">
+                                            Book a Call <FaPhone />
+                                        </span>
+                                    </button>
+
+                                    {/* Chat on WhatsApp Button */}
+                                    <button onClick={handlewhtsapp} className="relative overflow-hidden group  rounded-lg py-2 px-4 bg-white cursor-pointer text-black lg:w-1/2 w-full mb-3 lg:mb-0">
+                                        <span className="absolute inset-0 bg-green-600 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
+                                        <span className="relative text-xl flex items-center gap-2 justify-center group-hover:text-white transition-colors duration-300 iceland">
+                                            Chat on WhatsApp <FaWhatsapp />
+                                        </span>
+                                    </button>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <h2 className="text-white text-2xl navlogo underline underline-offset-8">Connect With Us</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 w-full">
+                        {/* Email Card */}
+
+                        <div className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start">
+                            <FaRegEnvelope className="text-white w-10 h-10 mb-4" />
+
+                            <p className="text-gray-300">dk7641@gmail.com</p>
+                        </div>
+
+                        {/* Working Hours Card */}
+                        <div className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start">
+                            <FaRegClock className="text-white w-10 h-10 mb-4" />
+
+                            <p className="text-gray-300">Mon-Sat: 9AM - 6PM</p>
+                        </div>
+
+                        {/* Instagram Card */}
+                        <div className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start">
+                            <FiInstagram className="text-white w-10 h-10 mb-4" />
+
+                            <p className="text-gray-300">@growthforge.in</p>
+                        </div>
+
+                        {/* LinkedIn Card */}
+                        <div className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start">
+                            <FiLinkedin className="text-white w-10 h-10 mb-4" />
+
+                            <p className="text-gray-300">linkedin.com/in/yourusername</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                {/* Right Side: Contact Form */}
+                <div className="flex-1">
+                    <form className=" rounded-2xl  p-10 flex flex-col gap-10">
+                        {/* Name Input */}
+                        <div>
+                            <p className="text-[12px] lg:text-sm text-blue-300 uppercase tracking-widest  ">Fill The Form To Reach Out</p>
+                            <h2 className="text-5xl font-extrabold text-white/90 iceland ">Write Us Your Message</h2>
+                        </div>
+                        <div className="relative">
+                            <input
+                                type="text"
+                                placeholder="Your Name"
+                                className="w-full bg-transparent text-white placeholder-gray-400 py-3 focus:outline-none peer"
+                                required
+                            />
+                            {/* White underline */}
+                            <span className="absolute left-0 bottom-0 w-full h-[1px] bg-white"></span>
+                            {/* Sliding blue underline */}
+                            <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-500 transition-all duration-300 peer-focus:w-full"></span>
+                        </div>
+
+                        {/* Email Input */}
+                        <div className="relative">
+                            <input
+                                type="email"
+                                placeholder="Your Email"
+                                className="w-full bg-transparent text-white placeholder-gray-400 py-3 focus:outline-none peer"
+                                required
+                            />
+                            <span className="absolute left-0 bottom-0 w-full h-[1px] bg-white"></span>
+                            <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-500 transition-all duration-300 peer-focus:w-full"></span>
+                        </div>
+
+                        {/* Message Textarea */}
+                        <div className="relative">
+                            <textarea
+                                placeholder="Your Message"
+                                rows={6}
+                                className="w-full bg-transparent text-white placeholder-gray-400 py-3 resize-none focus:outline-none peer"
+                                required
+                            />
+                            <span className="absolute left-0 bottom-0 w-full h-[1px] bg-white"></span>
+                            <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-500 transition-all duration-300 peer-focus:w-full"></span>
+                        </div>
+
+                        {/* Submit Button */}
+                        <button type="submit" className="relative overflow-hidden group rounded-lg py-2 px-4 bg-blue-500 cursor-pointer text-white border border-black  w-full mb-3 lg:mb-0">
+                            {/* Sliding overlay */}
+                            <span className="absolute inset-0 bg-blue-800 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
+
+                            {/* Button content */}
+                            <span className="relative text-xl flex items-center gap-2 justify-center  transition-colors duration-300 iceland">
+                                Send Messsage
+                            </span>
+                        </button>
+
+                    </form>
+                </div>
+
+
+            </div>
+
+        </div>
+    );
+};
+
+export default ContactPage;
