@@ -1,156 +1,90 @@
-import { useState } from "react";
-import { FaCheckCircle } from "react-icons/fa";
-
-const categories = [
-  {
-    name: "Website\nDevelopment",
-    points: [
-      "Basic One-Page Website|₹499",
-      "Startup Landing Page|₹1,499",
-      "Small Business Website (3-5 pages)|₹4,499",
-      "E-commerce Lite (Up to 10 Products)|₹9,999",
-      "Custom Website / Enterprise|Contact for Quote",
-    ],
-  },
-  {
-    name: "Graphic\nDesign & Branding",
-    points: [
-      "Social Media Post|₹99",
-      "Flyers / Brochures|₹299",
-      "Business Card & Stationery Set|₹799",
-      "Labels & Packaging Design|₹999",
-      "Custom Illustrations / Branding Kit|Contact for Quote",
-    ],
-  },
-  {
-    name: "Digital\nMarketing",
-    points: [
-      "Email Campaign Setup|₹1,500/month",
-      "SEO Starter Plan (Small Website)|₹3,000/month",
-      "Meta Ads / Facebook Ads|₹4,500/month",
-      "Google Ads Basic Campaign|₹5,000/month",
-      "Complete Digital Marketing Package|Contact for Quote",
-    ],
-  },
-];
+import React from "react";
+import { motion } from "framer-motion";
+import { FiArrowUpRight } from "react-icons/fi";
 
 const Pricing = () => {
-  const [selected, setSelected] = useState({ category: null, point: null });
-
-  const handleSelect = (catIdx, pointIdx) => {
-    // toggle selection: unselect if same item clicked again
-    if (selected.category === catIdx && selected.point === pointIdx) {
-      setSelected({ category: null, point: null });
-    } else {
-      setSelected({ category: catIdx, point: pointIdx });
-    }
-  };
-
-  const selectedText =
-    selected.category !== null
-      ? `${categories[selected.category].points[selected.point].replace("|", " – ")}`
-      : "";
+  const tiers = [
+    { id: "SYS-01", tag: "WEB", title: "Landing Page", price: "₹1,499", detail: "Vite + Tailwind" },
+    { id: "SYS-02", tag: "WEB", title: "Business Site", price: "₹4,499", detail: "Next.js + SEO" },
+    { id: "SYS-03", tag: "WEB", title: "E-comm Store", price: "₹9,999", detail: "Payment Stack" },
+    { id: "SYS-04", tag: "ADS", title: "Meta Setup", price: "₹4,500/mo", detail: "Pixel & CAPI" },
+    { id: "SYS-05", tag: "ADS", title: "Ad Mgmt", price: "₹7,500/mo", detail: "Optimization" },
+    { id: "SYS-06", tag: "ADS", title: "Growth Funnel", price: "₹12,000/mo", detail: "Lead Gen" },
+  ];
 
   return (
-    <section className="py-24 bg-white w-full font-sans">
-      {/* Header */}
-      <div className="md:text-center pl-4 lg:px-12 mb-6">
-        <p className="font-semibold text-blue-600 mb-2 flex items-center lg:justify-center">
-          <span className="w-2 h-2 bg-blue-600 rounded-full mr-2"></span>PRICING
-        </p>
-        <h2 className="text-5xl navlogo md:text-6xl font-extrabold mb-8 mt-4 text-gray-900 leading-tight">
-          Pick the <span className="text-blue-600">Perfect </span> Plan <br /> for Your{" "}
-          <span className="text-blue-600">Business</span>
-        </h2>
-        <p className="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-6">
-          One selection at a time. Choose wisely and continue with your selection.
-        </p>
-      </div>
-
-      {/* Categories */}
-      <div className="px-4 my-20 lg:px-12 grid sm:grid-cols-1 md:grid-cols-3 gap-8">
-        {categories.map((cat, catIdx) => (
-          <div
-            key={catIdx}
-            className="flex flex-col p-2 rounded-xl bg-gray-100 border border-gray-100 shadow-2xl hover:shadow-xl transition transform min-h-[480px]"
-          >
-            {/* Category Header */}
-            <h3 className="text-3xl md:text-4xl font-bold navlogo text-gray-900 whitespace-pre-line leading-relaxed mb-6">
-              {cat.name}
-            </h3>
-
-            {/* Points */}
-            <ul className="space-y-4 mb-6 flex-1">
-              {cat.points.map((point, idx) => {
-                const isSelected = selected.category === catIdx && selected.point === idx;
-                const [title, price] = point.split("|");
-                return (
-                  <li
-                    key={idx}
-                    onClick={() => handleSelect(catIdx, idx)}
-                    className={`cursor-pointer p-3 rounded-lg transition flex items-start justify-between border text-base md:text-lg leading-snug ${
-                      isSelected
-                        ? "bg-gradient-to-r from-indigo-500 to-indigo-400 text-white font-semibold border-indigo-600 shadow-lg"
-                        : "bg-gray-50 hover:bg-indigo-50 text-gray-700 border-gray-200"
-                    }`}
-                  >
-                    <span className="flex flex-col gap-1">
-                      <span className="flex items-start gap-3">
-                        {!isSelected && (
-                          <span className="mt-1 w-3 h-3 bg-blue-500 rounded-full flex-shrink-0"></span>
-                        )}
-                        <span>{title}</span>
-                      </span>
-                      <span className={`ml-5 ${isSelected ? "text-white" : "text-gray-600"}`}>
-                        {price}
-                      </span>
-                    </span>
-                    {isSelected && <FaCheckCircle className="text-white w-5 h-5 ml-2 mt-1" />}
-                  </li>
-                );
-              })}
-            </ul>
-
-            {/* Mobile-only Continue Button */}
-            <div className="mt-4 md:hidden flex justify-center">
-              <button
-                disabled={selected.category === null}
-                className={`group relative w-full max-w-xs overflow-hidden rounded-xl font-semibold py-4 px-6 text-lg flex items-center justify-between transition duration-300 iceland ${
-                  selected.category !== null
-                    ? "bg-black text-white hover:bg-gray-900"
-                    : "bg-gray-300 text-gray-500 cursor-not-allowed"
-                }`}
-              >
-                <span className="absolute inset-0 bg-blue-600 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
-                <span className="relative z-10 transition-colors duration-300">
-                  {selected.category !== null ? `Continue: ${selectedText}` : "Choose Plan"}
-                </span>
-              </button>
-            </div>
-
-            {/* Optional Callout */}
-            <p className="text-gray-400 text-sm italic mt-auto pt-2 md:mt-0">
-              Click to select your preferred plan
-            </p>
+    <section className="bg-white py-12 px-6 lg:px-20 font-sans text-black min-h-screen flex flex-col justify-center">
+      <div className="max-w-5xl mx-auto w-full">
+        
+        {/* --- COMPACT HEADER --- */}
+        <div className="mb-10">
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-6 h-[2px] bg-[#0356C9]"></div>
+            <span className="iceland text-[10px] tracking-[0.3em] text-[#0356C9] uppercase font-bold">Standard_Rates</span>
           </div>
-        ))}
-      </div>
+          <h2 className="alegreya-sc text-3xl md:text-5xl tracking-tight uppercase leading-none font-bold">
+            Service <span className="text-slate-500">Tier</span> <span className="text-[#0356C9]">Architecture.</span>
+          </h2>
+        </div>
 
-      {/* Desktop-only Continue Button */}
-      <div className="mt-12 hidden md:flex justify-center">
-        <button
-          disabled={selected.category === null}
-          className={`group relative w-full max-w-2xl iceland overflow-hidden rounded-xl font-semibold py-4 px-8 text-lg md:text-xl flex items-center justify-between transition duration-300 cursor-pointer ${
-            selected.category !== null
-              ? "bg-black text-white hover:bg-gray-900"
-              : "bg-gray-400 text-gray-200 cursor-not-allowed"
-          }`}
-        >
-          <span className="absolute inset-0 bg-blue-600 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out"></span>
-          <span className="relative z-10 transition-colors duration-300">
-            {selected.category !== null ? `Continue: ${selectedText}` : "Choose Plan"}
-          </span>
-        </button>
+        {/* --- COMPACT CARD GRID --- */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {tiers.map((tier, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="group relative p-6 rounded-[1.5rem] bg-white border border-slate-400/10 cursor-pointer min-h-[220px] flex flex-col justify-between overflow-hidden transition-all duration-500 shadow-md hover:shadow-xl"
+            >
+              
+              {/* TOP: TAGS (Smaller) */}
+              <div className="flex justify-between items-start relative z-20">
+                <div className="flex flex-col">
+                    <span className="iceland text-[9px] text-[#0356C9] tracking-widest group-hover:text-white/80">{tier.id}</span>
+                    <span className="iceland text-[7px] text-slate-400 uppercase tracking-widest group-hover:text-white/50">{tier.tag}</span>
+                </div>
+                <div className="w-8 h-8 rounded-full border border-slate-100 bg-slate-50 flex items-center justify-center group-hover:bg-white transition-all duration-500">
+                  <FiArrowUpRight className="text-slate-400 group-hover:text-[#0356C9]" size={14} />
+                </div>
+              </div>
+
+              {/* MIDDLE: TITLES (Scalable text) */}
+              <div className="my-2 relative z-20">
+                <h3 className="alegreya-sc text-xl md:text-2xl font-bold uppercase tracking-tight text-black group-hover:text-white transition-all duration-500">
+                  {tier.title}
+                </h3>
+                <p className="iceland text-[9px] text-slate-500 tracking-widest group-hover:text-white/70 transition-all duration-500">
+                    {tier.detail}
+                </p>
+              </div>
+
+              {/* BOTTOM: PRICE (Reduced size) */}
+              <div className="flex flex-col border-t border-slate-50 pt-4 relative z-20 group-hover:border-white/10 transition-colors duration-500">
+                <div className="flex items-baseline gap-1">
+                    <span className="passero-one text-3xl text-black group-hover:text-white transition-colors">
+                        {tier.price}
+                    </span>
+                    <span className="iceland text-[9px] text-slate-400 group-hover:text-white/60 font-bold uppercase">Inr</span>
+                </div>
+              </div>
+
+              {/* BLUE HOVER LAYER */}
+              <div className="absolute inset-0 bg-[#0356C9] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[0.16, 1, 0.3, 1] z-10"></div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* --- FOOTER: MINIMAL --- */}
+        <div className="mt-10 text-center">
+            <button className="group relative overflow-hidden px-8 py-3 rounded-xl bg-white border border-slate-300 hover:border-[#0356C9] transition-all duration-500 cursor-pointer shadow-sm active:scale-95">
+                <span className="alegreya-sc relative z-20 text-sm font-bold uppercase group-hover:text-[#0356C9] transition-colors">
+                    Custom Setup
+                </span>
+                <div className="absolute inset-0 bg-slate-50 translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-10"></div>
+            </button>
+        </div>
+
       </div>
     </section>
   );

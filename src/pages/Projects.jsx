@@ -1,21 +1,15 @@
 import React, { useRef, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import p1 from "/p1.jpg";
-import p2 from "/p2.jpg";
-import p3 from "/p3.jpg";
-import p4 from "/p4.jpg";
-import p5 from "/p5.jpg";
-import p6 from "/p6.jpg";
-import p7 from "/p7.jpg";
+import { FiTrendingUp, FiCheckCircle, FiArrowUpRight, FiArrowRight } from "react-icons/fi";
 
+// Note: Ensure p1 through p7 are in your /public folder or imported correctly
 const Projects = () => {
-    const images = [p1, p2, p3, p4, p5, p6,p7];
     const scrollRef = useRef(null);
     const posRef = useRef(0);
     const animationRef = useRef(null);
     const [isPaused, setIsPaused] = useState(false);
-    const speed = 1;
+    const speed = 0.8; // Smooth agency-grade scroll speed
 
+    // Marquee Animation Logic
     useEffect(() => {
         const container = scrollRef.current;
         if (!container) return;
@@ -32,102 +26,127 @@ const Projects = () => {
         return () => cancelAnimationFrame(animationRef.current);
     }, [isPaused]);
 
-    const projectSpecs = [
-        {
-            id: "01",
-            tag: "ARCHITECTURE",
-            title: "CUSTOM BUILT",
-            desc: "We skip the templates. Every project is engineered with custom React components and Tailwind CSS for maximum performance and unique brand identity."
-        },
-        {
-            id: "02",
-            tag: "CONVERSION",
-            title: "ROI DRIVEN",
-            desc: "A beautiful site is useless if it doesn't sell. We integrate aggressive conversion tracking and optimized UI/UX to turn visitors into revenue."
-        },
-        {
-            id: "03",
-            tag: "SCALABILITY",
-            title: "META READY",
-            desc: "Our projects are built specifically to handle high-volume traffic from Meta Ad campaigns, ensuring your infrastructure never breaks during a scale-up."
-        }
+    // Agency Performance Metrics
+    const adResults = [
+        { label: "Total Ad Spend Managed", value: "₹2L+", color: "text-[#0356C9]" },
+        { label: "Leads Generated", value: "20K+", color: "text-black" },
+        { label: "Optimized Efficiency", value: "₹10", sub: "CPL", color: "text-[#0356C9]" },
     ];
 
     return (
-        <section className="bg-[#0a0a0a] text-white py-24 px-6 font-sans selection:bg-[#0356C9] overflow-hidden">
-            <div className="max-w-6xl mx-auto relative">
+        <section className="bg-white py-32 px-6 lg:px-20 overflow-hidden text-black selection:bg-[#0356C9] selection:text-white font-sans">
+            <div className="max-w-7xl mx-auto">
                 
-                {/* --- BACKGROUND SCAN LINE --- */}
-                <div className="absolute top-0 left-0 w-[1px] h-full bg-gradient-to-b from-transparent via-[#0356C9]/30 to-transparent -translate-x-10 hidden md:block" />
+                {/* --- HEADER --- */}
+                <div className="mb-24">
+                    <motion_placeholder> {/* If using framer-motion, wrap in motion.div */}
+                        <div className="flex items-center gap-3 mb-8">
+                            <span className="text-[10px] font-black tracking-[0.6em] text-[#0356C9] uppercase">Proof of Concept</span>
+                        </div>
 
-                {/* --- HEADER: TECHNICAL SPEC --- */}
-                <div className="mb-20">
-                    <div className="flex items-center gap-3 mb-6">
-                        <div className="h-[1px] w-12 bg-[#0356C9]"></div>
-                        <span className="text-[10px] font-mono tracking-[0.4em] text-[#0356C9] uppercase">PORTFOLIO.LOG</span>
-                    </div>
+                        <h1 className="text-6xl md:text-9xl font-black tracking-tighter uppercase leading-[0.8] mb-12">
+                            Case <br /> <span className="text-gray-200">Studies.</span>
+                        </h1>
 
-                    <h1 className="text-6xl md:text-8xl font-black tracking-tighter uppercase leading-[0.85]">
-                        WHAT <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/20">
-                            WE HAVE DONE.
-                        </span>
-                    </h1>
-
-                    <div className="mt-8 grid md:grid-cols-8">
-                        <p className="md:col-span-5 text-gray-500 text-sm leading-relaxed font-medium uppercase tracking-tight border-l border-[#0356C9] pl-6">
-                            Showcasing a selection of high-performance <span className="text-[#0356C9]">Digital Deployments</span>. 
-                            From custom-coded architecture to high-ROI ad campaigns, we deliver results that define market leadership.
-                        </p>
-                    </div>
+                        <div className="grid md:grid-cols-12">
+                            <p className="md:col-span-6 text-gray-500 text-lg leading-relaxed font-medium">
+                                We don't just ship code; we deliver market dominance. Explore our deployments across <span className="text-black underline underline-offset-4 decoration-[#0356C9]/30">Full-Stack Architecture</span> and <span className="text-black underline underline-offset-4 decoration-[#0356C9]/30">Performance Marketing</span>.
+                            </p>
+                        </div>
+                    </motion_placeholder>
                 </div>
 
-                {/* --- THE MOVING MARQUEE (Integrated) --- */}
-                <div className="relative mb-20 group border border-white/5 bg-white/[0.01]">
+                {/* --- CATEGORY LABEL 01: WEB INFRASTRUCTURE --- */}
+                <div className="flex items-end justify-between mb-8 border-b border-gray-100 pb-4">
+                    <h2 className="text-xl font-black   text-black alegreya-sc ">01. Digital Infrastructure</h2>
+                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Vite / Next.js / MongoDB / Node.js</span>
+                </div>
+
+                {/* --- WEB PROJECT MARQUEE --- */}
+                <div className="relative mb-32">
                     <div
                         ref={scrollRef}
-                        className="w-full flex gap-4 cursor-pointer overflow-hidden py-6"
+                        className="w-full flex gap-6 cursor-pointer overflow-hidden py-4"
                         onMouseEnter={() => setIsPaused(true)}
                         onMouseLeave={() => setIsPaused(false)}
                     >
-                        {images.concat(images).map((img, idx) => (
-                            <div
-                                key={idx}
-                                className="relative flex-shrink-0 w-[400px] md:w-[550px] aspect-video overflow-hidden border border-white/5 grayscale hover:grayscale-0 transition-all duration-700"
-                            >
-                                <img
-                                    src={img}
-                                    alt={`Project ${idx}`}
-                                    className="w-full h-full object-cover"
+                        {/* Concatenating images for seamless loop */}
+                        {[1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7].map((num, idx) => (
+                            <div key={idx} className="relative flex-shrink-0 w-[450px] aspect-[16/10] bg-gray-50 rounded-[2.5rem] overflow-hidden border border-gray-100 hover:border-[#0356C9]/30 transition-all duration-700 group shadow-sm hover:shadow-2xl hover:shadow-blue-500/5">
+                                <img 
+                                    src={`/p${num}.jpg`} 
+                                    alt={`Deployment ${num}`} 
+                                    className="w-full h-full object-cover grayscale hover:grayscale-0 scale-105 group-hover:scale-100 transition-all duration-1000" 
                                 />
-                                <div className="absolute bottom-0 left-0 bg-[#0356C9] text-[8px] font-mono px-2 py-1">
-                                    DATA_REF_{idx + 1}
+                                <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-md px-5 py-3 rounded-2xl border border-gray-100 shadow-xl opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0 flex items-center gap-3">
+                                    <span className="text-[10px] font-black uppercase tracking-tighter text-[#0356C9]">Launch Project</span>
+                                    <FiArrowUpRight className="text-[#0356C9]" />
+                                </div>
+                                <div className="absolute top-6 right-6 bg-black/10 backdrop-blur-sm text-[8px] font-mono text-white px-2 py-1 rounded">
+                                    REF_00{num}_{idx}
                                 </div>
                             </div>
                         ))}
                     </div>
                 </div>
 
-                 
+                {/* --- CATEGORY LABEL 02: PERFORMANCE LAB --- */}
+                <div className="flex items-end justify-between mb-12 border-b border-gray-100 pb-4">
+                    <h2 className="text-lg font-black  text-black alegreya-sc ">02. Performance Lab</h2>
+                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Meta Ads / Lead Gen / Growth</span>
+                </div>
 
-
-                {/* --- THE GRID: STEELED BLUEPRINT (Exactly like AboutUs) --- */}
-                <div className="grid md:grid-cols-3 border border-white/5 bg-white/[0.01] mt-10 md:mt-20">
-                    {projectSpecs.map((item, i) => (
-                        <div key={i} className="p-10 border-b md:border-b-0 md:border-r border-white/5 relative group overflow-hidden">
-                            <div className="absolute inset-0 bg-[#0356C9]/0 group-hover:bg-[#0356C9]/5 transition-colors duration-500" />
-                            <div className="relative z-10">
-                               
-                                <p className="text-[11px] text-gray-500 leading-relaxed uppercase tracking-widest font-bold">
-                                    {item.desc}
-                                </p>
-                            </div>
+                {/* --- PERFORMANCE METRICS GRID --- */}
+                <div className="grid lg:grid-cols-3 gap-6 mb-20">
+                    {adResults.map((res, i) => (
+                        <div key={i} className="p-12 bg-gray-50 rounded-[3rem] border border-gray-100 flex flex-col justify-center items-start group hover:bg-[#0356C9] transition-all duration-700">
+                            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-gray-400 mb-6 group-hover:text-white/60 transition-colors">
+                                {res.label}
+                            </span>
+                            <span className={`text-7xl font-black tracking-tighter ${res.color} group-hover:text-white transition-colors`}>
+                                {res.value} 
+                                {res.sub && <span className="text-2xl ml-2 opacity-50">{res.sub}</span>}
+                            </span>
                         </div>
                     ))}
                 </div>
 
-                {/* --- FINAL ACTION --- */}
-               
+                {/* --- WHY IT WORKS: AGENCY STRATEGY --- */}
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="p-12 bg-white border border-gray-100 rounded-[3rem] hover:border-[#0356C9]/20 transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-blue-500/5">
+                        <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-10">
+                            <FiCheckCircle className="text-2xl text-[#0356C9]" />
+                        </div>
+                        <h3 className="text-2xl font-black uppercase mb-4 tracking-tighter text-black">Custom Engine</h3>
+                        <p className="text-gray-500 text-sm leading-relaxed font-medium">
+                            No page builders. No bloat. We build custom-coded React & Next.js systems designed for 99th percentile performance scores.
+                        </p>
+                    </div>
+
+                    <div className="p-12 bg-white border border-gray-100 rounded-[3rem] hover:border-[#0356C9]/20 transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-blue-500/5">
+                        <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-10">
+                            <FiTrendingUp className="text-2xl text-[#0356C9]" />
+                        </div>
+                        <h3 className="text-2xl font-black uppercase mb-4 tracking-tighter text-black">Ad-Ready Ops</h3>
+                        <p className="text-gray-500 text-sm leading-relaxed font-medium">
+                            Infrastructure engineered to handle 20k+ monthly leads without breaking a sweat. Scales instantly with your Meta spend.
+                        </p>
+                    </div>
+
+                    <div className="p-12 bg-[#0356C9] rounded-[3rem] flex flex-col justify-between group cursor-pointer overflow-hidden relative shadow-2xl shadow-blue-500/30">
+                        <h3 className="text-3xl font-black uppercase text-white leading-[0.9] tracking-tighter relative z-10">
+                            Ready to <br /> Scale your <br /> Business?
+                        </h3>
+                        <div className="flex justify-end mt-12 relative z-10">
+                            <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center text-[#0356C9] group-hover:scale-110 transition-transform duration-500">
+                                <FiArrowRight size={32} />
+                            </div>
+                        </div>
+                        {/* Subtle background flair */}
+                        <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+                    </div>
+                </div>
+
             </div>
         </section>
     );
