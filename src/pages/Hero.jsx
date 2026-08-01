@@ -3,7 +3,7 @@ import { FiArrowRight, FiArrowLeft, FiTrendingUp } from "react-icons/fi";
 import { Link } from "react-router-dom";
 
 const initialCards = [
-    { id: 1, image: '/L!.png', label: "Interface", ghost: "REACT" },
+    { id: 1, image: '/L!.jpg', label: "Interface", ghost: "REACT" },
     { id: 2, image: '/Img2.jpg', label: "Paid Ads", ghost: "META" },
     { id: 3, image: '/Img1.jpg', label: "Systems", ghost: "CODE" },
     { id: 4, image: '/Img4.jpg', label: "Lead Gen", ghost: "GROWTH" },
@@ -34,37 +34,37 @@ const Hero = () => {
             <div className="relative z-10 grid lg:grid-cols-12 gap-10 flex-1 items-center">
 
                 {/* 2. THE EDITORIAL BLOCK */}
-                <div className="lg:col-span-5 flex flex-col justify-center py-10">
+           <div className="lg:col-span-5 flex flex-col justify-center py-10">
                     <div className="flex items-center gap-4 mb-8 opacity-60 cursor-default">
                         <div className="w-10 h-[1px] bg-black"></div>
-                        <span className="text-[10px] font-black tracking-[0.6em] uppercase">Growthforge Strategy</span>
+                        <span className="text-[10px] font-black tracking-[0.6em] uppercase"> Agency</span>
                     </div>
 
                     <h2 className="text-6xl md:text-8xl lg:text-[9rem] font-black leading-[0.8] tracking-tighter text-black mb-10 cursor-default">
-                        FORGE <br />
-                        <span className="text-[#0356C9] outline-text cursor-pointer"> THE FUTURE</span>
+                        SCALE <br />
+                        <span className="text-[#0356C9] outline-text cursor-pointer"> WITHOUT LIMITS</span>
                     </h2>
 
                     <div className="max-w-md space-y-10">
                         <p className="text-xl text-black/50 font-light leading-relaxed cursor-default">
-                            Stop losing leads to slow sites and bad targeting. We forge Conversion-First Web Systems  and surgical Meta campaigns that turn your ad spend into measurable profit.
+                            We engineer high-performance web architecture and enterprise-grade Meta ad campaigns designed to scale revenue for ambitious brands.
                         </p>
 
                         <div className="flex items-center gap-8">
-                           <Link 
-  to="/contactus" 
-  className="relative group px-10 py-5 bg-black text-white text-xs font-bold tracking-[0.2em] uppercase overflow-hidden transition-all duration-500 flex items-center gap-4 cursor-pointer"
->
-  {/* The Sliding Background Layer */}
-  <span className="absolute inset-0 w-0 bg-[#0356C9] transition-all duration-500 ease-out group-hover:w-full"></span>
+                            <Link
+                                to="/contactus"
+                                className="relative group px-10 py-5 bg-black text-white text-xs font-bold tracking-[0.2em] uppercase overflow-hidden transition-all duration-500 flex items-center gap-4 cursor-pointer"
+                            >
+                                {/* The Sliding Background Layer */}
+                                <span className="absolute inset-0 w-0 bg-[#0356C9] transition-all duration-500 ease-out group-hover:w-full"></span>
 
-  {/* The Content (Needs relative and z-10 to stay above the sliding background) */}
-  <span className="relative z-10 flex items-center gap-4 transition-colors duration-500">
-    Start Journey <FiTrendingUp className="group-hover:rotate-12 transition-transform duration-300" />
-  </span>
-</Link>
+                                {/* The Content (Needs relative and z-10 to stay above the sliding background) */}
+                                <span className="relative z-10 flex items-center gap-4 transition-colors duration-500">
+                                    Book Consultation <FiTrendingUp className="group-hover:rotate-12 transition-transform duration-300" />
+                                </span>
+                            </Link>
                             <Link to="/services" className="group flex items-center gap-2 text-[10px] font-black tracking-widest uppercase cursor-pointer">
-                                Our Stack
+                                Our Capabilities
                                 <FiArrowRight className="group-hover:translate-x-2 transition-transform" />
                             </Link>
                         </div>
@@ -84,12 +84,12 @@ const Hero = () => {
                                 <div
                                     key={card.id}
                                     className={`absolute transition-all duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] ${isActive
-                                            ? 'z-20 opacity-100 translate-x-0 translate-y-0 scale-100 rotate-0'
-                                            : isPrev
-                                                ? 'z-10 opacity-40 -translate-x-32 translate-y-10 -rotate-12 scale-75 blur-sm'
-                                                : isNext
-                                                    ? 'z-10 opacity-40 translate-x-32 -translate-y-10 rotate-12 scale-75 blur-sm'
-                                                    : 'opacity-0 scale-50'
+                                        ? 'z-20 opacity-100 translate-x-0 translate-y-0 scale-100 rotate-0'
+                                        : isPrev
+                                            ? 'z-10 opacity-40 -translate-x-32 translate-y-10 -rotate-12 scale-75 blur-sm'
+                                            : isNext
+                                                ? 'z-10 opacity-40 translate-x-32 -translate-y-10 rotate-12 scale-75 blur-sm'
+                                                : 'opacity-0 scale-50'
                                         }`}
                                 >
                                     {/* Entire card container is now a pointer */}
