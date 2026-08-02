@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { FiArrowDown } from "react-icons/fi";
 
 const fadeUp = {
@@ -9,6 +9,10 @@ const fadeUp = {
 
 function WebsitePreview({ mode, replayKey }) {
   const [stage, setStage] = useState(0);
+  const containerRef = useRef(null);
+  
+  // Track if the preview is currently in the viewport
+  const isInView = useInView(containerRef, { once: true, amount: 0.3 });
 
   const showLossPopup = mode === "outdated" && stage >= 3;
 
@@ -27,6 +31,9 @@ function WebsitePreview({ mode, replayKey }) {
   };
 
   useEffect(() => {
+    // DO NOT run animation until the element is actually scrolled into view
+    if (!isInView) return;
+
     setStage(0);
     let timers = [];
 
@@ -48,7 +55,7 @@ function WebsitePreview({ mode, replayKey }) {
     return () => {
       timers.forEach(clearTimeout);
     };
-  }, [mode, replayKey]);
+  }, [mode, replayKey, isInView]);
 
   const websiteLoaded = mode === "modern" && stage >= 3;
   const exploring = mode === "modern" && stage >= 4;
@@ -56,6 +63,7 @@ function WebsitePreview({ mode, replayKey }) {
 
   return (
     <motion.div
+      ref={containerRef}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -80,7 +88,7 @@ function WebsitePreview({ mode, replayKey }) {
           )}
         </div>
 
-        {/* Browser Content - Fluid Min Height for Mobile */}
+        {/* Browser Content */}
         <div className="relative min-h-[320px] sm:min-h-[360px] p-4 sm:p-8">
           <AnimatePresence mode="wait">
             {websiteLoaded ? (

@@ -9,8 +9,8 @@ const ASSUMPTIONS = [
   "Our reviews speak for themselves.",
 ];
 
-const SHOW_TIME = 650; // ms text sits before it gets struck through
-const STRIKE_TIME = 500; // ms the strike animates + holds
+const SHOW_TIME = 650;
+const STRIKE_TIME = 500;
 
 export default function Hero() {
   const [step, setStep] = useState(0);
@@ -18,7 +18,6 @@ export default function Hero() {
 
   const done = step >= ASSUMPTIONS.length;
 
-  // respect reduced-motion users — skip straight to the real headline
   useEffect(() => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       setStep(ASSUMPTIONS.length);
@@ -47,7 +46,6 @@ export default function Hero() {
         }}
       />
 
-      {/* skip control — respects people who don't want to wait */}
       {!done && (
         <button
           onClick={() => setStep(ASSUMPTIONS.length)}
@@ -57,9 +55,8 @@ export default function Hero() {
         </button>
       )}
 
-      <div className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center">
+      <div className="relative flex min-h-screen flex-col items-center justify-center px-4 sm:px-6 text-center">
         <div className="w-full max-w-5xl">
-          {/* intro line — only during the sequence */}
           <AnimatePresence>
             {!done && (
               <motion.p
@@ -73,8 +70,7 @@ export default function Hero() {
             )}
           </AnimatePresence>
 
-          {/* reserved-height stage so layout doesn't jump */}
-          <div className="flex min-h-[220px] sm:min-h-[280px] md:min-h-[340px] items-center justify-center">
+          <div className="flex min-h-[180px] sm:min-h-[280px] md:min-h-[340px] items-center justify-center">
             <AnimatePresence mode="wait">
               {!done ? (
                 <motion.div
@@ -83,16 +79,19 @@ export default function Hero() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.3 }}
+                  className="px-2"
                 >
-                  <span className="relative inline-block font-display text-4xl sm:text-5xl md:text-6xl font-semibold italic text-slate-400">
+                  {/* Multi-line wrapping strike background */}
+                  <span
+                    className="inline font-display text-3xl sm:text-5xl md:text-6xl font-semibold italic text-slate-400 transition-[background-size] duration-300 ease-in-out"
+                    style={{
+                      backgroundImage: "linear-gradient(#f87171, #f87171)",
+                      backgroundRepeat: "no-repeat",
+                      backgroundPosition: "left 52%",
+                      backgroundSize: struck ? "100% 3px" : "0% 3px",
+                    }}
+                  >
                     {ASSUMPTIONS[step]}
-                    <motion.span
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: struck ? 1 : 0 }}
-                      transition={{ duration: 0.35, ease: "easeInOut" }}
-                      style={{ originX: 0 }}
-                      className="absolute left-0 right-0 top-1/2 h-[3px] -translate-y-1/2 bg-red-400"
-                    />
                   </span>
                 </motion.div>
               ) : (
@@ -101,29 +100,30 @@ export default function Hero() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, ease: "easeOut" }}
-                  className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.95] text-slate-900"
+                  className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.1] sm:leading-[0.95] text-slate-900"
                 >
                   Your Business Isn&rsquo;t{" "}
-                  <span className="relative inline-block whitespace-nowrap">
+                  <span
+                    className="inline transition-[background-size] duration-500 ease-in-out"
+                    style={{
+                      backgroundImage: "linear-gradient(#f87171, #f87171)",
+                      backgroundRepeat: "no-repeat",
+                      backgroundPosition: "left 52%",
+                      backgroundSize: "100% 3px",
+                    }}
+                  >
                     Invisible.
-                    <motion.span
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ delay: 0.5, duration: 0.4, ease: "easeInOut" }}
-                      style={{ originX: 0 }}
-                      className="absolute left-0 right-0 top-1/2 h-[3px] md:h-1 -translate-y-1/2 bg-red-400"
-                    />
                   </span>
                   <br />
                   It&rsquo;s Just Being{" "}
-                  <span className="relative inline-block whitespace-nowrap text-accent">
+                  <span className="relative inline-block text-accent">
                     Ignored.
                     <motion.span
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ delay: 0.9, duration: 0.45, ease: "easeInOut" }}
                       style={{ originX: 0 }}
-                      className="absolute left-0 right-0 -bottom-1 md:-bottom-2 h-3 md:h-4 -z-10 rounded-sm bg-accent/[0.14]"
+                      className="absolute left-0 right-0 bottom-0 sm:-bottom-1 md:-bottom-2 h-2 sm:h-3 md:h-4 -z-10 rounded-sm bg-accent/[0.14]"
                     />
                   </span>
                 </motion.h1>
@@ -131,7 +131,6 @@ export default function Hero() {
             </AnimatePresence>
           </div>
 
-          {/* subtext + minimal CTA — only appear once the verdict lands */}
           <AnimatePresence>
             {done && (
               <motion.div
@@ -139,7 +138,7 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.9, duration: 0.5 }}
               >
-                <p className="mx-auto mt-8 max-w-xl text-lg leading-8 text-slate-500">
+                <p className="mx-auto mt-6 sm:mt-8 max-w-xl text-base sm:text-lg leading-relaxed sm:leading-8 text-slate-500">
                   People are searching for businesses like yours every day.
                   The problem isn&rsquo;t demand.
                   It&rsquo;s that your competitors are getting noticed first.
@@ -147,7 +146,7 @@ export default function Hero() {
 
                 <Link
                   to="/contactus"
-                  className="mt-8 inline-block border-b border-slate-300 pb-0.5 text-sm font-semibold text-slate-500 transition-colors hover:border-accent hover:text-accent"
+                  className="mt-6 sm:mt-8 inline-block border-b border-slate-300 pb-0.5 text-xs sm:text-sm font-semibold text-slate-500 transition-colors hover:border-accent hover:text-accent"
                 >
                   Or skip ahead — get a free consultation and website audit.
                 </Link>
@@ -157,23 +156,22 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* scroll cue is the real call to action here */}
       <AnimatePresence>
         {done && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5, duration: 0.6 }}
-            className="absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3"
+            className="absolute bottom-6 sm:bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 sm:gap-3"
           >
-            <span className="font-display text-sm font-semibold text-slate-800">
+            <span className="font-display text-xs sm:text-sm font-semibold text-slate-800">
               Keep scrolling. It gets worse.
             </span>
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
             >
-              <FiArrowDown className="text-accent" />
+              <FiArrowDown className="text-accent text-sm sm:text-base" />
             </motion.div>
           </motion.div>
         )}
