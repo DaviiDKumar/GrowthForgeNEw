@@ -1,11 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@400;700');
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Inter", sans-serif;
+
+  --color-accent: #2451FF;
+  --color-accent-dark: #1B3FD1;
+  --color-accent-light: #5C86FF;
+}
 
 :root {
   --orange: #0356C9;
   --light-black: #292929;
 }
+
 
 /* Font for the sidebar logo */
 .navlogo {

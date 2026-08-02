@@ -18,7 +18,8 @@ const Navbar = () => {
     { name: 'Contact', href: '/contactus' },
   ];
 
-  const expertises = ["Web Development", "Meta Ads Strategy", "UI/UX Design", "Brand Identity", "SEO Optimization"];
+
+  const expertises = ["High-Converting Websites", "Meta Ads Campaigns", "UI/UX Design", "SEO & Visibility", "Conversion Optimisation"];
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -36,8 +37,8 @@ const Navbar = () => {
     <>
       {/* MAIN NAV BAR */}
       <nav className={`fixed w-full z-[100] transition-all duration-500 cursor-default ${scrolled
-          ? 'h-24 bg-white shadow-lg border-b border-gray-200'
-          : 'h-28 bg-transparent'
+        ? 'h-20 bg-white shadow-lg border-b border-gray-200'
+        : 'h-24 bg-transparent'
         }`}>
         <div className="max-w-7xl mx-auto px-8 h-full flex justify-between items-center">
 
@@ -49,17 +50,22 @@ const Navbar = () => {
                 {/* --- NEW IMAGE INSERTED HERE --- */}
                 <img
                   src={logoIcon}
-                  alt="Growthforge Logo"
-                  className="h-24 w-auto mr-2 group-hover:opacity-80 transition-opacity" // h-8 matches text size roughly
+                  alt="DataTech"
+                  className={`
+w-auto transition-all duration-500
+${scrolled
+                      ? "h-14 md:h-16"
+                      : "h-16 md:h-24"}
+`}
                 />
-                </div>
               </div>
+            </div>
           </Link>
 
           {/* MENU TRIGGER */}
           <button onClick={() => setIsOpen(true)} className="group flex items-center gap-6 cursor-pointer z-[110]">
             <span className="hidden md:block text-[12px] font-bold tracking-[0.4em] uppercase text-black alegreya-sc">
-              Discover
+              Menu
             </span>
             <div className="flex flex-col gap-2">
               <div className="w-10 h-[2px] bg-black group-hover:bg-[var(--orange)] transition-all" />
@@ -107,10 +113,55 @@ const Navbar = () => {
                         onClick={() => setIsOpen(false)}
                         className="group inline-flex items-center gap-8 cursor-pointer"
                       >
-                        <span className="text-gray-300 text-2xl transition-colors group-hover:text-[var(--orange)] passero-one">0{i + 1}</span>
-                        <span className={`text-4xl md:text-7xl font-bold tracking-tighter transition-all duration-500 alegreya-sc ${isActive(link.href) ? 'text-[var(--orange)] translate-x-4' : 'text-black hover:text-[var(--orange)] hover:translate-x-4'}`}>
-                          {link.name}
+                        <span
+                          className={`
+        text-2xl passero-one transition-all duration-500
+        ${isActive(link.href)
+                              ? "text-[var(--orange)] opacity-100"
+                              : "text-slate-300 opacity-60 group-hover:opacity-100 group-hover:text-[var(--orange)]"
+                            }
+    `}
+                        >
+                          0{i + 1}
                         </span>
+                        <div
+                          className={`
+        flex items-center gap-5
+        transition-all duration-500
+        ${isActive(link.href)
+                              ? "translate-x-5"
+                              : "group-hover:translate-x-5"
+                            }
+    `}
+                        >
+
+                          {/* Active Dot */}
+
+                          <span
+                            className={`
+            w-2.5 h-2.5 rounded-full transition-all duration-500
+            ${isActive(link.href)
+                                ? "bg-[var(--orange)] opacity-100 scale-100"
+                                : "bg-[var(--orange)] opacity-0 scale-0 group-hover:opacity-100 group-hover:scale-100"
+                              }
+        `}
+                          />
+
+                          {/* Text */}
+
+                          <span
+                            className={`
+            text-4xl md:text-7xl font-bold tracking-tight transition-colors duration-500 alegreya-sc
+            ${isActive(link.href)
+                                ? "text-[var(--orange)]"
+                                : "text-black group-hover:text-[var(--orange)]"
+                              }
+        `}
+                          >
+                            {link.name}
+                          </span>
+
+                        </div>
                       </Link>
                     </motion.div>
                   ))}
@@ -119,7 +170,7 @@ const Navbar = () => {
                 {/* RIGHT: INFO */}
                 <div className="lg:col-span-4 lg:col-start-9 space-y-12">
                   <div className="space-y-8">
-                    <span className="text-[var(--orange)] font-bold tracking-[0.3em] text-[12px] uppercase block border-b border-blue-100 pb-2 alegreya-sc">Core Expertise</span>
+                    <span className="text-[var(--orange)] font-bold tracking-[0.3em] text-[12px] uppercase block border-b border-blue-100 pb-2 alegreya-sc">What We Do</span>
                     <div className="flex flex-col space-y-5">
                       {expertises.map((item) => (
                         <div key={item} className="group flex items-center justify-between text-xl text-gray-500 hover:text-black transition-colors cursor-pointer alegreya-sc">
@@ -131,8 +182,11 @@ const Navbar = () => {
                   </div>
 
                   <div className="p-8 bg-gray-50 border border-gray-100 rounded-3xl relative overflow-hidden group/card shadow-sm">
-                    <span className="text-[var(--orange)] font-bold tracking-[0.3em] text-[10px] uppercase block mb-4 alegreya-sc">Inquiry</span>
-                    <p className="text-gray-600 text-lg leading-relaxed mb-8 funnel-sans">Ready to dominate your market with high-ROI Meta campaigns?</p>
+                    <span className="text-[var(--orange)] font-bold tracking-[0.3em] text-[10px] uppercase block mb-4 alegreya-sc">Let's Talk</span>
+                    <p className="text-gray-600 text-lg leading-relaxed mb-8 funnel-sans">Every business has hidden
+                      growth opportunities.
+
+                      Let's find yours.</p>
                     <div className="flex gap-8">
                       <Instagram size={22} className="text-gray-400 hover:text-[var(--orange)] transition-all hover:-translate-y-1 cursor-pointer" />
                       <MessageCircle size={22} className="text-gray-400 hover:text-[var(--orange)] transition-all hover:-translate-y-1 cursor-pointer" />
