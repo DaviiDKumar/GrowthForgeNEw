@@ -12,9 +12,9 @@ import ServicesOverview from "./ServicesOverview";
 import AboutUs from "./AboutUs";
 import Hero from "./hero/Hero";
 import ProblemAds from "./hero/ProblemAds";
-import ProblemWebsite from "./hero/ProblemWebsite";
 import ProblemSearch from "./hero/ProblemSearch";
 import TrustBuilt from "./hero/TrustBuilt";
+import TrustBuilt2 from "./hero/TrustBuilt2";
 
 
 
@@ -28,8 +28,8 @@ function Homepage() {
             <div className="   ">
                 <Hero />
                 <ProblemAds />
-                <ProblemWebsite />
                 <TrustBuilt />
+                <TrustBuilt2 />
                 <ProblemSearch />
 
 
