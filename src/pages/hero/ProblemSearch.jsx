@@ -1,162 +1,129 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React from "react";
+import { motion } from "framer-motion";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
-
-const ABOVE_FOLD = [
-  { name: "Competitor A", reason: "Active Google reviews" },
-  { name: "Competitor B", reason: "Fast-loading website" },
-  { name: "Competitor C", reason: "Clear service pages" },
-];
-
-const BELOW_FOLD = ["Directory Listing", "Old Business Page"];
-
-const rowVariant = {
-  hidden: { opacity: 0, y: 16 },
-  show: (i) => ({
+  hidden: { opacity: 0, y: 30 },
+  show: {
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.12, duration: 0.4, ease: "easeOut" },
-  }),
+    transition: { duration: 0.8, ease: "easeOut" }
+  }
 };
 
 export default function ProblemSearch() {
-  const [hovered, setHovered] = useState(null);
+  const cards = [
+    {
+      title: "Google Search",
+      text: "Customers search actively every day. Without optimizing for intent, your competitors appear first."
+    },
+    {
+      title: "AI Recommendations",
+      text: "AI engines favor structured authority signals and pull businesses with established trust networks."
+    },
+    {
+      title: "Customer Choice",
+      text: "Modern buyers rarely look past top results. The business they see first is the business they choose."
+    }
+  ];
 
   return (
-    <section className="relative bg-[#F5F6FA] py-32 lg:py-44 overflow-hidden">
+    <section className="relative overflow-hidden bg-[#F8FAFC] py-24 lg:py-36">
+      {/* Background radial grid */}
       <div
-        className="absolute inset-0 opacity-60"
+        className="pointer-events-none absolute inset-0 opacity-40"
         style={{
-          backgroundImage:
-            "radial-gradient(circle,#E3E8F4 1px,transparent 1px)",
-          backgroundSize: "28px 28px",
+          backgroundImage: "radial-gradient(circle, #CBD5E1 1px, transparent 1px)",
+          backgroundSize: "32px 32px"
         }}
       />
-      <div className="max-w-4xl mx-auto px-6 relative">
+
+      {/* Decorative ambient lighting glow */}
+      <div className="pointer-events-none absolute left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2 h-96 w-[36rem] rounded-full bg-indigo-500/10 blur-[120px]" />
+
+      <div className="relative mx-auto max-w-5xl px-6 text-center">
+        {/* Header Section */}
         <motion.div
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.4 }}
           variants={fadeUp}
-          className="text-center"
         >
-         
-          <h2 className="mt-6 font-display text-5xl md:text-7xl font-bold leading-[1.05] text-slate-900">
-            People Search.
+          <span className="inline-block rounded-full bg-slate-200/60 px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-slate-600 backdrop-blur-sm">
+            The Conclusion
+          </span>
+
+          <h2 className="mt-6 font-display text-4xl font-bold tracking-tight text-slate-900 md:text-6xl lg:text-7xl">
+            Your problem was never <br />
+            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+              getting customers.
+            </span>
             <br />
-            <span className="text-accent">Your Competitor Appears.</span>
-            <br />
-            You Don&rsquo;t.
+            It was getting discovered.
           </h2>
-          <p className="mt-8 max-w-2xl mx-auto text-xl leading-9 text-slate-600">
-            Every day potential customers search for businesses like yours.
-            If they can&rsquo;t find you in those first few results,
-            someone else earns their trust instead.
+
+          <p className="mx-auto mt-8 max-w-2xl text-lg text-slate-600 md:text-xl md:leading-relaxed">
+            Customers are already searching. AI is already answering. Google is already ranking.
+            <span className="mt-4 block text-slate-900 font-semibold">
+              Is your business part of that decision?
+            </span>
           </p>
         </motion.div>
 
-        {/* the ranking ladder */}
-        <div className="mt-16 mx-auto max-w-xl rounded-[28px] border border-slate-200 bg-white p-4 sm:p-6 shadow-[0_30px_80px_rgba(16,24,40,0.08)]">
-          <p className="mb-3 px-2 font-mono text-[11px] uppercase tracking-widest text-slate-400">
-            results for &ldquo;best digital agency near me&rdquo;
+        {/* Conclusion Cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="mt-16 grid gap-6 md:grid-cols-3"
+        >
+          {cards.map((item, index) => (
+            <motion.div
+              key={item.title}
+              whileHover={{ y: -6 }}
+              transition={{ duration: 0.2 }}
+              className="relative rounded-3xl border border-slate-200/80 bg-white/80 p-8 text-left shadow-lg shadow-slate-200/50 backdrop-blur-md transition-all hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-500/5"
+            >
+              <span className="text-xs font-bold text-indigo-500/80">0{index + 1}</span>
+              <h3 className="mt-2 text-xl font-bold text-slate-900">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.text}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Final CTA Banner */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="relative mt-20 overflow-hidden rounded-[2.5rem] bg-slate-900 px-8 py-14 shadow-2xl shadow-slate-900/20 md:px-16"
+        >
+          {/* Subtle banner inner highlight */}
+          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
+
+          <h3 className="font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
+            Being invisible is no longer an option.
+          </h3>
+
+          <p className="mx-auto mt-4 max-w-xl text-base text-slate-400 md:text-lg">
+            The future belongs to businesses that remain visible everywhere customers search.
           </p>
 
-          <div className="space-y-2">
-            {ABOVE_FOLD.map((r, i) => (
-              <motion.div
-                key={r.name}
-                custom={i}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.6 }}
-                variants={rowVariant}
-                onMouseEnter={() => setHovered(r.name)}
-                onMouseLeave={() => setHovered(null)}
-                className="relative flex items-center justify-between rounded-xl border border-green-200 bg-green-50 px-4 py-3"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs font-bold text-green-700">
-                    #{i + 1}
-                  </span>
-                  <span className="font-semibold text-slate-800">
-                    {r.name}
-                  </span>
-                </div>
-                <AnimatePresence>
-                  {hovered === r.name && (
-                    <motion.span
-                      initial={{ opacity: 0, x: 6 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0 }}
-                      className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-green-700 border border-green-200"
-                    >
-                      why: {r.reason}
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* fold line */}
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.45 }}
-            className="my-4 flex items-center gap-3"
+            animate={{ y: [0, 8, 0] }}
+            transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+            className="mt-8 text-2xl text-indigo-400"
           >
-            <span className="h-px flex-1 border-t border-dashed border-slate-300" />
-            <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400 whitespace-nowrap">
-              most people stop scrolling here
-            </span>
-            <span className="h-px flex-1 border-t border-dashed border-slate-300" />
+            ↓
           </motion.div>
 
-          <div className="space-y-2 opacity-70">
-            {BELOW_FOLD.map((name, i) => (
-              <motion.div
-                key={name}
-                custom={i + 3}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.6 }}
-                variants={rowVariant}
-                className="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3"
-              >
-                <span className="font-mono text-xs font-bold text-slate-400">
-                  #{i + 4}
-                </span>
-                <span className="font-medium text-slate-400">{name}</span>
-              </motion.div>
-            ))}
-
-            <motion.div
-              custom={5}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.6 }}
-              variants={rowVariant}
-              className="flex items-center justify-between gap-3 rounded-xl border-2 border-dashed border-red-300 bg-red-50 px-4 py-3 opacity-100"
-            >
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-xs font-bold text-red-500">
-                  #6
-                </span>
-                <span className="font-semibold text-red-500">
-                  Your Business
-                </span>
-              </div>
-              <span className="text-[11px] font-medium text-red-400">
-                needs a scroll to find
-              </span>
-            </motion.div>
-          </div>
-        </div>
+          <p className="mt-3 text-sm font-medium text-slate-400">
+            Every Problem Has A Better Solution.
+            <br />
+            <span className="text-white font-semibold">Discover how we build that visibility.</span>
+          </p>
+        </motion.div>
       </div>
     </section>
   );

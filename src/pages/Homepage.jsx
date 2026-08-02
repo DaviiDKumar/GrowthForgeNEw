@@ -18,6 +18,7 @@ import TrustBuilt2 from "./hero/TrustBuilt2";
 
 
 
+
 function Homepage() {
     return (
         <>
@@ -31,8 +32,6 @@ function Homepage() {
                 <TrustBuilt />
                 <TrustBuilt2 />
                 <ProblemSearch />
-
-
                 <ServicesOverview />
                 <AboutUs />
                 <DesktopFeature />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-
+import { FiArrowDown } from "react-icons/fi";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -30,7 +30,7 @@ function WebsitePreview({ mode, replayKey }) {
     },
     modern: {
       arrive: 500, // visitor arrives
-     loaded: 2500, // reaches decision
+      loaded: 2500, // reaches decision
       load: 2500, // website loads
       explore: 5000, // exploring
     },
@@ -458,7 +458,45 @@ export default function TrustBuilt() {
             </button>
           </div>
 
-      
+
+        </motion.div>
+
+      </div>
+
+      <div className="
+        mt-24
+        flex
+        flex-col
+        items-center
+        justify-center
+        text-center
+      ">
+
+        <span className="
+          font-display
+          text-sm
+          font-semibold
+          text-slate-800
+        ">
+          And what if you  don't even have a bad/outdated website ? <br />
+          Scroll down to see
+
+
+        </span>
+
+
+        <motion.div
+          animate={{
+            y: [0, 8, 0]
+          }}
+          transition={{
+            repeat: Infinity,
+            duration: 1.4,
+            ease: "easeInOut"
+          }}
+          className="mt-3"
+        >
+          <FiArrowDown className="text-accent text-xl" />
         </motion.div>
 
       </div>
