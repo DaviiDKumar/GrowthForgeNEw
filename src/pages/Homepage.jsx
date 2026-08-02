@@ -14,8 +14,8 @@ import Hero from "./hero/Hero";
 import ProblemAds from "./hero/ProblemAds";
 import ProblemWebsite from "./hero/ProblemWebsite";
 import ProblemSearch from "./hero/ProblemSearch";
-import TrustBuilt from "./hero/Transition";
-import Transition from "./hero/TrustBuilt";
+import TrustBuilt from "./hero/TrustBuilt";
+
 
 
 function Homepage() {
@@ -29,9 +29,10 @@ function Homepage() {
                 <Hero />
                 <ProblemAds />
                 <ProblemWebsite />
-                <ProblemSearch />
                 <TrustBuilt />
-                <Transition />
+                <ProblemSearch />
+
+
                 <ServicesOverview />
                 <AboutUs />
                 <DesktopFeature />
