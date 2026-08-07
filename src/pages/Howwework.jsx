@@ -67,7 +67,7 @@ const processSteps = [
     description:
       "We create a professional first impression that makes your business feel credible, reliable, and worth considering.",
   },
-  
+
   {
     id: 4,
     title: "Make It Easy to Enquire",
@@ -693,13 +693,21 @@ const Howwework = () => {
               Our process
             </p>
 
-            <h2 className="text-5xl font-black uppercase leading-[0.85] tracking-tighter text-white sm:text-6xl md:text-7xl">
-              HOW
-              <br />
-              <span className="bg-gradient-to-r from-white via-white to-white/20 bg-clip-text text-transparent">
-                WE SOLVE.
-              </span>
-            </h2>
+           <h2 className="text-5xl font-black uppercase leading-[0.85] tracking-tighter text-white sm:text-6xl md:text-7xl">
+  <span className="block">HOW</span>
+
+  <span className="mt-3 block bg-gradient-to-r from-white via-white to-white/20 bg-clip-text text-transparent">
+    WE SOLVE.
+  </span>
+
+  <span className="mt-3 block bg-gradient-to-r from-white via-white to-white/20 bg-clip-text text-transparent">
+    YOUR
+  </span>
+
+  <span className="mt-3 block bg-gradient-to-r from-white via-white to-white/20 bg-clip-text text-transparent">
+    PROBLEMS.
+  </span>
+</h2>
           </div>
 
           <p className="mt-7 max-w-lg text-lg leading-7 text-white/90 lg:text-xl">
