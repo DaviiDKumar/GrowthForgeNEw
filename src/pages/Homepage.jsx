@@ -8,7 +8,7 @@ import Testimonials from "./Testimonials";
 import ContactPage from "./Contact";
 import BlogSection from "./Blog";
 import Footer from "../components/Footer";
-import ServicesOverview from "./ServicesOverview";
+
 import AboutUs from "./AboutUs";
 import Hero from "./hero/Hero";
 import ProblemAds from "./hero/ProblemAds";
@@ -32,14 +32,16 @@ function Homepage() {
                 <TrustBuilt />
                 <TrustBuilt2 />
                 <ProblemSearch />
-                <ServicesOverview />
-                <AboutUs />
-                <DesktopFeature />
+
+
+
                 <Howwework />
+                <DesktopFeature />
                 <ProjectSection />
                 <Testimonials />
                 <FAQPage />
                 <BlogSection />
+                <AboutUs />
                 <ContactPage />
                 <Footer />
 
