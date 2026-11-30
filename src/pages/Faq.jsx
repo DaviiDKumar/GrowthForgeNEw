@@ -43,21 +43,31 @@ const FAQSection = () => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [imageHeight, setImageHeight] = useState('auto');
     const faqContainerRef = useRef(null);
-    const contentRefs = useRef([]); 
 
     useEffect(() => {
         const calculateHeight = () => {
-            if (faqContainerRef.current && window.innerWidth >= 1024) { 
+            if (faqContainerRef.current && window.innerWidth >= 1024) {
                 const height = faqContainerRef.current.clientHeight;
                 setImageHeight(`${height}px`);
-            } else { 
+            } else {
                 setImageHeight('300px'); // Fixed height for mobile/tablet
             }
         };
 
         calculateHeight();
         window.addEventListener('resize', calculateHeight);
-        return () => window.removeEventListener('resize', calculateHeight);
+
+        const observer = typeof ResizeObserver !== 'undefined' && faqContainerRef.current
+            ? new ResizeObserver(calculateHeight)
+            : null;
+        if (observer && faqContainerRef.current) {
+            observer.observe(faqContainerRef.current);
+        }
+
+        return () => {
+            window.removeEventListener('resize', calculateHeight);
+            observer?.disconnect();
+        };
     }, [activeIndex]); 
 
     const toggleAccordion = (index) => {
@@ -138,12 +148,14 @@ const FAQSection = () => {
                                     </button>
 
                                     <div
-                                        ref={(el) => (contentRefs.current[index] = el)}
-                                        className="overflow-hidden transition-all duration-500 ease-in-out"
-                                        style={{ maxHeight: isOpen ? `${contentRefs.current[index]?.scrollHeight}px` : '0px' }}
+                                        className={`grid transition-all duration-500 ease-in-out ${
+                                            isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                                        }`}
                                     >
-                                        <div className="pb-8 pr-4 text-[11px] text-gray-400 font-bold leading-relaxed uppercase tracking-widest border-l border-[#0356C9] ml-1 pl-6">
-                                            {item.answer}
+                                        <div className="overflow-hidden">
+                                            <div className="pb-8 pr-4 text-[11px] text-gray-400 font-bold leading-relaxed uppercase tracking-widest border-l border-[#0356C9] ml-1 pl-6">
+                                                {item.answer}
+                                            </div>
                                         </div>
                                     </div>
                                     <div className="absolute inset-0 bg-[#0356C9]/0 group-hover:bg-[#0356C9]/5 -z-10 transition-colors duration-500" />

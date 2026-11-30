@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 const Footer = () => {
     return (
         // Changed to a dark color to match your image
@@ -31,7 +29,7 @@ const Footer = () => {
                 {/* Quick Links Section */}
                 <div className="text-center text-gray-800 flex flex-col justify-center items-center gap-1">
                     <p className="italic">"Designing Growth, One Pixel at a Time"</p>
-                    <p className="italic">And Turning Clicks Into Customers"</p>
+                    <p className="italic">"And Turning Clicks Into Customers"</p>
                     <p className="mt-4">&copy; {new Date().getFullYear()} growthforge. All rights reserved.</p>
                 </div>
             </div>

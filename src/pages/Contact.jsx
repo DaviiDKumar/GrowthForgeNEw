@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useRef } from "react";
 import { FaPhone, } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa";
 
@@ -7,12 +7,29 @@ import { FaRegEnvelope, FaRegClock } from "react-icons/fa";
 import { FiInstagram, FiLinkedin } from "react-icons/fi"; // outline brand icons
 
 const ContactPage = () => {
+    const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+    const [submitted, setSubmitted] = useState(false);
+    const nameInputRef = useRef(null);
 
     const handlewhtsapp = () => {
+        window.open("https://wa.me/919999999999", "_blank", "noopener,noreferrer");
+    };
 
-        window.open("https://wa.me/919999999999", "_blank");
+    const handleBookCall = () => {
+        nameInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        nameInputRef.current?.focus();
+    };
 
-    }
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        const subject = encodeURIComponent(`New enquiry from ${formData.name}`);
+        const body = encodeURIComponent(
+            `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+        );
+        window.location.href = `mailto:dk7641@gmail.com?subject=${subject}&body=${body}`;
+        setSubmitted(true);
+        setFormData({ name: "", email: "", message: "" });
+    };
     return (
         <div className="min-h-screen bg-black/90 flex flex-col  px-3 lg:px-6 pt-16 pb-5">
             {/* Subheading */}
@@ -62,7 +79,11 @@ const ContactPage = () => {
                                 {/* Book a Call Button */}
                                 <div className="flex flex-col lg:flex-row  lg:gap-5 gap-3 w-full">
                                     {/* Book a Call Button */}
-                                    <button className="relative overflow-hidden group rounded-lg py-2 px-4 bg-white cursor-pointer text-black   lg:w-1/2 w-full mb-3 lg:mb-0">
+                                    <button
+                                        type="button"
+                                        onClick={handleBookCall}
+                                        className="relative overflow-hidden group rounded-lg py-2 px-4 bg-white cursor-pointer text-black   lg:w-1/2 w-full mb-3 lg:mb-0"
+                                    >
                                         {/* Sliding overlay */}
                                         <span className="absolute inset-0 bg-blue-500 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
 
@@ -73,7 +94,11 @@ const ContactPage = () => {
                                     </button>
 
                                     {/* Chat on WhatsApp Button */}
-                                    <button onClick={handlewhtsapp} className="relative overflow-hidden group  rounded-lg py-2 px-4 bg-white cursor-pointer text-black lg:w-1/2 w-full mb-3 lg:mb-0">
+                                    <button
+                                        type="button"
+                                        onClick={handlewhtsapp}
+                                        className="relative overflow-hidden group  rounded-lg py-2 px-4 bg-white cursor-pointer text-black lg:w-1/2 w-full mb-3 lg:mb-0"
+                                    >
                                         <span className="absolute inset-0 bg-green-600 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
                                         <span className="relative text-xl flex items-center gap-2 justify-center group-hover:text-white transition-colors duration-300 iceland">
                                             Chat on WhatsApp <FaWhatsapp />
@@ -116,7 +141,7 @@ const ContactPage = () => {
                         <div className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start">
                             <FiLinkedin className="text-white w-10 h-10 mb-4" />
 
-                            <p className="text-gray-300">linkedin.com/in/yourusername</p>
+                            <p className="text-gray-300">DataTechService</p>
                         </div>
                     </div>
 
@@ -124,7 +149,7 @@ const ContactPage = () => {
 
                 {/* Right Side: Contact Form */}
                 <div className="flex-1">
-                    <form className=" rounded-2xl  p-10 flex flex-col gap-10">
+                    <form onSubmit={handleSubmit} className=" rounded-2xl  p-10 flex flex-col gap-10">
                         {/* Name Input */}
                         <div>
                             <p className="text-[12px] lg:text-sm text-blue-300 uppercase tracking-widest  ">Fill The Form To Reach Out</p>
@@ -132,8 +157,14 @@ const ContactPage = () => {
                         </div>
                         <div className="relative">
                             <input
+                                ref={nameInputRef}
                                 type="text"
                                 placeholder="Your Name"
+                                value={formData.name}
+                                onChange={(e) => {
+                                    setSubmitted(false);
+                                    setFormData((prev) => ({ ...prev, name: e.target.value }));
+                                }}
                                 className="w-full bg-transparent text-white placeholder-gray-400 py-3 focus:outline-none peer"
                                 required
                             />
@@ -148,6 +179,11 @@ const ContactPage = () => {
                             <input
                                 type="email"
                                 placeholder="Your Email"
+                                value={formData.email}
+                                onChange={(e) => {
+                                    setSubmitted(false);
+                                    setFormData((prev) => ({ ...prev, email: e.target.value }));
+                                }}
                                 className="w-full bg-transparent text-white placeholder-gray-400 py-3 focus:outline-none peer"
                                 required
                             />
@@ -160,6 +196,11 @@ const ContactPage = () => {
                             <textarea
                                 placeholder="Your Message"
                                 rows={6}
+                                value={formData.message}
+                                onChange={(e) => {
+                                    setSubmitted(false);
+                                    setFormData((prev) => ({ ...prev, message: e.target.value }));
+                                }}
                                 className="w-full bg-transparent text-white placeholder-gray-400 py-3 resize-none focus:outline-none peer"
                                 required
                             />
@@ -174,9 +215,15 @@ const ContactPage = () => {
 
                             {/* Button content */}
                             <span className="relative text-xl flex items-center gap-2 justify-center  transition-colors duration-300 iceland">
-                                Send Messsage
+                                Send Message
                             </span>
                         </button>
+
+                        {submitted && (
+                            <p className="text-sm text-blue-300">
+                                Your email client has been opened to send your message.
+                            </p>
+                        )}
 
                     </form>
                 </div>

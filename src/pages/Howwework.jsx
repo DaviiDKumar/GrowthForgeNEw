@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
   FaArrowRight,
   FaBullseye,
@@ -697,7 +698,7 @@ const Howwework = () => {
   <span className="block">HOW</span>
 
   <span className="mt-3 block bg-gradient-to-r from-white via-white to-white/20 bg-clip-text text-transparent">
-    WE SOLVE.
+    WE SOLVE
   </span>
 
   <span className="mt-3 block bg-gradient-to-r from-white via-white to-white/20 bg-clip-text text-transparent">
@@ -715,11 +716,14 @@ const Howwework = () => {
             know what to do next. That is what we focus on.
           </p>
 
-          <button className="group mt-7 flex w-fit items-center gap-3 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-blue-500 shadow-xl transition-all duration-300 hover:bg-blue-700 hover:text-white">
+          <Link
+            to="/contactus"
+            className="group mt-7 flex w-fit items-center gap-3 rounded-full bg-white px-7 py-3.5 text-base font-semibold text-blue-500 shadow-xl transition-all duration-300 hover:bg-blue-700 hover:text-white"
+          >
             Get Started
 
             <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
+          </Link>
         </div>
 
         {/* RIGHT */}

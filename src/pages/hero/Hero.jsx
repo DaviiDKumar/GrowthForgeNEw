@@ -49,7 +49,7 @@ export default function Hero() {
       {!done && (
         <button
           onClick={() => setStep(ASSUMPTIONS.length)}
-          className="absolute right-6 top-8 z-10 font-mono text-[11px] uppercase tracking-[0.25em] text-slate-300 transition-colors hover:text-slate-500"
+          className="absolute right-6 top-24 sm:top-28 z-10 cursor-pointer font-mono text-[11px] uppercase tracking-[0.25em] text-slate-400 transition-colors hover:text-slate-600"
         >
           Skip
         </button>

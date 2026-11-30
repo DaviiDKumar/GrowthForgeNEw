@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useRef } from "react";
 import {
   FaPhone,
   FaWhatsapp,
@@ -21,8 +21,42 @@ const fadeUp = {
 };
 
 const ContactMPage = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    business: "",
+    service: "",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const nameInputRef = useRef(null);
+
   const handleWhatsapp = () => {
-    window.open("https://wa.me/919999999999", "_blank");
+    window.open("https://wa.me/919999999999", "_blank", "noopener,noreferrer");
+  };
+
+  const handleBookCall = () => {
+    nameInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    nameInputRef.current?.focus();
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(
+      `New enquiry from ${formData.name}${formData.business ? ` (${formData.business})` : ""}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\nBusiness: ${formData.business || "N/A"}\nService: ${formData.service || "N/A"}\n\n${formData.message}`
+    );
+    window.location.href = `mailto:dk7641@gmail.com?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+    setFormData({
+      name: "",
+      email: "",
+      business: "",
+      service: "",
+      message: "",
+    });
   };
 
   return (
@@ -148,7 +182,8 @@ const ContactMPage = () => {
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
                   <button
                     type="button"
-                    className="group flex items-center justify-center gap-2 rounded-full bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#0356C9]"
+                    onClick={handleBookCall}
+                    className="group flex items-center justify-center gap-2 rounded-full bg-slate-900 px-5 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#0356C9] cursor-pointer"
                   >
                     Book a Call
                     <FaPhone className="text-xs transition-transform duration-300 group-hover:rotate-12" />
@@ -214,7 +249,9 @@ const ContactMPage = () => {
 
                 {/* Instagram */}
                 <a
-                  href="#"
+                  href="https://www.instagram.com/growthforge.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group rounded-2xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#0356C9] hover:shadow-[0_20px_50px_rgba(15,23,42,0.07)]"
                 >
                   <div className="flex items-start justify-between">
@@ -233,14 +270,9 @@ const ContactMPage = () => {
                 </a>
 
                 {/* LinkedIn */}
-                <a
-                  href="#"
-                  className="group rounded-2xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#0356C9] hover:shadow-[0_20px_50px_rgba(15,23,42,0.07)]"
-                >
+                <div className="rounded-2xl border border-slate-200 bg-white p-5">
                   <div className="flex items-start justify-between">
                     <FiLinkedin className="text-xl text-[#0356C9]" />
-
-                    <FiArrowRight className="text-sm text-slate-300 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#0356C9]" />
                   </div>
 
                   <p className="mt-7 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-400">
@@ -250,7 +282,7 @@ const ContactMPage = () => {
                   <p className="mt-1 text-sm font-semibold text-slate-700">
                     DataTechService
                   </p>
-                </a>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -283,7 +315,7 @@ const ContactMPage = () => {
                 </p>
               </div>
 
-              <form className="space-y-8">
+              <form onSubmit={handleSubmit} className="space-y-8">
                 {/* Name */}
                 <div className="group relative">
                   <label
@@ -294,10 +326,16 @@ const ContactMPage = () => {
                   </label>
 
                   <input
+                    ref={nameInputRef}
                     id="name"
                     type="text"
                     placeholder="John Doe"
                     required
+                    value={formData.name}
+                    onChange={(e) => {
+                      setSubmitted(false);
+                      setFormData((prev) => ({ ...prev, name: e.target.value }));
+                    }}
                     className="w-full border-0 border-b border-slate-200 bg-transparent px-0 py-3 text-base text-slate-900 outline-none placeholder:text-slate-300 focus:border-transparent"
                   />
 
@@ -318,6 +356,11 @@ const ContactMPage = () => {
                     type="email"
                     placeholder="you@business.com"
                     required
+                    value={formData.email}
+                    onChange={(e) => {
+                      setSubmitted(false);
+                      setFormData((prev) => ({ ...prev, email: e.target.value }));
+                    }}
                     className="w-full border-0 border-b border-slate-200 bg-transparent px-0 py-3 text-base text-slate-900 outline-none placeholder:text-slate-300 focus:border-transparent"
                   />
 
@@ -337,6 +380,11 @@ const ContactMPage = () => {
                     id="business"
                     type="text"
                     placeholder="Your business name"
+                    value={formData.business}
+                    onChange={(e) => {
+                      setSubmitted(false);
+                      setFormData((prev) => ({ ...prev, business: e.target.value }));
+                    }}
                     className="w-full border-0 border-b border-slate-200 bg-transparent px-0 py-3 text-base text-slate-900 outline-none placeholder:text-slate-300 focus:border-transparent"
                   />
 
@@ -354,7 +402,11 @@ const ContactMPage = () => {
 
                   <select
                     id="service"
-                    defaultValue=""
+                    value={formData.service}
+                    onChange={(e) => {
+                      setSubmitted(false);
+                      setFormData((prev) => ({ ...prev, service: e.target.value }));
+                    }}
                     className="w-full appearance-none border-0 border-b border-slate-200 bg-transparent px-0 py-3 text-base text-slate-700 outline-none focus:border-transparent"
                   >
                     <option value="" disabled>
@@ -384,6 +436,11 @@ const ContactMPage = () => {
                     rows={5}
                     placeholder="Tell us about your business, your current situation, or what you're trying to achieve..."
                     required
+                    value={formData.message}
+                    onChange={(e) => {
+                      setSubmitted(false);
+                      setFormData((prev) => ({ ...prev, message: e.target.value }));
+                    }}
                     className="w-full resize-none border-0 border-b border-slate-200 bg-transparent px-0 py-3 text-base leading-7 text-slate-900 outline-none placeholder:text-slate-300 focus:border-transparent"
                   />
 
@@ -393,7 +450,7 @@ const ContactMPage = () => {
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="group flex w-full items-center justify-between rounded-full bg-[#0356C9] px-6 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-slate-900"
+                  className="group flex w-full cursor-pointer items-center justify-between rounded-full bg-[#0356C9] px-6 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-slate-900"
                 >
                   <span>Send Message</span>
 
@@ -403,7 +460,9 @@ const ContactMPage = () => {
                 </button>
 
                 <p className="text-center font-mono text-[8px] uppercase tracking-[0.2em] text-slate-300">
-                  We'll get back to you as soon as possible.
+                  {submitted
+                    ? "Your email client has been opened to send your message."
+                    : "We'll get back to you as soon as possible."}
                 </p>
               </form>
             </div>

@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@400;700');
 @import "tailwindcss";
 
 @theme {
@@ -13,7 +12,6 @@
 
 :root {
   --orange: #0356C9;
-  --light-black: #292929;
 }
 
 
@@ -26,32 +24,12 @@
 
 }
 
-
-.sigmar {
-  font-family: "Sigmar", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.navlinks {
-  font-family: "Iceberg", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-
-
 .funnel-sans {
   font-family: "Funnel Sans", sans-serif;
   font-optical-sizing: auto;
 
 }
 
-.cardo-bold {
-  font-family: "Cardo", serif;
-  font-weight: 700;
-  font-style: normal;
-}
 .passero-one {
   font-family: "Passero One", sans-serif;
   font-weight: 400;

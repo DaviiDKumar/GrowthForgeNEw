@@ -31,18 +31,14 @@ const BlogSection = () => {
 
     const [current, setCurrent] = useState(0);
     const [cardsVisible, setCardsVisible] = useState(1);
-    const [cardWidth, setCardWidth] = useState("100%");
 
     const updateLayout = () => {
         if (window.innerWidth >= 1024) {
             setCardsVisible(3);
-            setCardWidth("32%");
         } else if (window.innerWidth >= 768) {
             setCardsVisible(2);
-            setCardWidth("48%");
         } else {
             setCardsVisible(1);
-            setCardWidth("100%");
         }
     };
 
@@ -51,6 +47,13 @@ const BlogSection = () => {
         window.addEventListener("resize", updateLayout);
         return () => window.removeEventListener("resize", updateLayout);
     }, []);
+
+    useEffect(() => {
+        const maxIndex = Math.max(0, blogPosts.length - cardsVisible);
+        if (current > maxIndex) {
+            setCurrent(maxIndex);
+        }
+    }, [cardsVisible, current, blogPosts.length]);
 
     const prevSlide = () => {
         if (current > 0) setCurrent((prev) => prev - 1);
@@ -70,7 +73,7 @@ const BlogSection = () => {
            <h1 className="text-6xl md:text-6xl navlogo font-black tracking-tighter uppercase leading-[0.85] mb-12 text-slate-900">
                 
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 via-blue-500 to-blue-200">
-                   WHY YOUR   BUSINESS NEEDS THIS
+                   WHY YOUR BUSINESS NEEDS THIS
                 </span> <br/>
                 <br/>
                  
@@ -107,14 +110,17 @@ const BlogSection = () => {
                 <div
                     className="flex transition-transform duration-500 ease-in-out gap-4"
                     style={{
-                        transform: `translateX(-${current * (parseFloat(cardWidth) + 4)}%)`,
+                        transform: `translateX(calc(-${current} * (${100 / cardsVisible}% + ${16 / cardsVisible}px)))`,
                     }}
                 >
                     {blogPosts.map((post, idx) => (
                         <div
                             key={idx}
                             className="flex-shrink-0"
-                            style={{ width: cardWidth, height: "30rem" }}
+                            style={{
+                                width: `calc((100% - ${(cardsVisible - 1) * 16}px) / ${cardsVisible})`,
+                                height: "30rem",
+                            }}
                         >
                             <div className="relative group h-full rounded-xl overflow-hidden shadow-lg cursor-pointer">
                                 {/* Background Image */}
@@ -124,9 +130,9 @@ const BlogSection = () => {
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                                 />
 
-                                {/* Hover Overlay */}
+                                {/* Overlay */}
                                 <div
-                                    className={`absolute inset-0 bg-black/60 transition-opacity duration-300 flex flex-col justify-center items-start p-6 `}
+                                    className="absolute inset-0 bg-black/55 transition-colors duration-300 group-hover:bg-black/70 flex flex-col justify-center items-start p-6"
                                 >
                                     <p className="text-sm text-gray-200 mb-4" style={{
                                         display: "-webkit-box",
@@ -148,7 +154,7 @@ const BlogSection = () => {
                                     </h3>
 
                                     <Link
-                                        to="/contact"
+                                        to="/contactus"
                                         className="relative inline-flex items-center px-4 py-2 font-bold text-lg rounded shadow overflow-hidden text-black bg-white group iceland"
                                     >
                                         {/* Overlay span that slides from right */}

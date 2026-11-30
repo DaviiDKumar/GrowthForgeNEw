@@ -2,6 +2,7 @@
 import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 
 import Homepage from "./pages/Homepage";
@@ -9,6 +10,7 @@ import AboutUs from "./pages/AboutUs";
 import Pricing from "./pages/Pricing";
 import ContactMPage from "./pages/ContactPage";
 import BlogPage from "./pages/BlogPage";
+import BlogPostPage from "./pages/BlogPostPage";
 
 import ServicePage from "./pages/miniPages/ServicePage";
 
@@ -29,6 +31,7 @@ function App() {
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/contactus" element={<ContactMPage />} />
         <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:id" element={<BlogPostPage />} />
 
         {/* =========================
             SERVICE PAGES
@@ -58,7 +61,11 @@ function App() {
           path="/services/conversion-optimisation"
           element={<ServicePage service="conversion" />}
         />
+
+        <Route path="*" element={<Homepage />} />
       </Routes>
+
+      <Footer />
     </>
   );
 }

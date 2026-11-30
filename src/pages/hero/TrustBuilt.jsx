@@ -7,6 +7,20 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
+const TIMINGS = {
+  outdated: {
+    arrive: 500,
+    waiting: 2000,
+    leave: 5000,
+  },
+  modern: {
+    arrive: 500,
+    loaded: 1800,
+    load: 3000,
+    explore: 5000,
+  },
+};
+
 function WebsitePreview({ mode, replayKey }) {
   const [stage, setStage] = useState(0);
   const containerRef = useRef(null);
@@ -15,20 +29,6 @@ function WebsitePreview({ mode, replayKey }) {
   const isInView = useInView(containerRef, { once: true, amount: 0.3 });
 
   const showLossPopup = mode === "outdated" && stage >= 3;
-
-  const TIMINGS = {
-    outdated: {
-      arrive: 500,
-      waiting: 5000,
-      leave: 5000,
-    },
-    modern: {
-      arrive: 500,
-      loaded: 2500,
-      load: 2500,
-      explore: 5000,
-    },
-  };
 
   useEffect(() => {
     // DO NOT run animation until the element is actually scrolled into view

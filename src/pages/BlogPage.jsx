@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { FiArrowRight, FiClock, FiTag } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import { blogPosts as posts } from "../data/blogPosts";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -15,65 +16,26 @@ const fadeUp = {
   },
 };
 
-const posts = [
-  {
-    id: "01",
-    category: "META ADS",
-    title: "Your Ads Get Clicks. But Are They Getting Customers?",
-    excerpt:
-      "Clicks are easy to measure. What matters is what happens after someone sees your ad and decides whether your business is worth contacting.",
-    date: "Aug 05, 2026",
-    read: "6 min read",
-    featured: true,
-  },
-  {
-    id: "02",
-    category: "WEBSITES",
-    title: "What Should Someone Understand in the First 10 Seconds?",
-    excerpt:
-      "A visitor shouldn't have to figure out what your business does. Your website should make the answer obvious.",
-    date: "Jul 28, 2026",
-    read: "5 min read",
-  },
-  {
-    id: "03",
-    category: "TRUST",
-    title: "Why Your Website Is Part of Your First Impression",
-    excerpt:
-      "Before someone calls, messages, or visits your business, they may already have formed an opinion from your website.",
-    date: "Jul 20, 2026",
-    read: "7 min read",
-  },
-  {
-    id: "04",
-    category: "CONVERSION",
-    title: "More Traffic Isn't Always the Answer",
-    excerpt:
-      "Getting more people to your website means little if those visitors don't know what to do next.",
-    date: "Jul 14, 2026",
-    read: "5 min read",
-  },
-  {
-    id: "05",
-    category: "DIGITAL PRESENCE",
-    title: "Your Competitors Aren't Always Better. They're Easier to Find.",
-    excerpt:
-      "When customers search online, visibility and clarity can matter just as much as the quality of your actual service.",
-    date: "Jul 08, 2026",
-    read: "6 min read",
-  },
-  {
-    id: "06",
-    category: "BUSINESS",
-    title: "The Digital Journey Between Seeing You and Contacting You",
-    excerpt:
-      "Discover the small moments that determine whether an interested visitor becomes an actual enquiry.",
-    date: "Jun 30, 2026",
-    read: "8 min read",
-  },
+const categories = [
+  "All",
+  "Meta Ads",
+  "Websites",
+  "Trust",
+  "Conversion",
+  "Digital Presence",
+  "Business",
 ];
 
 const BlogPage = () => {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filteredPosts =
+    selectedCategory === "All"
+      ? posts.slice(1)
+      : posts.filter(
+          (post) =>
+            post.category.toLowerCase() === selectedCategory.toLowerCase()
+        );
   return (
     <section className="relative min-h-screen overflow-hidden bg-white text-slate-900">
       {/* =====================================================
@@ -268,27 +230,27 @@ const BlogPage = () => {
             CATEGORY FILTER
         ====================================================== */}
         <div className="flex flex-wrap gap-2 py-7">
-          {["All", "Meta Ads", "Websites", "Trust", "Conversion"].map(
-            (category, index) => (
-              <button
-                key={category}
-                className={`rounded-full border px-4 py-2 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] transition-all duration-300 ${
-                  index === 0
-                    ? "border-[#0356C9] bg-[#0356C9] text-white"
-                    : "border-slate-200 bg-white text-slate-400 hover:border-[#0356C9] hover:text-[#0356C9]"
-                }`}
-              >
-                {category}
-              </button>
-            )
-          )}
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setSelectedCategory(category)}
+              className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] transition-all duration-300 ${
+                selectedCategory === category
+                  ? "border-[#0356C9] bg-[#0356C9] text-white"
+                  : "border-slate-200 bg-white text-slate-400 hover:border-[#0356C9] hover:text-[#0356C9]"
+              }`}
+            >
+              {category}
+            </button>
+          ))}
         </div>
 
         {/* =====================================================
             POSTS GRID
         ====================================================== */}
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {posts.slice(1).map((post, index) => (
+          {filteredPosts.map((post, index) => (
             <motion.div
               key={post.id}
               initial="hidden"

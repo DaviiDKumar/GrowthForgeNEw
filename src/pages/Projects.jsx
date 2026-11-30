@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   FiTrendingUp,
   FiCheckCircle,
@@ -273,7 +274,10 @@ const Projects = () => {
           </div>
 
           {/* CTA */}
-          <div className="group relative flex min-h-[330px] cursor-pointer flex-col justify-between overflow-hidden rounded-[2.5rem] bg-[#0356C9] p-9 shadow-2xl shadow-blue-500/30 lg:p-12">
+          <Link
+            to="/contactus"
+            className="group relative flex min-h-[330px] cursor-pointer flex-col justify-between overflow-hidden rounded-[2.5rem] bg-[#0356C9] p-9 shadow-2xl shadow-blue-500/30 lg:p-12"
+          >
             <div className="relative z-10">
               <p className="mb-5 text-[9px] font-bold uppercase tracking-[0.3em] text-white/50">
                 Your Business
@@ -296,7 +300,7 @@ const Projects = () => {
 
             <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
             <div className="absolute -bottom-20 -left-20 h-48 w-48 rounded-full bg-black/10 blur-3xl" />
-          </div>
+          </Link>
         </div>
 
         {/* ==================================================

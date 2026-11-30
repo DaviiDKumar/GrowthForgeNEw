@@ -27,7 +27,7 @@ const Testimonials = () => {
     },
     {
       id: 4,
-      name: "Shurti Bhardwaj",
+      name: "Shruti Bhardwaj",
       location: "RK Vyas Industries, Rajasthan",
       text: "Did an outstanding job creating our label. The design is sleek, sophisticated, and perfectly captures the essence of our brand. We couldn't be happier with the result!",
       tag: "Label Design",
@@ -162,7 +162,7 @@ const Testimonials = () => {
                   </span>
 
                   <p className="alegreya-sc relative text-2xl leading-[1.35] tracking-tight text-[#353434] md:text-4xl md:leading-[1.25] lg:text-5xl">
-                    {review.text}"
+                    "{review.text}"
                   </p>
 
                   {/* Verified Line */}

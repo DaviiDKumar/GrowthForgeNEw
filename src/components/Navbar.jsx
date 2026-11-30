@@ -10,8 +10,6 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-import logoIcon from "/logomain2.png";
-
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -96,10 +94,10 @@ const Navbar = () => {
             <div className="flex flex-col leading-none navlogo">
               <div className="flex h-20 items-center">
                 <img
-                  src={logoIcon}
-                  alt="DataTech"
+                  src="/gb4.png"
+                  alt="growthbasket"
                   className={`w-auto transition-all duration-500 ${
-                    scrolled ? "h-14 md:h-16" : "h-16 md:h-24"
+                    scrolled ? "h-20 md:h-18" : "h-24 md:h-22"
                   }`}
                 />
               </div>
@@ -323,7 +321,9 @@ const Navbar = () => {
 
                     <div className="flex gap-6">
                       <a
-                        href="#"
+                        href="https://www.instagram.com/growthforge.in/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         aria-label="Instagram"
                         className="text-gray-400 transition-all hover:-translate-y-1 hover:text-[var(--orange)]"
                       >
@@ -331,7 +331,9 @@ const Navbar = () => {
                       </a>
 
                       <a
-                        href="#"
+                        href="https://wa.me/919999999999"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         aria-label="WhatsApp"
                         className="text-gray-400 transition-all hover:-translate-y-1 hover:text-[var(--orange)]"
                       >
@@ -339,7 +341,7 @@ const Navbar = () => {
                       </a>
 
                       <a
-                        href="#"
+                        href="mailto:dk7641@gmail.com"
                         aria-label="Email"
                         className="text-gray-400 transition-all hover:-translate-y-1 hover:text-[var(--orange)]"
                       >

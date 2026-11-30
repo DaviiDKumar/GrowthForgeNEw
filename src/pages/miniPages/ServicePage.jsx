@@ -442,5 +442,4 @@ const ServicePage = ({ service }) => {
   );
 };
 
-export { services };
 export default ServicePage;

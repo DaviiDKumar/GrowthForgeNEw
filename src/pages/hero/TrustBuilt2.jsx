@@ -23,26 +23,26 @@ const A = {
   QUERY: 400,
   THINKING: 1800,
   MESSAGE1: 3000,
-  MESSAGE2: 4300,
-  MESSAGE3: 5600,
-  LIST1: 6800,
-  LIST2: 7800,
-  LIST3: 8800,
-  SEARCH_YOU: 9000,
+  MESSAGE2: 5200,
+  MESSAGE3: 6600,
+  LIST1: 7800,
+  LIST2: 8600,
+  LIST3: 9400,
+  SEARCH_YOU: 10200,
   ERASE: 11500,
   EXPLAIN: 13000,
   DONE: 14500,
 };
 
-function useTimers(map, runId, keyToStep, isInView) {
-  const [step, setStep] = useState(keyToStep[0]);
+function useTimers(map, runId, initialStep, isInView) {
+  const [step, setStep] = useState(initialStep);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
     // DO NOT run animation timers until component is scrolled into view
     if (!isInView) return;
 
-    setStep(keyToStep[0]);
+    setStep(initialStep);
     setDone(false);
 
     const entries = Object.entries(map);
@@ -58,7 +58,7 @@ function useTimers(map, runId, keyToStep, isInView) {
     );
 
     return () => timers.forEach(clearTimeout);
-  }, [runId, isInView]);
+  }, [map, runId, initialStep, isInView]);
 
   return { step, done };
 }
@@ -77,7 +77,7 @@ function useTypeWriter(text, active) {
       setValue(text.slice(0, i));
       i++;
       if (i > text.length) clearInterval(timer);
-    }, 35);
+    }, 20);
 
     return () => clearInterval(timer);
   }, [text, active]);
@@ -101,12 +101,7 @@ export default function TrustBuilt3() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
 
-  const google = useTimers(
-    G,
-    runId,
-    ["QUERY", "LOADING", "RESULTS", "YOUR_BUSINESS", "DONE"],
-    isInView
-  );
+  const google = useTimers(G, runId, "QUERY", isInView);
 
   const showResults = [
     "RESULT1",
@@ -122,12 +117,7 @@ export default function TrustBuilt3() {
     "DONE",
   ].includes(google.step);
 
-  const ai = useTimers(
-    A,
-    runId,
-    ["QUERY", "THINKING", "MESSAGE", "RESULTS", "YOUR_BUSINESS", "DONE"],
-    isInView
-  );
+  const ai = useTimers(A, runId, "QUERY", isInView);
 
   const GOOGLE_RESULTS = [
     {
@@ -433,7 +423,6 @@ export default function TrustBuilt3() {
                 "LIST1",
                 "LIST2",
                 "LIST3",
-                "LIST4",
                 "SEARCH_YOU",
                 "ERASE",
                 "EXPLAIN",
@@ -467,7 +456,6 @@ export default function TrustBuilt3() {
                     "LIST1",
                     "LIST2",
                     "LIST3",
-                    "LIST4",
                     "SEARCH_YOU",
                     "ERASE",
                     "EXPLAIN",
@@ -489,7 +477,6 @@ export default function TrustBuilt3() {
                                   "LIST1",
                                   "LIST2",
                                   "LIST3",
-                                  "LIST4",
                                   "SEARCH_YOU",
                                   "ERASE",
                                   "EXPLAIN",
@@ -499,7 +486,6 @@ export default function TrustBuilt3() {
                                 [
                                   "LIST2",
                                   "LIST3",
-                                  "LIST4",
                                   "SEARCH_YOU",
                                   "ERASE",
                                   "EXPLAIN",
@@ -508,7 +494,6 @@ export default function TrustBuilt3() {
                               (i === 2 &&
                                 [
                                   "LIST3",
-                                  "LIST4",
                                   "SEARCH_YOU",
                                   "ERASE",
                                   "EXPLAIN",
@@ -529,6 +514,7 @@ export default function TrustBuilt3() {
                                 {x}
                                 {i === 0 &&
                                   (ai.step === "ERASE" ||
+                                    ai.step === "EXPLAIN" ||
                                     ai.step === "DONE") && (
                                     <span className="rounded-full bg-emerald-400/10 px-2 py-1 text-[10px] text-emerald-400">
                                       Chosen
