@@ -1,0 +1,22 @@
+# GrowthBasket
+
+> GrowthBasket is a digital agency specializing in high-converting websites, Meta Ads campaigns, UI/UX design, SEO & search visibility, and conversion optimisation.
+
+## Core Pages
+- Home: /
+- About Us: /aboutus
+- Services Directory: /services
+- Pricing & Engagements: /pricing
+- Insights & Blog: /blog
+- Contact: /contactus
+
+## Service Blueprints
+- High-Converting Websites: /services/high-converting-websites
+- Meta Ads Campaigns: /services/meta-ads
+- SEO & Search Visibility: /services/seo-visibility
+- UI/UX Design: /services/ui-ux-design
+- Conversion Optimisation: /services/conversion-optimisation
+
+## Interactive Diagnostics
+- Why Meta Ads: /why-meta-ads
+- Why a Website: /why-website

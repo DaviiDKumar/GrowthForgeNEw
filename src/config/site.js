@@ -1,0 +1,61 @@
+/**
+ * Centralized site configuration.
+ * Canonical production URL is intentionally blank until explicitly confirmed
+ * and can be provided via VITE_SITE_URL or updated here in one place.
+ */
+const rawWhatsappNumber = (import.meta.env?.VITE_WHATSAPP_NUMBER || "").replace(
+  /\D+/g,
+  ""
+);
+
+export const siteConfig = {
+  brandName: "GrowthBasket",
+  // Leave empty until production domain is confirmed; override with VITE_SITE_URL.
+  canonicalOrigin: (import.meta.env?.VITE_SITE_URL || "").replace(/\/+$/, ""),
+  defaultTitle: "GrowthBasket",
+  navLinks: [
+    { name: "Home", href: "/" },
+    { name: "About Us", href: "/aboutus" },
+    { name: "Services", href: "/services" },
+    { name: "Pricing", href: "/pricing" },
+    { name: "Blog", href: "/blog" },
+    { name: "Contact", href: "/contactus" },
+  ],
+  serviceLinks: [
+    {
+      key: "websites",
+      name: "High-Converting Websites",
+      href: "/services/high-converting-websites",
+    },
+    {
+      key: "meta-ads",
+      name: "Meta Ads Campaigns",
+      href: "/services/meta-ads",
+    },
+    {
+      key: "seo",
+      name: "SEO & Visibility",
+      href: "/services/seo-visibility",
+    },
+  
+  ],
+  contact: {
+    email: "dk7641@gmail.com",
+    // Only exposed when a verified WhatsApp number is configured via VITE_WHATSAPP_NUMBER.
+    whatsappHref: rawWhatsappNumber ? `https://wa.me/${rawWhatsappNumber}` : "",
+    instagramHref: "https://www.instagram.com/growthbasket.in/",
+  },
+};
+
+/**
+ * Builds a canonical URL only when canonicalOrigin is configured.
+ * Returns "" safely when unconfigured so Phase 4 can enable canonicals cleanly.
+ */
+export function buildCanonicalUrl(pathname = "/") {
+  if (!siteConfig.canonicalOrigin) return "";
+  const normalized =
+    pathname === "/"
+      ? "/"
+      : `/${pathname.replace(/^\/+/, "").replace(/\/+$/, "")}`;
+  return `${siteConfig.canonicalOrigin}${normalized}`;
+}

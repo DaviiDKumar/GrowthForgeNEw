@@ -1,173 +1,140 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 
-const faqData = [
-    { 
-        id: "01",
-        tag: "CAPABILITIES",
-        question: 'What services do you offer?',
-        answer: 'We specialize in custom React development, brand identity engineering, and high-ROI Meta marketing. Every deployment is tailored to ensure your brand doesn’t just exist—it dominates.'
-    },
-    { 
-        id: "02",
-        tag: "TIMELINE",
-        question: 'How long does a project take?',
-        answer: 'Efficiency is baked into our protocol. Simple deployments take 3-5 days, while complex custom architecture is typically delivered within 2 weeks.'
-    },
-    { 
-        id: "03",
-        tag: "COMMERCE",
-        question: 'What is your pricing structure?',
-        answer: 'Our pricing is transparent and performance-focused. We offer fixed-price deployments for development and percentage-based models for ad scaling to maximize your ROI.'
-    },
-    { 
-        id: "04",
-        tag: "ASSETS",
-        question: 'Do I own the work?',
-        answer: 'Absolute ownership. All source code, design assets, and marketing data are fully transferred to you upon deployment. No hidden rights, no vendor lock-in.'
-    },
-    { 
-        id: "05",
-        tag: "ITERATION",
-        question: 'Can I request revisions?',
-        answer: 'Quality is a non-negotiable metric. We offer unlimited surgical revisions until the final output meets our high-performance standards.'
-    },
-    { 
-        id: "06",
-        tag: "INITIALIZE",
-        question: 'How do I get started?',
-        answer: 'Request a system audit via our terminal or email. We will analyze your goals and provide a strategic deployment roadmap within 24 hours.'
-    },
+import { StudioEyebrow } from "../components/ui/StudioPrimitives";
+
+const FAQ_ITEMS = [
+  {
+    id: "01",
+    tag: "Capabilities",
+    question: "What services do you offer?",
+    answer:
+      "We specialize in high-converting websites, brand & UI/UX design, SEO and search visibility, conversion optimisation, and performance-focused Meta Ads campaigns.",
+  },
+  {
+    id: "02",
+    tag: "Timeline",
+    question: "How long does a project take?",
+    answer:
+      "Focused single-page or starter builds typically launch within 3–5 days, while comprehensive custom websites and multi-channel setups are usually delivered within 2 weeks.",
+  },
+  {
+    id: "03",
+    tag: "Pricing",
+    question: "What is your pricing structure?",
+    answer:
+      "Our pricing is transparent and aligned with scope. We offer fixed-scope project builds for websites and structured management models for ongoing Meta Ads and optimisation.",
+  },
+  {
+    id: "04",
+    tag: "Ownership",
+    question: "Do I own the work?",
+    answer:
+      "Yes. All custom source code, design assets, and ad account data built for your engagement belong to you upon completion with no vendor lock-in.",
+  },
+  {
+    id: "05",
+    tag: "Revisions",
+    question: "Can I request revisions?",
+    answer:
+      "Yes. We iterate closely with your feedback during design and development so the final launch reflects your business accurately and clearly.",
+  },
+  {
+    id: "06",
+    tag: "Getting Started",
+    question: "How do I get started?",
+    answer:
+      "Send us a short brief through the contact page or email us directly. We review your current website or campaign setup and outline a clear next step within 24 hours.",
+  },
 ];
 
-const FAQSection = () => {
-    const [activeIndex, setActiveIndex] = useState(0);
-    const [imageHeight, setImageHeight] = useState('auto');
-    const faqContainerRef = useRef(null);
+export default function FAQSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
 
-    useEffect(() => {
-        const calculateHeight = () => {
-            if (faqContainerRef.current && window.innerWidth >= 1024) {
-                const height = faqContainerRef.current.clientHeight;
-                setImageHeight(`${height}px`);
-            } else {
-                setImageHeight('300px'); // Fixed height for mobile/tablet
-            }
-        };
+  const toggleAccordion = (index) => {
+    setActiveIndex((prev) => (prev === index ? null : index));
+  };
 
-        calculateHeight();
-        window.addEventListener('resize', calculateHeight);
+  return (
+    <section
+      data-surface="light"
+      className="border-t border-[var(--gb-border)] bg-[var(--gb-bg-secondary)] px-6 py-24 text-[var(--gb-ink)] sm:px-8 lg:px-12 lg:py-32"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Sticky Header + Studio Visual */}
+          <div className="lg:col-span-5">
+            <StudioEyebrow>Common Questions</StudioEyebrow>
+            <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-[var(--gb-ink)] sm:text-5xl">
+              Clear answers before we start.
+            </h2>
+            <p className="mt-4 font-sans text-base leading-relaxed text-[var(--gb-ink-secondary)]">
+              Everything business owners typically ask about timelines,
+              ownership, deliverables, and getting started.
+            </p>
 
-        const observer = typeof ResizeObserver !== 'undefined' && faqContainerRef.current
-            ? new ResizeObserver(calculateHeight)
-            : null;
-        if (observer && faqContainerRef.current) {
-            observer.observe(faqContainerRef.current);
-        }
-
-        return () => {
-            window.removeEventListener('resize', calculateHeight);
-            observer?.disconnect();
-        };
-    }, [activeIndex]); 
-
-    const toggleAccordion = (index) => {
-        setActiveIndex(prevIndex => (prevIndex === index ? null : index));
-    };
-
-    return (
-        <section className="bg-[#0a0a0a] text-white py-16 md:py-24 px-6 font-sans selection:bg-[#0356C9] overflow-hidden">
-            <div className="max-w-6xl mx-auto relative">
-                
-                <div className="absolute top-0 left-0 w-[1px] h-full bg-gradient-to-b from-transparent via-[#0356C9]/30 to-transparent -translate-x-10 hidden md:block" />
-
-                {/* --- HEADER --- */}
-                <div className="mb-12 md:mb-20">
-                    <div className="flex items-center gap-3 mb-6">
-                        <div className="h-[1px] w-12 bg-[#0356C9]"></div>
-                        <span className="text-[10px] font-mono tracking-[0.4em] text-[#0356C9] uppercase">SYSTEM.QUERY_LOG</span>
-                    </div>
-
-                    <h1 className="text-5xl md:text-8xl font-black tracking-tighter uppercase leading-[0.85]">
-                        ANY <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/20">
-                            QUESTIONS?
-                        </span>
-                    </h1>
-                </div>
-
-                <div className="w-full flex flex-col lg:flex-row items-stretch gap-10 lg:gap-20">
-                    
-                    {/* Image Panel - Visible on all screens now */}
-                    <div 
-                        className="w-full lg:w-[35%] lg:order-2 overflow-hidden relative grayscale transition-all duration-700 hover:grayscale-0 border border-white/5 order-1"
-                        style={{ height: imageHeight }}
-                    >
-                        <div className="absolute inset-0 z-10 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%)] bg-[length:100%_4px]"></div>
-                        <div className="absolute top-4 left-4 z-10 text-[8px] font-mono bg-black/80 text-[#0356C9] px-2 py-1">FRAME_ID: FAQ_SYS_01</div>
-                        
-                        <img
-                            src="/Faq2.jpg"
-                            onError={(e) => { e.target.onerror = null; e.target.src="https://placehold.co/800x1200/0a0a0a/0356C9?text=SYSTEM_STATUS"; }}
-                            alt="Technical Documentation"
-                            className="w-full h-full object-cover opacity-60 transition-opacity"
-                        />
-                    </div>
-
-                    {/* FAQ Accordion */}
-                    <div className="w-full lg:w-[65%] flex flex-col border-t border-white/5 order-2 lg:order-1" ref={faqContainerRef}>
-                        {faqData.map((item, index) => {
-                            const isOpen = activeIndex === index;
-                            return (
-                                <div key={index} className="w-full border-b border-white/5 relative group">
-                                    <button
-                                        className="flex cursor-pointer justify-between items-center text-left py-6 w-full group/btn"
-                                        onClick={() => toggleAccordion(index)}
-                                    >
-                                        <div className="flex flex-col gap-1">
-                                           
-                                            <span className={`text-lg md:text-xl font-black uppercase tracking-tighter transition-colors duration-300 ${isOpen ? 'text-white' : 'text-gray-300 group-hover/btn:text-gray-300'}`}>
-                                               {item.id}. &nbsp;{item.question}
-                                            </span>
-                                        </div>
-
-                                        {/* --- ARROW ICON (Up/Down) --- */}
-                                        <div className={`transition-transform duration-500 ${isOpen ? 'rotate-180' : 'rotate-0'}`}>
-                                            <svg 
-                                                width="20" 
-                                                height="20" 
-                                                viewBox="0 0 24 24" 
-                                                fill="none" 
-                                                stroke="#ffffff" 
-                                                strokeWidth="2.5" 
-                                                strokeLinecap="square" 
-                                                strokeLinejoin="inherit"
-                                            >
-                                                <path d="M6 9l6 6 6-6" />
-                                            </svg>
-                                        </div>
-                                    </button>
-
-                                    <div
-                                        className={`grid transition-all duration-500 ease-in-out ${
-                                            isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                                        }`}
-                                    >
-                                        <div className="overflow-hidden">
-                                            <div className="pb-8 pr-4 text-[11px] text-gray-400 font-bold leading-relaxed uppercase tracking-widest border-l border-[#0356C9] ml-1 pl-6">
-                                                {item.answer}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="absolute inset-0 bg-[#0356C9]/0 group-hover:bg-[#0356C9]/5 -z-10 transition-colors duration-500" />
-                                </div>
-                            );
-                        })}
-                    </div>
-                </div>
-
+            <div className="mt-8 overflow-hidden rounded-3xl border border-[var(--gb-border)] bg-[var(--gb-bg-interactive)]">
+              <img
+                src="/Faq2.jpg"
+                alt="GrowthBasket design and engineering workspace"
+                width={1200}
+                height={900}
+                loading="lazy"
+                className="h-56 w-full object-cover sm:h-64"
+              />
             </div>
-        </section>
-    );
-};
+          </div>
 
-export default FAQSection;
+          {/* Right Accessible Accordion */}
+          <div className="divide-y divide-[var(--gb-border)] border-y border-[var(--gb-border)] lg:col-span-7">
+            {FAQ_ITEMS.map((item, index) => {
+              const isOpen = activeIndex === index;
+              const panelId = `faq-panel-${item.id}`;
+              return (
+                <div key={item.id} className="py-1">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => toggleAccordion(index)}
+                    className="group flex w-full cursor-pointer items-center justify-between gap-4 py-6 text-left"
+                  >
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-mono text-xs text-[var(--gb-accent)]">
+                        {item.id}
+                      </span>
+                      <span className="font-display text-lg font-semibold tracking-tight text-[var(--gb-ink)] transition-colors group-hover:text-[var(--gb-accent)] sm:text-xl">
+                        {item.question}
+                      </span>
+                    </div>
+
+                    <ChevronDown
+                      className={`size-5 shrink-0 text-[var(--gb-ink-secondary)] transition-transform duration-300 ${
+                        isOpen ? "rotate-180 text-[var(--gb-accent)]" : ""
+                      }`}
+                    />
+                  </button>
+
+                  <div
+                    id={panelId}
+                    className={`grid transition-all duration-300 ease-out ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-6 pl-9 pr-4 font-sans text-sm leading-relaxed text-[var(--gb-ink-secondary)] sm:text-base">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

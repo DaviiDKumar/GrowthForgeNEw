@@ -1,24 +1,26 @@
-
-import FAQPage from "./Faq";
+import Hero from "./hero/Hero";
 import Howwework from "./Howwework";
+import ServicesShowcase from "./ServicesShowcase";
 import ProjectSection from "./Projects";
 import Testimonials from "./Testimonials";
-import ContactPage from "./Contact";
+import FAQPage from "./Faq";
 import BlogSection from "./Blog";
-import Hero from "./hero/Hero";
+import ContactPage from "./Contact";
 
 function Homepage() {
-    return (
-        <div>
-            <Hero />
-            <Howwework />
-            <ProjectSection />
-            <Testimonials />
-            <FAQPage />
-            <BlogSection />
-            <ContactPage />
-        </div>
-    );
+  return (
+    <main>
+      <Hero />
+      <Howwework />
+      <ServicesShowcase />
+      <ProjectSection />
+      <Testimonials />
+      <FAQPage />
+
+      <ContactPage />
+      <BlogSection />
+    </main>
+  );
 }
 
 export default Homepage;

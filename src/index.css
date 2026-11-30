@@ -8,42 +8,250 @@
   --color-accent: #2451FF;
   --color-accent-dark: #1B3FD1;
   --color-accent-light: #5C86FF;
+
+  --color-background: #050608;
+  --color-foreground: #F4F6FB;
+  --color-card: #0B0D12;
+  --color-card-foreground: #F4F6FB;
+  --color-popover: #0B0D12;
+  --color-popover-foreground: #F4F6FB;
+  --color-primary: #2451FF;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #12151E;
+  --color-secondary-foreground: #F4F6FB;
+  --color-muted: #12151E;
+  --color-muted-foreground: #A1A8B8;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-input: rgba(255, 255, 255, 0.14);
+  --color-ring: #2451FF;
+  --color-destructive: #EF4444;
 }
 
-:root {
-  --orange: #0356C9;
+/* =========================================================
+   DUAL-THEME ARCHITECTURE
+   - Default / Architectural: Dark Architectural World
+   - Editorial: Light Editorial World (Homepage)
+   - Surface overrides ([data-surface="dark" | "light"])
+     enable directed scroll chapters on the Homepage.
+========================================================= */
+
+:root,
+[data-surface="dark"] {
+  --gb-bg: #050608;
+  --gb-bg-secondary: #0B0D12;
+  --gb-bg-interactive: #12151E;
+  --gb-ink: #F4F6FB;
+  --gb-ink-secondary: #A1A8B8;
+  --gb-ink-muted: #646B7D;
+  --gb-accent: #2451FF;
+  --gb-accent-soft: #6E96FF;
+  --gb-accent-hover: #1B3FD1;
+  --gb-accent-ink: #FFFFFF;
+  --gb-border: rgba(255, 255, 255, 0.10);
+  --gb-border-strong: rgba(255, 255, 255, 0.18);
+  --gb-nav-bg: rgba(5, 6, 8, 0.88);
+  --gb-focus-ring: #6E96FF;
 }
 
+[data-theme="architectural"] {
+  --gb-bg: #08090A;
+  --gb-bg-secondary: #101112;
+  --gb-bg-interactive: #161719;
+  --gb-ink: #F1F0ED;
+  --gb-ink-secondary: #A5A49F;
+  --gb-ink-muted: #777873;
+  --gb-accent: #EAE9E5;
+  --gb-accent-soft: #D4D2CC;
+  --gb-accent-hover: #FFFFFF;
+  --gb-accent-ink: #111210;
+  --gb-border: rgba(255, 255, 255, 0.10);
+  --gb-border-strong: rgba(255, 255, 255, 0.22);
+  --gb-nav-bg: rgba(8, 9, 10, 0.90);
+  --gb-focus-ring: #EAE9E5;
+}
 
-/* Font for the sidebar logo */
+[data-theme="editorial"],
+[data-surface="light"] {
+  --gb-bg: #F6F4EF;
+  --gb-bg-secondary: #EFEEE9;
+  --gb-bg-interactive: #FFFFFF;
+  --gb-ink: #171717;
+  --gb-ink-secondary: #66645F;
+  --gb-ink-muted: #8E8B84;
+  --gb-accent: #C87543;
+  --gb-accent-soft: #E8B18D;
+  --gb-accent-hover: #B16233;
+  --gb-accent-ink: #FFFFFF;
+  --gb-border: rgba(23, 23, 23, 0.10);
+  --gb-border-strong: rgba(23, 23, 23, 0.22);
+  --gb-nav-bg: rgba(246, 244, 239, 0.90);
+  --gb-focus-ring: #C87543;
+}
+
+/* =========================================================
+   BASE TYPOGRAPHY & ACCESSIBLE DEFAULTS
+========================================================= */
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--gb-bg);
+    color: var(--gb-ink);
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--gb-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* =========================================================
+   SHARED DESIGN SYSTEM FOUNDATIONS
+========================================================= */
+
+.gb-surface {
+  background-color: var(--gb-bg);
+  color: var(--gb-ink);
+}
+
+.gb-surface-secondary {
+  background-color: var(--gb-bg-secondary);
+  color: var(--gb-ink);
+}
+
+.gb-surface-interactive {
+  background-color: var(--gb-bg-interactive);
+  color: var(--gb-ink);
+  border: 1px solid var(--gb-border);
+}
+
+.gb-hairline {
+  border-color: var(--gb-border);
+}
+
+.gb-type-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.gb-type-body {
+  font-family: var(--font-sans);
+  color: var(--gb-ink-secondary);
+  line-height: 1.65;
+}
+
+.gb-type-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--gb-accent);
+  color: var(--gb-accent-ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gb-btn-primary:hover {
+  background-color: var(--gb-accent-hover);
+  transform: translateY(-1px);
+}
+
+.gb-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--gb-border-strong);
+  background-color: transparent;
+  color: var(--gb-ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gb-btn-secondary:hover {
+  border-color: var(--gb-accent);
+  color: var(--gb-accent);
+  transform: translateY(-1px);
+}
+
+.gb-link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--gb-ink-secondary);
+  transition: color 0.25s ease;
+}
+
+.gb-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gb-link-underline:hover {
+  color: var(--gb-ink);
+}
+
+.gb-link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* =========================================================
+   REDUCED-MOTION FOUNDATION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .navlogo {
-
   font-family: "Boldonse", system-ui;
   font-weight: 400;
   font-style: normal;
-
 }
-
-.funnel-sans {
-  font-family: "Funnel Sans", sans-serif;
-  font-optical-sizing: auto;
-
-}
-
-.passero-one {
-  font-family: "Passero One", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-.alegreya-sc {
-  font-family: "Alegreya SC", serif;
-
-  font-style: normal;
-}
-
 
 .iceland {
   font-family: "Iceland", sans-serif;
-
-
 }

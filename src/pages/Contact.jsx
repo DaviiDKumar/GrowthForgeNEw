@@ -134,14 +134,14 @@ const ContactPage = () => {
                         <div className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start">
                             <FiInstagram className="text-white w-10 h-10 mb-4" />
 
-                            <p className="text-gray-300">@growthforge.in</p>
+                            <p className="text-gray-300">@growthbasket.in</p>
                         </div>
 
                         {/* LinkedIn Card */}
                         <div className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start">
                             <FiLinkedin className="text-white w-10 h-10 mb-4" />
 
-                            <p className="text-gray-300">DataTechService</p>
+                            <p className="text-gray-300">GrowthBasket</p>
                         </div>
                     </div>
 

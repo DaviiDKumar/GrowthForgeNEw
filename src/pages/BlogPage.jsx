@@ -1,20 +1,16 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { FiArrowRight, FiClock, FiTag } from "react-icons/fi";
+import { useState, useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
+import { ArrowUpRight, ChevronRight, Clock, Search, Tag } from "lucide-react";
 import { Link } from "react-router-dom";
-import { blogPosts as posts } from "../data/blogPosts";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.65,
-      ease: "easeOut",
-    },
-  },
-};
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { blogPosts as posts } from "../data/blogPosts";
 
 const categories = [
   "All",
@@ -26,364 +22,210 @@ const categories = [
   "Business",
 ];
 
+const ARTICLE_COVERS = ["/b1.jpg", "/b4.jpg", "/b3.jpg", "/b2.jpg"];
+
 const BlogPage = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [query, setQuery] = useState("");
+  const mainRef = useRef(null);
+  const reducedMotion = useReducedMotion();
 
-  const filteredPosts =
-    selectedCategory === "All"
-      ? posts.slice(1)
-      : posts.filter(
-          (post) =>
-            post.category.toLowerCase() === selectedCategory.toLowerCase()
-        );
+  const { scrollYProgress } = useScroll({ target: mainRef });
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+  });
+
+  const q = query.trim().toLowerCase();
+
+  const filteredPosts = posts.filter((post) => {
+    const matchesCategory =
+      selectedCategory === "All" ||
+      post.category.toLowerCase() === selectedCategory.toLowerCase();
+    const matchesQuery =
+      !q ||
+      post.title.toLowerCase().includes(q) ||
+      post.excerpt.toLowerCase().includes(q) ||
+      post.category.toLowerCase().includes(q);
+    return matchesCategory && matchesQuery;
+  });
+
+  const leadPost = posts[0];
+
   return (
-    <section className="relative min-h-screen overflow-hidden bg-white text-slate-900">
-      {/* =====================================================
-          BACKGROUND GRID
-      ====================================================== */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.55]"
-        style={{
-          backgroundImage:
-            "linear-gradient(#EEF1F6 1px, transparent 1px), linear-gradient(90deg, #EEF1F6 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-        }}
-      />
-
-      {/* Glow */}
-      <div className="pointer-events-none absolute -right-40 top-20 h-[500px] w-[500px] rounded-full bg-blue-100/50 blur-3xl" />
-
-      <div className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
-        {/* =====================================================
-            HERO
-        ====================================================== */}
+    <main
+      ref={mainRef}
+      className="relative min-h-screen overflow-x-clip bg-[#08090A] text-[#F1F0ED]"
+    >
+      {!reducedMotion && (
         <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeUp}
+          aria-hidden="true"
+          style={{ scaleX: progress, transformOrigin: "left" }}
+          className="fixed left-0 top-0 z-[115] h-[2px] w-full bg-[#B9B8B2]"
+        />
+      )}
+
+      <div className="mx-auto max-w-[1400px] px-6 pb-28 sm:px-10 lg:px-16">
+        {/* BREADCRUMB */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex items-center gap-2 pt-28 text-xs text-[#777873]"
         >
-          <div className="mb-7 flex items-center gap-3">
-            <div className="h-px w-10 bg-[#0356C9]" />
-
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.35em] text-[#0356C9]">
-              Insights / 01
-            </span>
-          </div>
-
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <h1 className="font-display text-5xl font-black uppercase leading-[0.88] tracking-[-0.055em] text-slate-900 sm:text-6xl md:text-7xl lg:text-8xl">
-                THINK
-                <br />
-                <span className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-300 bg-clip-text text-transparent">
-                  DIGITAL.
-                </span>
-              </h1>
-            </div>
-
-            <div className="lg:col-span-4">
-              <p className="border-l-2 border-[#0356C9] pl-5 text-sm leading-7 text-slate-500 sm:text-base sm:leading-8">
-                Practical ideas about advertising, websites, trust, and
-                turning online attention into real business opportunities.
-              </p>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* =====================================================
-            FEATURED ARTICLE
-        ====================================================== */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={fadeUp}
-          className="mt-20 sm:mt-24"
-        >
-          <Link
-            to={`/blog/${posts[0].id}`}
-            className="group relative block overflow-hidden rounded-3xl bg-slate-950 text-white"
-          >
-            {/* Grid */}
-            <div
-              className="pointer-events-none absolute inset-0 opacity-20"
-              style={{
-                backgroundImage:
-                  "linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px)",
-                backgroundSize: "40px 40px",
-              }}
-            />
-
-            {/* Blue glow */}
-            <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-600/20 blur-3xl transition-transform duration-700 group-hover:scale-125" />
-
-            <div className="relative grid gap-10 p-7 sm:p-10 lg:grid-cols-12 lg:gap-16 lg:p-14">
-              <div className="lg:col-span-7">
-                <div className="flex items-center gap-3">
-                  <span className="rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1.5 font-mono text-[8px] font-semibold uppercase tracking-[0.25em] text-blue-400">
-                    Featured
-                  </span>
-
-                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/30">
-                    {posts[0].category}
-                  </span>
-                </div>
-
-                <h2 className="mt-8 font-display text-4xl font-black uppercase leading-[0.92] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-                  {posts[0].title}
-                </h2>
-
-                <p className="mt-7 max-w-2xl text-sm leading-7 text-white/50 sm:text-base sm:leading-8">
-                  {posts[0].excerpt}
-                </p>
-
-                <div className="mt-9 flex flex-wrap items-center gap-5">
-                  <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">
-                    {posts[0].date}
-                  </span>
-
-                  <span className="h-1 w-1 rounded-full bg-white/20" />
-
-                  <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-white/35">
-                    <FiClock />
-                    {posts[0].read}
-                  </span>
-                </div>
-
-                <div className="mt-10 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition-all duration-300 group-hover:bg-[#0356C9] group-hover:text-white">
-                  Read Article
-                  <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-                </div>
-              </div>
-
-              {/* Article visual */}
-              <div className="hidden lg:col-span-5 lg:block">
-                <div className="relative h-full min-h-[360px] overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
-                  <div className="absolute inset-6 rounded-xl border border-white/10 p-6">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-white/30">
-                        DATA / 01
-                      </span>
-
-                      <span className="h-2 w-2 rounded-full bg-blue-500" />
-                    </div>
-
-                    <div className="mt-16">
-                      <div className="h-2 w-20 rounded-full bg-blue-500" />
-
-                      <div className="mt-5 h-7 w-[85%] rounded bg-white/90" />
-                      <div className="mt-2 h-7 w-[65%] rounded bg-white/20" />
-
-                      <div className="mt-8 space-y-2">
-                        <div className="h-2 w-[90%] rounded bg-white/10" />
-                        <div className="h-2 w-[75%] rounded bg-white/10" />
-                        <div className="h-2 w-[82%] rounded bg-white/10" />
-                      </div>
-                    </div>
-
-                    <div className="absolute bottom-6 left-6 right-6">
-                      <div className="flex items-end gap-2">
-                        <div className="h-10 flex-1 rounded-t bg-blue-500/70" />
-                        <div className="h-20 flex-1 rounded-t bg-blue-500" />
-                        <div className="h-14 flex-1 rounded-t bg-blue-400/70" />
-                        <div className="h-28 flex-1 rounded-t bg-blue-500" />
-                        <div className="h-18 flex-1 rounded-t bg-blue-300/60" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <Link to="/" className="transition-colors hover:text-white">
+            Home
           </Link>
-        </motion.div>
+          <ChevronRight size={13} />
+          <span className="text-[#D4D2CC]">Insights</span>
+        </nav>
 
-        {/* =====================================================
-            BLOG HEADER
-        ====================================================== */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeUp}
-          className="mt-24 flex flex-col gap-5 border-b border-slate-200 pb-8 sm:mt-28 lg:flex-row lg:items-end lg:justify-between"
-        >
+        {/* HEADER */}
+        <div className="flex flex-col gap-8 border-b border-white/10 pb-12 pt-12 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="mb-3 font-mono text-[9px] font-semibold uppercase tracking-[0.3em] text-[#0356C9]">
-              // 02 — Latest Thinking
-            </p>
-
-            <h2 className="font-display text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-slate-900 sm:text-5xl lg:text-6xl">
-              THE
-              <br />
-              <span className="text-slate-300">LATEST.</span>
-            </h2>
+            <div className="flex items-center gap-4 text-xs uppercase tracking-[0.2em] text-[#92928D]">
+              <span className="h-px w-10 bg-[#777873]" />
+              Journal &amp; notes
+            </div>
+            <h1 className="mt-6 font-display text-[clamp(2.75rem,7vw,6.25rem)] font-medium leading-[0.95] tracking-[-0.045em]">
+              Think digital<span className="text-[#777873]">.</span>
+            </h1>
           </div>
 
-          <p className="max-w-md text-sm leading-7 text-slate-500">
-            No marketing jargon. Just useful ideas for businesses trying to
-            get noticed, build trust, and generate more enquiries online.
-          </p>
-        </motion.div>
-
-        {/* =====================================================
-            CATEGORY FILTER
-        ====================================================== */}
-        <div className="flex flex-wrap gap-2 py-7">
-          {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setSelectedCategory(category)}
-              className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] transition-all duration-300 ${
-                selectedCategory === category
-                  ? "border-[#0356C9] bg-[#0356C9] text-white"
-                  : "border-slate-200 bg-white text-slate-400 hover:border-[#0356C9] hover:text-[#0356C9]"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+          <div className="relative w-full lg:w-80">
+            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#777873]" />
+            <Input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search articles"
+              aria-label="Search articles"
+              className="h-11 rounded-full border-white/15 bg-[#101112] pl-11 text-[#F1F0ED] placeholder:text-[#777873]"
+            />
+          </div>
         </div>
 
-        {/* =====================================================
-            POSTS GRID
-        ====================================================== */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filteredPosts.map((post, index) => (
-            <motion.div
-              key={post.id}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, amount: 0.15 }}
-              variants={fadeUp}
-              transition={{ delay: index * 0.08 }}
-            >
-              <Link
-                to={`/blog/${post.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition-all duration-500 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_25px_70px_rgba(15,23,42,0.08)]"
-              >
-                {/* Article image / visual */}
-                <div className="relative h-52 overflow-hidden bg-[#F8FAFC]">
-                  <div
-                    className="absolute inset-0 opacity-60"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(#E8ECF2 1px, transparent 1px), linear-gradient(90deg, #E8ECF2 1px, transparent 1px)",
-                      backgroundSize: "28px 28px",
-                    }}
-                  />
-
-                  <div className="absolute inset-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-transform duration-500 group-hover:scale-[1.02]">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.2em] text-[#0356C9]">
-                        {post.id}
-                      </span>
-
-                      <FiArrowRight className="text-slate-300 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#0356C9]" />
-                    </div>
-
-                    <div className="mt-8">
-                      <div className="h-1.5 w-12 rounded-full bg-[#0356C9]" />
-
-                      <div className="mt-4 h-4 w-[90%] rounded-full bg-slate-800" />
-                      <div className="mt-2 h-4 w-[65%] rounded-full bg-slate-200" />
-
-                      <div className="mt-5 space-y-2">
-                        <div className="h-1.5 w-[85%] rounded-full bg-slate-100" />
-                        <div className="h-1.5 w-[72%] rounded-full bg-slate-100" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-2 font-mono text-[8px] font-semibold uppercase tracking-[0.2em] text-[#0356C9]">
-                      <FiTag />
-                      {post.category}
-                    </span>
-
-                    <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-slate-300">
-                      {post.id}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-5 font-display text-2xl font-black uppercase leading-[0.95] tracking-[-0.035em] text-slate-900">
-                    {post.title}
-                  </h3>
-
-                  <p className="mt-4 flex-1 text-sm leading-6 text-slate-500">
-                    {post.excerpt}
-                  </p>
-
-                  <div className="mt-7 flex items-center justify-between border-t border-slate-100 pt-5">
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono text-[8px] uppercase tracking-[0.15em] text-slate-400">
-                        {post.date}
-                      </span>
-
-                      <span className="h-1 w-1 rounded-full bg-slate-300" />
-
-                      <span className="flex items-center gap-1 font-mono text-[8px] uppercase tracking-[0.15em] text-slate-400">
-                        <FiClock />
-                        {post.read}
-                      </span>
-                    </div>
-
-                    <FiArrowRight className="text-slate-300 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#0356C9]" />
-                  </div>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* =====================================================
-            BOTTOM CTA
-        ====================================================== */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeUp}
-          className="mt-24 border-y border-slate-200 py-10 sm:mt-28"
-        >
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.3em] text-[#0356C9]">
-                Still figuring it out?
-              </p>
-
-              <h2 className="mt-3 font-display text-3xl font-black uppercase leading-[0.95] tracking-[-0.04em] text-slate-900 sm:text-4xl">
-                LET'S TALK ABOUT
-                <span className="text-slate-300"> YOUR BUSINESS.</span>
-              </h2>
-            </div>
-
+        {/* FEATURED ARTICLE */}
+        {selectedCategory === "All" && !q && (
+          <div className="mt-14">
             <Link
-              to="/contactus"
-              className="group flex w-fit shrink-0 items-center gap-4 rounded-full bg-slate-900 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#0356C9]"
+              to={`/blog/${leadPost.id}`}
+              className="group grid overflow-hidden border border-white/10 bg-[#101112] transition-colors hover:border-white/30 lg:grid-cols-12"
             >
-              Start a Conversation
-              <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+              <div className="aspect-[16/10] overflow-hidden border-b border-white/10 lg:col-span-5 lg:aspect-auto lg:border-b-0 lg:border-r">
+                <img
+                  src="/b1.jpg"
+                  alt={leadPost.title}
+                  width={960}
+                  height={640}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-7">
+                <div>
+                  <div className="flex items-center gap-3 text-xs uppercase tracking-[0.16em]">
+                    <span className="rounded-full border border-white/20 px-3 py-1 text-[#EAE9E5]">
+                      Featured
+                    </span>
+                    <span className="text-[#777873]">{leadPost.category}</span>
+                  </div>
+
+                  <h2 className="mt-6 font-display text-3xl font-medium leading-tight tracking-[-0.03em] text-[#F1F0ED] sm:text-4xl">
+                    {leadPost.title}
+                  </h2>
+
+                  <p className="mt-4 text-sm leading-8 text-[#92928D] sm:text-base">
+                    {leadPost.excerpt}
+                  </p>
+                </div>
+
+                <div className="mt-10 flex items-center justify-between border-t border-white/10 pt-6 text-xs text-[#777873]">
+                  <span className="flex items-center gap-2">
+                    <Clock className="size-3.5" />
+                    {leadPost.date} · {leadPost.read}
+                  </span>
+                  <span className="inline-flex items-center gap-2 text-sm text-[#EAE9E5] group-hover:text-white">
+                    Read article
+                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
+              </div>
             </Link>
           </div>
-        </motion.div>
+        )}
 
-        {/* Technical footer label */}
-        <div className="mt-8 flex items-center justify-between">
-          <span className="font-mono text-[8px] uppercase tracking-[0.25em] text-slate-300">
-            DataTechService / Insights
-          </span>
+        {/* CATEGORY FILTER */}
+        <div className="mt-14 border-b border-white/10 pb-6">
+          <Tabs value={selectedCategory} onValueChange={setSelectedCategory}>
+            <TabsList className="flex h-auto flex-wrap justify-start gap-2.5 bg-transparent p-0">
+              {categories.map((category) => (
+                <TabsTrigger
+                  key={category}
+                  value={category}
+                  className="cursor-pointer rounded-full border border-white/15 bg-transparent px-5 py-2 text-xs text-[#92928D] transition-all data-[state=active]:border-white data-[state=active]:bg-[#EAE9E5] data-[state=active]:text-[#111210]"
+                >
+                  {category}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+        </div>
 
-          <span className="font-mono text-[8px] uppercase tracking-[0.25em] text-slate-300">
-            2026
-          </span>
+        {/* ARTICLE GRID */}
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {filteredPosts.length === 0 ? (
+            <p className="text-sm text-[#92928D]">
+              No articles matched your search.
+            </p>
+          ) : (
+            filteredPosts.map((post, index) => (
+              <Link
+                key={post.id}
+                to={`/blog/${post.id}`}
+                className="group flex flex-col justify-between border border-white/10 bg-[#101112] transition-colors hover:border-white/30"
+              >
+                <div>
+                  <div className="aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#08090A]">
+                    <img
+                      src={ARTICLE_COVERS[index % ARTICLE_COVERS.length]}
+                      alt={post.title}
+                      width={800}
+                      height={500}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="p-7">
+                    <div className="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-[#777873]">
+                      <span className="flex items-center gap-1.5 text-[#A5A49F]">
+                        <Tag className="size-3" />
+                        {post.category}
+                      </span>
+                      <span>{post.read}</span>
+                    </div>
+
+                    <h2 className="mt-4 font-display text-2xl font-medium leading-snug tracking-[-0.02em] text-[#EAE9E5] group-hover:text-white">
+                      {post.title}
+                    </h2>
+
+                    <p className="mt-3 text-sm leading-7 text-[#92928D]">
+                      {post.excerpt}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-white/10 px-7 py-4 text-xs text-[#777873]">
+                  <span>{post.date}</span>
+                  <span className="inline-flex items-center gap-1.5 text-[#EAE9E5] group-hover:text-white">
+                    Read
+                    <ArrowUpRight className="size-3.5" />
+                  </span>
+                </div>
+              </Link>
+            ))
+          )}
         </div>
       </div>
-    </section>
+    </main>
   );
 };
 

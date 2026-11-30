@@ -1,94 +1,146 @@
-import React from "react";
+import { useRef } from "react";
 import { useParams, Link } from "react-router-dom";
-import { FiArrowLeft, FiArrowRight, FiClock, FiTag } from "react-icons/fi";
+import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowUpRight, ChevronRight, Clock, Tag } from "lucide-react";
+
 import { blogPosts } from "../data/blogPosts";
 
 const BlogPostPage = () => {
   const { id } = useParams();
-  const post = blogPosts.find((item) => item.id === id);
+  const postIndex = blogPosts.findIndex((item) => item.id === id);
+  const post = blogPosts[postIndex];
+  const nextPost =
+    postIndex >= 0 ? blogPosts[(postIndex + 1) % blogPosts.length] : null;
+
+  const mainRef = useRef(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: mainRef });
+  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
   if (!post) {
     return (
-      <section className="flex min-h-[70vh] flex-col items-center justify-center bg-white px-6 py-32 text-center text-slate-900">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#0356C9]">
-          404 / Article Not Found
+      <main className="flex min-h-[75vh] flex-col items-center justify-center bg-[#08090A] px-6 py-32 text-center text-[#F1F0ED]">
+        <p className="text-xs uppercase tracking-[0.2em] text-[#777873]">
+          404 · Not found
         </p>
-        <h1 className="mt-4 font-display text-4xl font-black uppercase tracking-tight sm:text-5xl">
-          Article Not Found
+        <h1 className="mt-5 font-display text-4xl font-medium tracking-[-0.04em] sm:text-5xl">
+          Article not found<span className="text-[#777873]">.</span>
         </h1>
         <Link
           to="/blog"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0356C9]"
+          className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#EAE9E5] px-7 py-3.5 text-sm font-medium text-[#111210] transition-colors hover:bg-white"
         >
-          <FiArrowLeft />
-          Back to Insights
+          <ArrowLeft className="size-4" />
+          Back to insights
         </Link>
-      </section>
+      </main>
     );
   }
 
   return (
-    <article className="relative min-h-screen overflow-hidden bg-white text-slate-900">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.45]"
-        style={{
-          backgroundImage:
-            "linear-gradient(#EEF1F6 1px, transparent 1px), linear-gradient(90deg, #EEF1F6 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-        }}
-      />
+    <article
+      ref={mainRef}
+      className="relative min-h-screen overflow-x-clip bg-[#08090A] text-[#F1F0ED]"
+    >
+      {!reducedMotion && (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: progress, transformOrigin: "left" }}
+          className="fixed left-0 top-0 z-[115] h-[2px] w-full bg-[#B9B8B2]"
+        />
+      )}
 
-      <div className="relative mx-auto max-w-4xl px-5 py-28 sm:px-8 sm:py-32 lg:px-12">
+      <div className="mx-auto max-w-3xl px-6 pb-28 pt-28 sm:px-8">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#777873]"
+        >
+          <Link to="/" className="transition-colors hover:text-white">
+            Home
+          </Link>
+          <ChevronRight className="size-3.5" />
+          <Link to="/blog" className="transition-colors hover:text-white">
+            Insights
+          </Link>
+          <ChevronRight className="size-3.5" />
+          <span className="truncate text-[#D4D2CC]">{post.category}</span>
+        </nav>
+
         <Link
           to="/blog"
-          className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 transition hover:text-[#0356C9]"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#777873] transition-colors hover:text-white"
         >
-          <FiArrowLeft />
-          Back to Insights
+          <ArrowLeft className="size-3.5" />
+          Back to insights
         </Link>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0356C9]">
-            <FiTag />
+        <div className="mt-10 flex flex-wrap items-center gap-4 text-xs uppercase tracking-[0.16em] text-[#777873]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-[#D4D2CC]">
+            <Tag className="size-3" />
             {post.category}
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-slate-400">
-            {post.date}
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-slate-400">
-            <FiClock />
+          <span>{post.date}</span>
+          <span className="inline-flex items-center gap-1.5">
+            <Clock className="size-3.5" />
             {post.read}
           </span>
         </div>
 
-        <h1 className="mt-6 font-display text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] text-slate-900 sm:text-5xl lg:text-6xl">
+        <h1 className="mt-8 font-display text-4xl font-medium leading-[1.06] tracking-[-0.04em] text-[#F1F0ED] sm:text-6xl">
           {post.title}
         </h1>
 
-        <p className="mt-6 border-l-2 border-[#0356C9] pl-5 text-lg leading-8 text-slate-600">
+        <p className="mt-8 border-l border-white/25 pl-6 text-lg leading-[1.85] text-[#A5A49F]">
           {post.excerpt}
         </p>
 
-        <div className="mt-12 space-y-6 border-t border-slate-200 pt-10 text-base leading-8 text-slate-700 sm:text-lg">
+        <div className="my-12 h-px w-full bg-white/10" />
+
+        <div className="space-y-7 text-base leading-[1.95] text-[#D4D2CC] sm:text-lg">
           {post.content.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
         </div>
 
-        <div className="mt-16 rounded-3xl bg-slate-950 p-8 text-white sm:p-10">
-          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-blue-400">
-            Next Step
-          </p>
-          <h2 className="mt-3 font-display text-2xl font-black uppercase tracking-tight sm:text-3xl">
+        {nextPost && (
+          <Link
+            to={`/blog/${nextPost.id}`}
+            className="group mt-16 flex items-center justify-between gap-6 border border-white/10 bg-[#101112] p-7 transition-colors hover:border-white/30"
+          >
+            <div>
+              <p className="text-xs uppercase tracking-[0.18em] text-[#777873]">
+                Next article
+              </p>
+              <p className="mt-2 font-display text-xl font-medium text-[#EAE9E5] group-hover:text-white">
+                {nextPost.title}
+              </p>
+            </div>
+            <ArrowUpRight className="size-5 shrink-0 text-[#777873] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+          </Link>
+        )}
+
+        <div className="mt-10 border border-white/10 bg-[#101112] p-8 sm:p-10">
+          <span className="text-xs uppercase tracking-[0.2em] text-[#777873]">
+            Next step
+          </span>
+          <h2 className="mt-4 font-display text-2xl font-medium text-[#F1F0ED] sm:text-3xl">
             Want to apply this to your business?
           </h2>
-          <Link
-            to="/contactus"
-            className="group mt-6 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-slate-900 transition hover:bg-[#0356C9] hover:text-white"
-          >
-            Start a Conversation
-            <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+          <div className="mt-7 flex flex-wrap gap-4">
+            <Link
+              to="/contactus"
+              className="group inline-flex items-center gap-4 rounded-full bg-[#EAE9E5] px-7 py-3.5 text-sm font-medium text-[#111210] transition-colors hover:bg-white"
+            >
+              Start a conversation
+              <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-3 rounded-full border border-white/20 px-7 py-3.5 text-sm text-[#D0CFC9] transition-colors hover:border-white/50 hover:text-white"
+            >
+              Explore services
+            </Link>
+          </div>
         </div>
       </div>
     </article>

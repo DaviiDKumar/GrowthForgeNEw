@@ -1,48 +1,18 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
-const Testimonials = () => {
-  const reviews = [
-    {
-      id: 1,
-      name: "Meta Ads Client",
-      location: "India",
-      text: "They've been managing our Meta Ads for over a year, and the biggest difference has been consistency. We're able to generate relevant leads on a regular basis without constantly having to worry about the campaigns.",
-      tag: "Meta Ads • 1+ Year",
-    },
-    {
-      id: 2,
-      name: "Devraj",
-      location: "Data Entry Dashboard",
-      text: "They built a complete data-entry dashboard that made our workflow much easier to manage. From assigning work to tracking submissions and keeping everything organised, the system has made our daily operations much more efficient.",
-      tag: "Dashboard Development",
-    },
-    {
-      id: 3,
-      name: "Lamoria Travels",
-      location: "Chirawa, Rajasthan",
-      text: "Crafted our visiting card and brochure with exceptional attention to detail. Both designs are elegant, professional, and visually appealing—perfectly reflecting our brand's identity.",
-      tag: "Branding & Brochure",
-    },
-    {
-      id: 4,
-      name: "Shruti Bhardwaj",
-      location: "RK Vyas Industries, Rajasthan",
-      text: "Did an outstanding job creating our label. The design is sleek, sophisticated, and perfectly captures the essence of our brand. We couldn't be happier with the result!",
-      tag: "Label Design",
-    },
-    {
-      id: 5,
-      name: "Ankit",
-      location: "Hotel Booking Project",
-      text: "The hotel booking website design was intuitive and user-friendly. They delivered a flawless interface that will significantly improve our conversion rates.",
-      tag: "UI/UX Development",
-    },
-  ];
+import { VERIFIED_TESTIMONIALS } from "../data/work";
+import { StudioEyebrow } from "../components/ui/StudioPrimitives";
+import { MOTION_EASE } from "../components/motion/motionTokens";
 
+export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const reducedMotion = useReducedMotion();
+
+  const reviews = VERIFIED_TESTIMONIALS;
+  const review = reviews[activeIndex];
 
   const nextReview = () => {
     setDirection(1);
@@ -51,245 +21,122 @@ const Testimonials = () => {
 
   const previousReview = () => {
     setDirection(-1);
-    setActiveIndex(
-      (prev) => (prev - 1 + reviews.length) % reviews.length
-    );
+    setActiveIndex((prev) => (prev - 1 + reviews.length) % reviews.length);
   };
 
   const goToReview = (index) => {
     if (index === activeIndex) return;
-
     setDirection(index > activeIndex ? 1 : -1);
     setActiveIndex(index);
   };
 
-  const review = reviews[activeIndex];
-
   return (
-    <section className="bg-[#F8FAFC] py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-
-        {/* ==================================================
-            HEADER
-        ================================================== */}
-
-        <div className="mb-14 flex flex-col justify-between gap-8 border-b border-gray-200 pb-8 md:mb-20 lg:flex-row lg:items-end">
-
-          <div className="max-w-4xl">
-
-            <div className="mb-5 flex items-center gap-4">
-              <div className="h-px w-12 bg-blue-600" />
-
-              <span className="text-[9px] font-bold uppercase tracking-[0.5em] text-blue-800 md:text-[10px]">
-                Testimonials
-              </span>
-            </div>
-
-            <h2 className="passero-one text-6xl leading-[0.95] tracking-tighter text-[#1A1A1A] md:text-8xl lg:text-[100px]">
-              What Our Clients
-              <br />
-              <span className="text-blue-800">
-                Say About Us
-              </span>
+    <section
+      data-surface="light"
+      className="border-t border-[var(--gb-border)] bg-[var(--gb-bg)] px-6 py-24 text-[var(--gb-ink)] sm:px-8 lg:px-12 lg:py-32"
+    >
+      <div className="mx-auto max-w-7xl">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-6 border-b border-[var(--gb-border)] pb-8 lg:flex-row lg:items-end">
+          <div>
+            <StudioEyebrow>Client Feedback</StudioEyebrow>
+            <h2 className="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] text-[var(--gb-ink)] sm:text-5xl lg:text-6xl">
+              What clients say after working with us.
             </h2>
-
           </div>
 
-          {/* Counter */}
-
-          <div className="flex items-center gap-3 font-mono text-xs text-gray-400">
-
-            <span className="text-blue-800">
+          <div className="flex items-center gap-2 font-mono text-xs text-[var(--gb-ink-muted)]">
+            <span className="font-semibold text-[var(--gb-accent)]">
               {String(activeIndex + 1).padStart(2, "0")}
             </span>
-
             <span>/</span>
-
-            <span>
-              {String(reviews.length).padStart(2, "0")}
-            </span>
-
+            <span>{String(reviews.length).padStart(2, "0")}</span>
           </div>
-
         </div>
 
-
-        {/* ==================================================
-            TESTIMONIAL VIEWPORT
-        ================================================== */}
-
-        <div className="relative h-[500px] overflow-hidden sm:h-[440px] md:h-[360px] lg:h-[330px]">
-
-          <AnimatePresence
-            mode="wait"
-            custom={direction}
-          >
-
+        {/* Quote Stage */}
+        <div className="relative min-h-[280px] py-12 sm:min-h-[240px] lg:py-16">
+          <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={review.id}
               custom={direction}
-              initial={{
-                opacity: 0,
-                x: direction > 0 ? 100 : -100,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-              }}
-              exit={{
-                opacity: 0,
-                x: direction > 0 ? -100 : 100,
-              }}
-              transition={{
-                duration: 0.55,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="absolute inset-0 flex items-center"
+              initial={
+                reducedMotion
+                  ? false
+                  : { opacity: 0, x: direction > 0 ? 36 : -36 }
+              }
+              animate={{ opacity: 1, x: 0 }}
+              exit={
+                reducedMotion
+                  ? undefined
+                  : { opacity: 0, x: direction > 0 ? -36 : 36 }
+              }
+              transition={{ duration: 0.4, ease: MOTION_EASE }}
+              className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16"
             >
+              <blockquote className="lg:col-span-8">
+                <p className="font-display text-2xl font-medium leading-[1.3] tracking-[-0.02em] text-[var(--gb-ink)] sm:text-3xl lg:text-4xl">
+                  &ldquo;{review.text}&rdquo;
+                </p>
+              </blockquote>
 
-              <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-20">
+              <div className="flex flex-col justify-between border-t border-[var(--gb-border)] pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                <span className="inline-flex w-fit rounded-full border border-[var(--gb-border)] bg-[var(--gb-bg-secondary)] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--gb-accent)]">
+                  {review.tag}
+                </span>
 
-                {/* ==================================================
-                    QUOTE
-                ================================================== */}
-
-                <div className="relative lg:col-span-8">
-
-                  {/* Decorative Quote */}
-
-                  <span className="pointer-events-none absolute -left-5 -top-14 select-none font-serif text-[120px] leading-none text-blue-800/[0.04] md:-left-8 md:-top-20 md:text-[190px]">
-                    “
-                  </span>
-
-                  <p className="alegreya-sc relative text-2xl leading-[1.35] tracking-tight text-[#353434] md:text-4xl md:leading-[1.25] lg:text-5xl">
-                    "{review.text}"
+                <div className="mt-6">
+                  <p className="font-display text-2xl font-semibold text-[var(--gb-ink)]">
+                    {review.name}
                   </p>
-
-                  {/* Verified Line */}
-
-                  <div className="mt-8 flex items-center gap-4">
-
-                    <div className="h-[2px] w-12 bg-blue-600" />
-
-                    <span className="text-[8px] font-bold uppercase tracking-[0.4em] text-blue-800 md:text-[9px]">
-                      Verified Client
-                    </span>
-
-                  </div>
-
+                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-[var(--gb-ink-muted)]">
+                    {review.location}
+                  </p>
                 </div>
-
-
-                {/* ==================================================
-                    CLIENT INFO
-                ================================================== */}
-
-                <div className="flex flex-col justify-center lg:col-span-4">
-
-                  {/* Service Tag */}
-
-                  <div className="inline-flex w-fit border border-gray-100 bg-white px-4 py-3 shadow-sm">
-
-                    <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-blue-800">
-                      {review.tag}
-                    </span>
-
-                  </div>
-
-
-                  {/* Client */}
-
-                  <div className="mt-6">
-
-                    <h3 className="font-serif text-3xl text-[#1A1A1A] md:text-4xl">
-                      {review.name}
-                    </h3>
-
-                    <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.3em] text-gray-400">
-                      {review.location}
-                    </p>
-
-                  </div>
-
-                </div>
-
               </div>
-
             </motion.div>
-
           </AnimatePresence>
-
         </div>
 
-
-        {/* ==================================================
-            CONTROLS
-        ================================================== */}
-
-        <div className="mt-10 flex h-14 items-center justify-between border-t border-gray-200 pt-6">
-
-          {/* ==================================================
-              DOTS
-          ================================================== */}
-
+        {/* Controls */}
+        <div className="flex items-center justify-between border-t border-[var(--gb-border)] pt-6">
           <div className="flex items-center gap-2">
-
             {reviews.map((item, index) => (
               <button
                 key={item.id}
+                type="button"
                 onClick={() => goToReview(index)}
-                aria-label={`Go to testimonial ${index + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-500 ${
+                aria-label={`View testimonial ${index + 1}`}
+                className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
                   index === activeIndex
-                    ? "w-10 bg-blue-600"
-                    : "w-2 bg-gray-300 hover:bg-gray-400"
+                    ? "w-10 bg-[var(--gb-accent)]"
+                    : "w-2 bg-[var(--gb-border-strong)] hover:bg-[var(--gb-ink-muted)]"
                 }`}
               />
             ))}
-
           </div>
-
-
-          {/* ==================================================
-              ARROWS
-          ================================================== */}
 
           <div className="flex items-center gap-3">
-
-            {/* Previous */}
-
             <button
+              type="button"
               onClick={previousReview}
               aria-label="Previous testimonial"
-              className="group flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 transition-all duration-300 hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[var(--gb-border-strong)] bg-[var(--gb-bg-interactive)] text-[var(--gb-ink)] transition-colors hover:border-[var(--gb-accent)] hover:text-[var(--gb-accent)]"
             >
-              <FiArrowLeft
-                size={18}
-                className="transition-transform duration-300 group-hover:-translate-x-1"
-              />
+              <ArrowLeft className="size-4" />
             </button>
-
-
-            {/* Next */}
 
             <button
+              type="button"
               onClick={nextReview}
               aria-label="Next testimonial"
-              className="group flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-white transition-all duration-300 hover:bg-blue-700"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[var(--gb-accent)] text-white transition-colors hover:bg-[var(--gb-accent-hover)]"
             >
-              <FiArrowRight
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
+              <ArrowRight className="size-4" />
             </button>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );
-};
-
-export default Testimonials;
+}

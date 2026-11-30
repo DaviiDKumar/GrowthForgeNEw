@@ -1,129 +1,90 @@
-import React from "react";
-import { motion } from "framer-motion";
+import { ArrowDown } from "lucide-react";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: "easeOut" }
-  }
-};
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function ProblemSearch() {
   const cards = [
     {
-      title: "Google Search",
-      text: "Customers search actively every day. Without optimizing for intent, your competitors appear first."
+      title: "Google & Bing Search",
+      text: "Customers search actively every day. Clear page hierarchy and fast performance help search engines match your business to buyer intent.",
     },
     {
-      title: "AI Recommendations",
-      text: "AI engines favor structured authority signals and pull businesses with established trust networks."
+      title: "AI Answer Engines",
+      text: "AI systems rely on clear factual entity information, structured data, and consistent service descriptions.",
     },
     {
       title: "Customer Choice",
-      text: "Modern buyers rarely look past top results. The business they see first is the business they choose."
-    }
+      text: "Modern buyers rarely dig past page one. The business that is easiest to find and understand earns the enquiry.",
+    },
   ];
 
   return (
-    <section className="relative overflow-hidden bg-[#F8FAFC] py-24 lg:py-36">
-      {/* Background radial grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          backgroundImage: "radial-gradient(circle, #CBD5E1 1px, transparent 1px)",
-          backgroundSize: "32px 32px"
-        }}
-      />
+    <section className="border-t border-white/10 bg-[#08090A] py-20 text-[#F1F0ED] sm:py-28">
+      <div className="mx-auto max-w-[1400px] px-6 text-center sm:px-10 lg:px-16">
+        <span className="text-xs uppercase tracking-[0.22em] text-[#777873]">
+          The takeaway
+        </span>
 
-      {/* Decorative ambient lighting glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2 h-96 w-[36rem] rounded-full bg-indigo-500/10 blur-[120px]" />
+        <h2 className="mt-6 font-display text-4xl font-medium tracking-[-0.045em] text-[#F1F0ED] md:text-6xl lg:text-7xl">
+          Your problem was never
+          <br />
+          <span className="text-[#777873]">getting customers.</span>
+          <br />
+          It was getting discovered.
+        </h2>
 
-      <div className="relative mx-auto max-w-5xl px-6 text-center">
-        {/* Header Section */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.4 }}
-          variants={fadeUp}
-        >
-          <span className="inline-block rounded-full bg-slate-200/60 px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-slate-600 backdrop-blur-sm">
-            The Conclusion
+        <p className="mx-auto mt-6 max-w-2xl text-base text-[#A5A49F] md:text-xl md:leading-relaxed">
+          Customers are already searching. Search and answer systems are
+          already comparing options.
+          <span className="mt-3 block font-medium text-[#F1F0ED]">
+            Is your website ready to earn that choice?
           </span>
+        </p>
 
-          <h2 className="mt-6 font-display text-4xl font-bold tracking-tight text-slate-900 md:text-6xl lg:text-7xl">
-            Your problem was never <br />
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
-              getting customers.
-            </span>
-            <br />
-            It was getting discovered.
-          </h2>
-
-          <p className="mx-auto mt-8 max-w-2xl text-lg text-slate-600 md:text-xl md:leading-relaxed">
-            Customers are already searching. AI is already answering. Google is already ranking.
-            <span className="mt-4 block text-slate-900 font-semibold">
-              Is your business part of that decision?
-            </span>
-          </p>
-        </motion.div>
-
-        {/* Conclusion Cards */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-16 grid gap-6 md:grid-cols-3"
-        >
+        <div className="mt-14 grid gap-5 text-left md:grid-cols-3">
           {cards.map((item, index) => (
-            <motion.div
+            <Card
               key={item.title}
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.2 }}
-              className="relative rounded-3xl border border-slate-200/80 bg-white/80 p-8 text-left shadow-lg shadow-slate-200/50 backdrop-blur-md transition-all hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-500/5"
+              className="rounded-none border-white/10 bg-[#101112] transition-colors hover:border-white/30"
             >
-              <span className="text-xs font-bold text-indigo-500/80">0{index + 1}</span>
-              <h3 className="mt-2 text-xl font-bold text-slate-900">{item.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">{item.text}</p>
-            </motion.div>
+              <CardHeader>
+                <span className="font-mono text-xs text-[#777873]">
+                  0{index + 1}
+                </span>
+                <CardTitle className="mt-2 font-display text-xl font-medium text-[#F1F0ED]">
+                  {item.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-7 text-[#92928D]">
+                  {item.text}
+                </p>
+              </CardContent>
+            </Card>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Final CTA Banner */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="relative mt-20 overflow-hidden rounded-[2.5rem] bg-slate-900 px-8 py-14 shadow-2xl shadow-slate-900/20 md:px-16"
-        >
-          {/* Subtle banner inner highlight */}
-          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
+        <Card className="mt-16 rounded-none border-white/10 bg-[#101112]">
+          <CardContent className="px-6 py-10 md:px-14 md:py-12">
+            <h3 className="font-display text-3xl font-medium tracking-[-0.035em] text-[#F1F0ED] md:text-5xl">
+              Being invisible is no longer an option
+            </h3>
 
-          <h3 className="font-display text-3xl font-bold tracking-tight text-white md:text-5xl">
-            Being invisible is no longer an option.
-          </h3>
+            <p className="mx-auto mt-4 max-w-xl text-base text-[#92928D]">
+              Strong digital foundations make your business clear to both
+              human buyers and search crawlers.
+            </p>
 
-          <p className="mx-auto mt-4 max-w-xl text-base text-slate-400 md:text-lg">
-            The future belongs to businesses that remain visible everywhere customers search.
-          </p>
+            <ArrowDown className="mx-auto mt-6 size-5 text-[#92928D]" />
 
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-            className="mt-8 text-2xl text-indigo-400"
-          >
-            ↓
-          </motion.div>
-
-          <p className="mt-3 text-sm font-medium text-slate-400">
-            Every Problem Has A Better Solution.
-            <br />
-            <span className="text-white font-semibold">Discover how we build that visibility.</span>
-          </p>
-        </motion.div>
+            <p className="mt-4 text-sm text-[#A5A49F]">
+              Ready to strengthen your website and visibility?{" "}
+              <span className="font-medium text-[#F1F0ED]">
+                Explore our services or start a brief below.
+              </span>
+            </p>
+          </CardContent>
+        </Card>
       </div>
     </section>
   );

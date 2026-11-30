@@ -12,20 +12,27 @@ const ASSUMPTIONS = [
 const SHOW_TIME = 650;
 const STRIKE_TIME = 500;
 
+let hasPlayedHeroIntro = false;
+
 export default function Hero() {
-  const [step, setStep] = useState(0);
+  const [skipIntroOnMount] = useState(
+    () =>
+      hasPlayedHeroIntro ||
+      (typeof window !== "undefined" &&
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
+  );
+  const [step, setStep] = useState(() =>
+    skipIntroOnMount ? ASSUMPTIONS.length : 0
+  );
   const [struck, setStruck] = useState(false);
 
   const done = step >= ASSUMPTIONS.length;
 
   useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      setStep(ASSUMPTIONS.length);
+    if (done) {
+      hasPlayedHeroIntro = true;
+      return;
     }
-  }, []);
-
-  useEffect(() => {
-    if (done) return;
     setStruck(false);
     const t1 = setTimeout(() => setStruck(true), SHOW_TIME);
     const t2 = setTimeout(() => setStep((s) => s + 1), SHOW_TIME + STRIKE_TIME);
@@ -36,12 +43,12 @@ export default function Hero() {
   }, [step, done]);
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-white">
+    <section className="relative min-h-screen overflow-hidden bg-[var(--gb-bg)]">
       <div
         className="absolute inset-0 opacity-[0.5]"
         style={{
           backgroundImage:
-            "linear-gradient(#EEF1F6 1px, transparent 1px), linear-gradient(90deg, #EEF1F6 1px, transparent 1px)",
+            "linear-gradient(rgba(23, 23, 23, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 23, 23, 0.06) 1px, transparent 1px)",
           backgroundSize: "56px 56px",
         }}
       />
@@ -49,13 +56,13 @@ export default function Hero() {
       {!done && (
         <button
           onClick={() => setStep(ASSUMPTIONS.length)}
-          className="absolute right-6 top-24 sm:top-28 z-10 cursor-pointer font-mono text-[11px] uppercase tracking-[0.25em] text-slate-400 transition-colors hover:text-slate-600"
+          className="absolute right-6 top-28 sm:top-32 z-10 cursor-pointer font-mono text-[11px] uppercase tracking-[0.25em] text-slate-400 transition-colors hover:text-slate-600"
         >
           Skip
         </button>
       )}
 
-      <div className="relative flex min-h-screen flex-col items-center justify-center px-4 sm:px-6 text-center">
+      <div className="relative flex min-h-screen flex-col items-center justify-center px-4 pt-28 pb-20 sm:px-6 sm:pt-32 sm:pb-24 text-center">
         <div className="w-full max-w-5xl">
           <AnimatePresence>
             {!done && (
@@ -97,9 +104,9 @@ export default function Hero() {
               ) : (
                 <motion.h1
                   key="final"
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={skipIntroOnMount ? false : { opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, ease: "easeOut" }}
+                  transition={{ duration: skipIntroOnMount ? 0 : 0.55, ease: "easeOut" }}
                   className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.1] sm:leading-[0.95] text-slate-900"
                 >
                   Your Business Isn&rsquo;t{" "}
@@ -119,9 +126,13 @@ export default function Hero() {
                   <span className="relative inline-block text-accent">
                     Ignored.
                     <motion.span
-                      initial={{ scaleX: 0 }}
+                      initial={skipIntroOnMount ? false : { scaleX: 0 }}
                       animate={{ scaleX: 1 }}
-                      transition={{ delay: 0.9, duration: 0.45, ease: "easeInOut" }}
+                      transition={{
+                        delay: skipIntroOnMount ? 0 : 0.9,
+                        duration: skipIntroOnMount ? 0 : 0.45,
+                        ease: "easeInOut",
+                      }}
                       style={{ originX: 0 }}
                       className="absolute left-0 right-0 bottom-0 sm:-bottom-1 md:-bottom-2 h-2 sm:h-3 md:h-4 -z-10 rounded-sm bg-accent/[0.14]"
                     />
@@ -134,9 +145,12 @@ export default function Hero() {
           <AnimatePresence>
             {done && (
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={skipIntroOnMount ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.9, duration: 0.5 }}
+                transition={{
+                  delay: skipIntroOnMount ? 0 : 0.9,
+                  duration: skipIntroOnMount ? 0 : 0.5,
+                }}
               >
                 <p className="mx-auto mt-6 sm:mt-8 max-w-xl text-base sm:text-lg leading-relaxed sm:leading-8 text-slate-500">
                   People are searching for businesses like yours every day.
@@ -164,7 +178,7 @@ export default function Hero() {
 
                 <Link
                   to="/contactus"
-                  className="mt-6 sm:mt-8 inline-block border-b border-slate-300 pb-0.5 text-xs sm:text-sm font-semibold text-slate-500 transition-colors hover:border-accent hover:text-accent"
+                  className="mt-6 sm:mt-8 inline-block border-b border-slate-300 pb-1 text-xs sm:text-sm font-semibold text-slate-500 transition-colors hover:border-accent hover:text-accent"
                 >
                   Or skip ahead — get a free consultation and website audit.
                 </Link>
@@ -177,14 +191,15 @@ export default function Hero() {
       <AnimatePresence>
         {done && (
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={skipIntroOnMount ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.5, duration: 0.6 }}
-            className="absolute bottom-6 sm:bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 sm:gap-3"
+            transition={{
+              delay: skipIntroOnMount ? 0 : 1.5,
+              duration: skipIntroOnMount ? 0 : 0.6,
+            }}
+            className="absolute  bottom-6 sm:bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 sm:gap-3"
           >
-            <span className="font-display text-xs sm:text-sm font-semibold text-slate-800">
-              Keep scrolling.
-            </span>
+          
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ repeat: Infinity, duration: 1.4, ease: "easeInOut" }}
