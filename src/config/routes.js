@@ -69,7 +69,7 @@ export const ROUTE_CONFIG = [
   },
   {
     path: "/why-website",
-    theme: THEME_WORLDS.ARCHITECTURAL,
+    theme: THEME_WORLDS.EDITORIAL,
     isSubpage: true,
     seoKey: "why-website",
     indexable: true,

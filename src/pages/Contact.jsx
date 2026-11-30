@@ -1,18 +1,18 @@
-import React, { useState, useRef } from "react";
-import { FaPhone, } from "react-icons/fa";
-import { FaWhatsapp } from "react-icons/fa";
-
-
-import { FaRegEnvelope, FaRegClock } from "react-icons/fa";
+import { useState, useRef } from "react";
+import { FaPhone, FaWhatsapp, FaRegEnvelope, FaRegClock } from "react-icons/fa";
 import { FiInstagram, FiLinkedin } from "react-icons/fi"; // outline brand icons
 
+import { openWhatsappChat, submitContactMessage } from "../lib/contactForm";
+
 const ContactPage = () => {
-    const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+    const [formData, setFormData] = useState({ name: "", email: "", work: "", message: "" });
+    const [sending, setSending] = useState(false);
     const [submitted, setSubmitted] = useState(false);
+    const [error, setError] = useState("");
     const nameInputRef = useRef(null);
 
     const handlewhtsapp = () => {
-        window.open("https://wa.me/919999999999", "_blank", "noopener,noreferrer");
+        openWhatsappChat();
     };
 
     const handleBookCall = () => {
@@ -20,15 +20,29 @@ const ContactPage = () => {
         nameInputRef.current?.focus();
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        const subject = encodeURIComponent(`New enquiry from ${formData.name}`);
-        const body = encodeURIComponent(
-            `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-        );
-        window.location.href = `mailto:dk7641@gmail.com?subject=${subject}&body=${body}`;
-        setSubmitted(true);
-        setFormData({ name: "", email: "", message: "" });
+        if (sending) return;
+
+        setSending(true);
+        setSubmitted(false);
+        setError("");
+
+        try {
+            await submitContactMessage(formData);
+            setSubmitted(true);
+            setFormData({ name: "", email: "", work: "", message: "" });
+        } catch (err) {
+            setError(err.message || "Could not send message. Please try WhatsApp.");
+        } finally {
+            setSending(false);
+        }
+    };
+
+    const updateField = (field, value) => {
+        setSubmitted(false);
+        setError("");
+        setFormData((prev) => ({ ...prev, [field]: value }));
     };
     return (
         <div className="min-h-screen bg-black/90 flex flex-col  px-3 lg:px-6 pt-16 pb-5">
@@ -161,10 +175,7 @@ const ContactPage = () => {
                                 type="text"
                                 placeholder="Your Name"
                                 value={formData.name}
-                                onChange={(e) => {
-                                    setSubmitted(false);
-                                    setFormData((prev) => ({ ...prev, name: e.target.value }));
-                                }}
+                                onChange={(e) => updateField("name", e.target.value)}
                                 className="w-full bg-transparent text-white placeholder-gray-400 py-3 focus:outline-none peer"
                                 required
                             />
@@ -180,10 +191,21 @@ const ContactPage = () => {
                                 type="email"
                                 placeholder="Your Email"
                                 value={formData.email}
-                                onChange={(e) => {
-                                    setSubmitted(false);
-                                    setFormData((prev) => ({ ...prev, email: e.target.value }));
-                                }}
+                                onChange={(e) => updateField("email", e.target.value)}
+                                className="w-full bg-transparent text-white placeholder-gray-400 py-3 focus:outline-none peer"
+                                required
+                            />
+                            <span className="absolute left-0 bottom-0 w-full h-[1px] bg-white"></span>
+                            <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-500 transition-all duration-300 peer-focus:w-full"></span>
+                        </div>
+
+                        {/* Work Needed Input */}
+                        <div className="relative">
+                            <input
+                                type="text"
+                                placeholder="What Work Needs To Be Done? (e.g. Website, Meta Ads, SEO)"
+                                value={formData.work}
+                                onChange={(e) => updateField("work", e.target.value)}
                                 className="w-full bg-transparent text-white placeholder-gray-400 py-3 focus:outline-none peer"
                                 required
                             />
@@ -197,10 +219,7 @@ const ContactPage = () => {
                                 placeholder="Your Message"
                                 rows={6}
                                 value={formData.message}
-                                onChange={(e) => {
-                                    setSubmitted(false);
-                                    setFormData((prev) => ({ ...prev, message: e.target.value }));
-                                }}
+                                onChange={(e) => updateField("message", e.target.value)}
                                 className="w-full bg-transparent text-white placeholder-gray-400 py-3 resize-none focus:outline-none peer"
                                 required
                             />
@@ -208,20 +227,43 @@ const ContactPage = () => {
                             <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-blue-500 transition-all duration-300 peer-focus:w-full"></span>
                         </div>
 
-                        {/* Submit Button */}
-                        <button type="submit" className="relative overflow-hidden group rounded-lg py-2 px-4 bg-blue-500 cursor-pointer text-white border border-black  w-full mb-3 lg:mb-0">
-                            {/* Sliding overlay */}
-                            <span className="absolute inset-0 bg-blue-800 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
+                        {/* Submit & WhatsApp Buttons */}
+                        <div className="flex flex-col gap-3">
+                            <button
+                                type="submit"
+                                disabled={sending}
+                                className="relative overflow-hidden group rounded-lg py-2 px-4 bg-blue-500 cursor-pointer text-white border border-black w-full disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                {/* Sliding overlay */}
+                                <span className="absolute inset-0 bg-blue-800 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
 
-                            {/* Button content */}
-                            <span className="relative text-xl flex items-center gap-2 justify-center  transition-colors duration-300 iceland">
-                                Send Message
-                            </span>
-                        </button>
+                                {/* Button content */}
+                                <span className="relative text-xl flex items-center gap-2 justify-center transition-colors duration-300 iceland">
+                                    {sending ? "Sending..." : "Send Message"}
+                                </span>
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() => openWhatsappChat(formData)}
+                                className="relative overflow-hidden group rounded-lg py-2 px-4 bg-[#16A34A] cursor-pointer text-white border border-black w-full"
+                            >
+                                <span className="absolute inset-0 bg-[#075E54] -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
+                                <span className="relative text-xl flex items-center gap-2 justify-center transition-colors duration-300 iceland">
+                                    Chat on WhatsApp <FaWhatsapp />
+                                </span>
+                            </button>
+                        </div>
 
                         {submitted && (
-                            <p className="text-sm text-blue-300">
-                                Your email client has been opened to send your message.
+                            <p className="text-sm text-emerald-300">
+                                Message sent! We have received your details and will reply soon.
+                            </p>
+                        )}
+
+                        {error && (
+                            <p className="text-sm text-red-400">
+                                {error}
                             </p>
                         )}
 

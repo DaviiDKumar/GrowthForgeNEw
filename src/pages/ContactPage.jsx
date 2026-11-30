@@ -1,8 +1,7 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
+import { FaWhatsapp } from "react-icons/fa";
 import {
-  ArrowUpRight,
-  Check,
   ChevronRight,
   Instagram,
   Mail,
@@ -11,39 +10,22 @@ import {
 } from "lucide-react";
 
 import { siteConfig } from "../config/site";
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
-
-const serviceOptions = [
-  "Meta Ads Setup",
-  "Web Development",
-  "SEO & Search Visibility",
-  "UI/UX Design",
-  "Conversion Optimisation",
-  "Complete Digital Presence",
-];
+import { openWhatsappChat, submitContactMessage } from "../lib/contactForm";
 
 const ContactMPage = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    business: "",
-    service: "Meta Ads Setup",
+    work: "",
     message: "",
   });
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
   const nameInputRef = useRef(null);
 
   const handleWhatsapp = () => {
-    if (!siteConfig.contact.whatsappHref) return;
-    window.open(siteConfig.contact.whatsappHref, "_blank", "noopener,noreferrer");
+    openWhatsappChat();
   };
 
   const handleBookCall = () => {
@@ -51,27 +33,34 @@ const ContactMPage = () => {
     nameInputRef.current?.focus();
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(
-      `New enquiry from ${formData.name}${
-        formData.business ? ` (${formData.business})` : ""
-      }`
-    );
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nBusiness: ${
-        formData.business || "N/A"
-      }\nService: ${formData.service || "N/A"}\n\n${formData.message}`
-    );
-    window.location.href = `mailto:${siteConfig.contact.email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
-    setFormData((prev) => ({
-      ...prev,
-      name: "",
-      email: "",
-      business: "",
-      message: "",
-    }));
+    if (sending) return;
+
+    setSending(true);
+    setSubmitted(false);
+    setError("");
+
+    try {
+      await submitContactMessage(formData);
+      setSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        work: "",
+        message: "",
+      });
+    } catch (err) {
+      setError(err.message || "Could not send message. Please try WhatsApp.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const updateField = (field, value) => {
+    setSubmitted(false);
+    setError("");
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   return (
@@ -181,157 +170,113 @@ const ContactMPage = () => {
 
           {/* Right Panel — Brief Form */}
           <div className="lg:col-span-7">
-            <div className="border border-white/10 bg-[#101112] p-7 sm:p-12">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label
-                    htmlFor="contact-service-trigger"
-                    className="mb-2 block text-xs uppercase tracking-[0.16em] text-[#777873]"
-                  >
-                    Focus area
-                  </label>
-                  <Select
-                    value={formData.service}
-                    onValueChange={(value) => {
-                      setSubmitted(false);
-                      setFormData((prev) => ({ ...prev, service: value }));
-                    }}
-                  >
-                    <SelectTrigger
-                      id="contact-service-trigger"
-                      className="h-12 w-full rounded-none border-white/15 bg-[#08090A] text-[#F1F0ED]"
-                    >
-                      <SelectValue placeholder="Select a service" />
-                    </SelectTrigger>
-                    <SelectContent className="border-white/15 bg-[#101112] text-[#F1F0ED]">
-                      {serviceOptions.map((opt) => (
-                        <SelectItem key={opt} value={opt}>
-                          {opt}
-                        </SelectItem>
-                      ))}
-                      <SelectItem value="Something else">
-                        Something else
-                      </SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col gap-10 rounded-2xl p-6 sm:p-10"
+            >
+              <div>
+                <p className="text-[12px] uppercase tracking-widest text-blue-300 lg:text-sm">
+                  Fill The Form To Reach Out
+                </p>
+                <h2 className="iceland text-5xl font-extrabold text-white/90">
+                  Write Us Your Message
+                </h2>
+              </div>
 
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="mb-2 block text-xs uppercase tracking-[0.16em] text-[#777873]"
-                    >
-                      Your name
-                    </label>
-                    <Input
-                      ref={nameInputRef}
-                      id="name"
-                      type="text"
-                      placeholder="Your name"
-                      required
-                      value={formData.name}
-                      onChange={(e) => {
-                        setSubmitted(false);
-                        setFormData((prev) => ({
-                          ...prev,
-                          name: e.target.value,
-                        }));
-                      }}
-                      className="h-12 rounded-none border-white/15 bg-[#08090A] text-[#F1F0ED] placeholder:text-[#555651]"
-                    />
-                  </div>
+              {/* Name Input */}
+              <div className="relative">
+                <input
+                  ref={nameInputRef}
+                  type="text"
+                  placeholder="Your Name"
+                  value={formData.name}
+                  onChange={(e) => updateField("name", e.target.value)}
+                  className="peer w-full bg-transparent py-3 text-white placeholder-gray-400 focus:outline-none"
+                  required
+                />
+                <span className="absolute bottom-0 left-0 h-[1px] w-full bg-white" />
+                <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-blue-500 transition-all duration-300 peer-focus:w-full" />
+              </div>
 
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="mb-2 block text-xs uppercase tracking-[0.16em] text-[#777873]"
-                    >
-                      Email address
-                    </label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="you@business.com"
-                      required
-                      value={formData.email}
-                      onChange={(e) => {
-                        setSubmitted(false);
-                        setFormData((prev) => ({
-                          ...prev,
-                          email: e.target.value,
-                        }));
-                      }}
-                      className="h-12 rounded-none border-white/15 bg-[#08090A] text-[#F1F0ED] placeholder:text-[#555651]"
-                    />
-                  </div>
-                </div>
+              {/* Email Input */}
+              <div className="relative">
+                <input
+                  type="email"
+                  placeholder="Your Email"
+                  value={formData.email}
+                  onChange={(e) => updateField("email", e.target.value)}
+                  className="peer w-full bg-transparent py-3 text-white placeholder-gray-400 focus:outline-none"
+                  required
+                />
+                <span className="absolute bottom-0 left-0 h-[1px] w-full bg-white" />
+                <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-blue-500 transition-all duration-300 peer-focus:w-full" />
+              </div>
 
-                <div>
-                  <label
-                    htmlFor="business"
-                    className="mb-2 block text-xs uppercase tracking-[0.16em] text-[#777873]"
-                  >
-                    Business / company
-                  </label>
-                  <Input
-                    id="business"
-                    type="text"
-                    placeholder="Your business name"
-                    value={formData.business}
-                    onChange={(e) => {
-                      setSubmitted(false);
-                      setFormData((prev) => ({
-                        ...prev,
-                        business: e.target.value,
-                      }));
-                    }}
-                    className="h-12 rounded-none border-white/15 bg-[#08090A] text-[#F1F0ED] placeholder:text-[#555651]"
-                  />
-                </div>
+              {/* Work Needed Input */}
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder="What Work Needs To Be Done? (e.g. Website, Meta Ads, SEO)"
+                  value={formData.work}
+                  onChange={(e) => updateField("work", e.target.value)}
+                  className="peer w-full bg-transparent py-3 text-white placeholder-gray-400 focus:outline-none"
+                  required
+                />
+                <span className="absolute bottom-0 left-0 h-[1px] w-full bg-white" />
+                <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-blue-500 transition-all duration-300 peer-focus:w-full" />
+              </div>
 
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="mb-2 block text-xs uppercase tracking-[0.16em] text-[#777873]"
-                  >
-                    Project details
-                  </label>
-                  <Textarea
-                    id="message"
-                    rows={5}
-                    placeholder="Tell us about your business, current setup, and what you want to achieve..."
-                    required
-                    value={formData.message}
-                    onChange={(e) => {
-                      setSubmitted(false);
-                      setFormData((prev) => ({
-                        ...prev,
-                        message: e.target.value,
-                      }));
-                    }}
-                    className="resize-none rounded-none border-white/15 bg-[#08090A] text-[#F1F0ED] placeholder:text-[#555651]"
-                  />
-                </div>
+              {/* Message Textarea */}
+              <div className="relative">
+                <textarea
+                  placeholder="Your Message"
+                  rows={6}
+                  value={formData.message}
+                  onChange={(e) => updateField("message", e.target.value)}
+                  className="peer w-full resize-none bg-transparent py-3 text-white placeholder-gray-400 focus:outline-none"
+                  required
+                />
+                <span className="absolute bottom-0 left-0 h-[1px] w-full bg-white" />
+                <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-blue-500 transition-all duration-300 peer-focus:w-full" />
+              </div>
 
+              {/* Submit & WhatsApp Buttons */}
+              <div className="flex flex-col gap-3">
                 <button
                   type="submit"
-                  className="group inline-flex h-12 w-full cursor-pointer items-center justify-between rounded-full bg-[#EAE9E5] px-7 text-sm font-medium text-[#111210] transition-colors hover:bg-white"
+                  disabled={sending}
+                  className="group relative w-full cursor-pointer overflow-hidden rounded-lg border border-black bg-blue-500 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <span>Send brief</span>
-                  <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <span className="absolute inset-0 -translate-x-full bg-blue-800 transition-transform duration-300 group-hover:translate-x-0" />
+                  <span className="iceland relative flex items-center justify-center gap-2 text-xl transition-colors duration-300">
+                    {sending ? "Sending..." : "Send Message"}
+                  </span>
                 </button>
 
-                {submitted && (
-                  <div className="flex items-center gap-2 border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-300">
-                    <Check className="size-4 shrink-0" />
-                    <span>
-                      Your email client has been opened to send your brief.
-                    </span>
-                  </div>
-                )}
-              </form>
-            </div>
+                <button
+                  type="button"
+                  onClick={() => openWhatsappChat(formData)}
+                  className="group relative w-full cursor-pointer overflow-hidden rounded-lg border border-black bg-[#16A34A] px-4 py-2 text-white"
+                >
+                  <span className="absolute inset-0 -translate-x-full bg-[#075E54] transition-transform duration-300 group-hover:translate-x-0" />
+                  <span className="iceland relative flex items-center justify-center gap-2 text-xl transition-colors duration-300">
+                    Chat on WhatsApp <FaWhatsapp />
+                  </span>
+                </button>
+              </div>
+
+              {submitted && (
+                <p className="text-sm text-emerald-300">
+                  Message sent! We have received your details and will reply soon.
+                </p>
+              )}
+
+              {error && (
+                <p className="text-sm text-red-400">
+                  {error}
+                </p>
+              )}
+            </form>
           </div>
         </div>
       </div>

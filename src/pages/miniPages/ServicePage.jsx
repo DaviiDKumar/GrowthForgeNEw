@@ -9,8 +9,63 @@ import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SERVICES_BY_KEY } from "../../data/services";
 
+const EDITORIAL_COPY = {
+  websites: {
+    introEyebrow: "A considered approach",
+    introLead: "Good work isn’t about doing more.",
+    introMuted: "It’s about getting the important things right.",
+    introSecondary:
+      "Every decision is made with a clear purpose: to create an experience that feels considered, communicates clearly and contributes to meaningful business results.",
+    processEyebrow: "The process",
+    processLead: "Thoughtful from the first step.",
+    processMuted: "Intentional to the last.",
+    processSub:
+      "A clear process gives every stage of the work direction, purpose and room for the details that make the difference.",
+    closingEyebrow: "Where do we go from here?",
+    closingLead: "Let’s make something",
+    closingMuted: "worth remembering.",
+    closingSub:
+      "Tell us what you’re working towards. We’ll help you find the right way to get there.",
+  },
+  "meta-ads": {
+    introEyebrow: "Attention with intent",
+    introLead: "Clicks are easy to buy.",
+    introMuted: "Turning them into enquiries takes discipline.",
+    introSecondary:
+      "Every campaign is built around clear positioning, focused audience targeting, and ad messaging that speaks directly to high-intent buyers.",
+    processEyebrow: "Campaign rhythm",
+    processLead: "Targeted from the first impression.",
+    processMuted: "Measured to every enquiry.",
+    processSub:
+      "A structured campaign setup ensures your budget reaches people ready to take action instead of leaking on passive clicks.",
+    closingEyebrow: "Ready to capture demand?",
+    closingLead: "Let’s turn attention",
+    closingMuted: "into qualified leads.",
+    closingSub:
+      "Share what you offer and who you want to reach. We’ll outline a focused campaign approach.",
+  },
+  seo: {
+    introEyebrow: "Search & answer clarity",
+    introLead: "Being online isn’t enough.",
+    introMuted: "Buyers need to find you when they search.",
+    introSecondary:
+      "Every page is structured for clean crawlability, factual authority, and clear search-intent alignment across search engines and AI answer systems.",
+    processEyebrow: "Visibility architecture",
+    processLead: "Structured for search engines.",
+    processMuted: "Built for human trust.",
+    processSub:
+      "Clean technical foundations and clear service positioning help the right customers discover your business organically.",
+    closingEyebrow: "Ready to be found?",
+    closingLead: "Let’s make your business",
+    closingMuted: "easy to discover.",
+    closingSub:
+      "Tell us what your customers search for. We’ll uncover the technical and structural gaps holding back visibility.",
+  },
+};
+
 const ServicePage = ({ service }) => {
   const data = SERVICES_BY_KEY[service];
+  const copy = EDITORIAL_COPY[service] || EDITORIAL_COPY.websites;
   const mainRef = useRef(null);
   const reducedMotion = useReducedMotion();
 
@@ -123,15 +178,12 @@ const ServicePage = ({ service }) => {
             transition={{ duration: reducedMotion ? 0 : 0.8 }}
           >
             <span className="text-xs uppercase tracking-[0.22em] text-[#777873]">
-              A considered approach
+              {copy.introEyebrow}
             </span>
 
             <h2 className="mt-8 max-w-4xl font-display text-4xl font-medium leading-[1.1] tracking-[-0.04em] sm:text-6xl">
-              Good work isn&rsquo;t about doing more.
-              <span className="text-[#777873]">
-                {" "}
-                It&rsquo;s about getting the important things right.
-              </span>
+              {copy.introLead}
+              <span className="text-[#777873]"> {copy.introMuted}</span>
             </h2>
 
             <div className="mt-14 max-w-3xl border-l border-white/20 pl-6 sm:ml-auto sm:pl-10">
@@ -140,9 +192,7 @@ const ServicePage = ({ service }) => {
               </p>
 
               <p className="mt-7 text-base leading-[1.95] text-[#858680]">
-                Every decision is made with a clear purpose: to create an
-                experience that feels considered, communicates clearly and
-                contributes to meaningful business results.
+                {copy.introSecondary}
               </p>
             </div>
           </motion.div>
@@ -152,17 +202,16 @@ const ServicePage = ({ service }) => {
         <section className="border-t border-white/10 py-24 sm:py-36">
           <div className="mb-20 max-w-3xl">
             <span className="text-xs uppercase tracking-[0.22em] text-[#777873]">
-              The process
+              {copy.processEyebrow}
             </span>
 
             <h2 className="mt-8 font-display text-4xl font-medium leading-[1.08] tracking-[-0.04em] sm:text-6xl">
-              Thoughtful from the first step.
-              <span className="text-[#777873]"> Intentional to the last.</span>
+              {copy.processLead}
+              <span className="text-[#777873]"> {copy.processMuted}</span>
             </h2>
 
             <p className="mt-7 max-w-xl text-base leading-8 text-[#92928D]">
-              A clear process gives every stage of the work direction, purpose
-              and room for the details that make the difference.
+              {copy.processSub}
             </p>
           </div>
 
@@ -207,17 +256,16 @@ const ServicePage = ({ service }) => {
         <section className="border-t border-white/10 py-24 sm:py-36">
           <div className="max-w-4xl">
             <span className="text-xs uppercase tracking-[0.22em] text-[#777873]">
-              Where do we go from here?
+              {copy.closingEyebrow}
             </span>
 
             <h2 className="mt-8 font-display text-5xl font-medium leading-[1.02] tracking-[-0.045em] sm:text-7xl">
-              Let&rsquo;s make something
-              <span className="block text-[#777873]">worth remembering.</span>
+              {copy.closingLead}
+              <span className="block text-[#777873]">{copy.closingMuted}</span>
             </h2>
 
             <p className="mt-8 max-w-xl text-base leading-8 text-[#92928D]">
-              Tell us what you&rsquo;re working towards. We&rsquo;ll help you
-              find the right way to get there.
+              {copy.closingSub}
             </p>
 
             <Link

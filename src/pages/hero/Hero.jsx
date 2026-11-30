@@ -55,8 +55,9 @@ export default function Hero() {
 
       {!done && (
         <button
+          type="button"
           onClick={() => setStep(ASSUMPTIONS.length)}
-          className="absolute right-6 top-28 sm:top-32 z-10 cursor-pointer font-mono text-[11px] uppercase tracking-[0.25em] text-slate-400 transition-colors hover:text-slate-600"
+          className="absolute right-6 top-28 sm:top-32 z-10 cursor-pointer rounded-full border border-[var(--gb-border-strong)] bg-[var(--gb-bg-secondary)] px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--gb-ink-secondary)] transition-colors hover:border-[var(--gb-accent)] hover:text-[var(--gb-ink)]"
         >
           Skip
         </button>
@@ -66,40 +67,60 @@ export default function Hero() {
         <div className="w-full max-w-5xl">
           <AnimatePresence>
             {!done && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+              <motion.div
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="mb-8 font-mono text-xs uppercase tracking-[0.3em] text-slate-400"
+                transition={{ duration: 0.3 }}
+                className="mb-8 inline-flex items-center justify-center gap-3"
               >
-                You&rsquo;ve probably told yourself
-              </motion.p>
+                <span className="h-px w-8 bg-[var(--gb-accent)]" />
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[var(--gb-ink-secondary)]">
+                  You&rsquo;ve probably told yourself
+                </p>
+                <span className="h-px w-8 bg-[var(--gb-accent)]" />
+              </motion.div>
             )}
           </AnimatePresence>
 
-          <div className="flex min-h-[180px] sm:min-h-[280px] md:min-h-[340px] items-center justify-center">
+          <div className="flex min-h-[180px] sm:min-h-[280px] md:min-h-[340px] flex-col items-center justify-center">
             <AnimatePresence mode="wait">
               {!done ? (
                 <motion.div
                   key={step}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.3 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                   className="px-2"
                 >
-                  {/* Multi-line wrapping strike background */}
+                  {/* Multi-line wrapping editorial strike */}
                   <span
-                    className="inline font-display text-3xl sm:text-5xl md:text-6xl font-semibold italic text-slate-400 transition-[background-size] duration-300 ease-in-out"
+                    className={`inline font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.06] transition-[background-size,color] duration-300 ease-in-out ${
+                      struck ? "text-[var(--gb-ink-muted)]" : "text-[var(--gb-ink)]"
+                    }`}
                     style={{
-                      backgroundImage: "linear-gradient(#f87171, #f87171)",
+                      backgroundImage: "linear-gradient(var(--gb-accent), var(--gb-accent))",
                       backgroundRepeat: "no-repeat",
-                      backgroundPosition: "left 52%",
-                      backgroundSize: struck ? "100% 3px" : "0% 3px",
+                      backgroundPosition: "left 54%",
+                      backgroundSize: struck ? "100% 4px" : "0% 4px",
                     }}
                   >
                     {ASSUMPTIONS[step]}
                   </span>
+
+                  <div className="mt-10 flex items-center justify-center gap-2.5">
+                    {ASSUMPTIONS.map((item, idx) => (
+                      <span
+                        key={item}
+                        className={`h-[2px] rounded-full transition-all duration-300 ${
+                          idx <= step
+                            ? "w-10 bg-[var(--gb-accent)]"
+                            : "w-6 bg-[var(--gb-border-strong)]"
+                        }`}
+                      />
+                    ))}
+                  </div>
                 </motion.div>
               ) : (
                 <motion.h1

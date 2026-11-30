@@ -1,251 +1,584 @@
 import { useEffect, useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { Cpu, RotateCw } from "lucide-react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+/* ---------------- GOOGLE TIMELINE ---------------- */
+const G = {
+  QUERY: 0,
+  LOADING: 1000,
+  RESULT1: 6600,
+  RESULT2: 6700,
+  RESULT3: 6800,
+  RESULT4: 7000,
+  RESULT5: 7100,
+  SCROLL: 7200,
+  LOWER_RESULTS: 8500,
+  YOUR_BUSINESS: 10000,
+  FADE: 11500,
+  CLICK: 13000,
+  DONE: 14500,
+};
 
-const ease = [0.22, 1, 0.36, 1];
+/* ---------------- AI TIMELINE ---------------- */
+const A = {
+  QUERY: 400,
+  THINKING: 1800,
+  MESSAGE1: 3000,
+  MESSAGE2: 5200,
+  MESSAGE3: 6600,
+  LIST1: 7800,
+  LIST2: 8600,
+  LIST3: 9400,
+  SEARCH_YOU: 10200,
+  ERASE: 11500,
+  EXPLAIN: 13000,
+  DONE: 14500,
+};
 
-const STAGES = [
-  { key: "query", label: "01 · Search Query", delay: 0 },
-  { key: "scanning", label: "02 · Scanning Signals", delay: 900 },
-  { key: "results", label: "03 · Results & Outcome", delay: 2200 },
+function useTimers(map, runId, initialStep, isInView) {
+  const [step, setStep] = useState(initialStep);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    // DO NOT run animation timers until component is scrolled into view
+    if (!isInView) return;
+
+    setStep(initialStep);
+    setDone(false);
+
+    const entries = Object.entries(map);
+    const timers = entries
+      .filter(([k]) => k !== "DONE")
+      .map(([k, at]) => setTimeout(() => setStep(k), at));
+
+    timers.push(
+      setTimeout(() => {
+        setStep("DONE");
+        setDone(true);
+      }, map.DONE)
+    );
+
+    return () => timers.forEach(clearTimeout);
+  }, [map, runId, initialStep, isInView]);
+
+  return { step, done };
+}
+
+function useTypeWriter(text, active) {
+  const [value, setValue] = useState("");
+
+  useEffect(() => {
+    if (!active || !text) {
+      setValue("");
+      return;
+    }
+
+    let i = 0;
+    const timer = setInterval(() => {
+      setValue(text.slice(0, i));
+      i++;
+      if (i > text.length) clearInterval(timer);
+    }, 20);
+
+    return () => clearInterval(timer);
+  }, [text, active]);
+
+  return value;
+}
+
+const GOOGLE_LOADING = [
+  "Searching local businesses...",
+  "Checking Google Business Profiles...",
+  "Scanning websites...",
+  "Reading customer reviews...",
+  "Comparing trust signals...",
+  "Ranking the best results...",
 ];
 
-const COMPETITORS = [
-  {
-    name: "Competitor Website 1",
-    url: "competitor-one.example",
-    description:
-      "Clear service pages, fast load time, and structured search signals.",
-  },
-  {
-    name: "Competitor Website 2",
-    url: "competitor-two.example",
-    description:
-      "Consistent brand positioning that earns visibility on search.",
-  },
-];
-
-export default function TrustBuilt2() {
-  const [stageIndex, setStageIndex] = useState(0);
+export default function TrustBuilt3() {
   const [runId, setRunId] = useState(0);
+  const [loadingIndex, setLoadingIndex] = useState(0);
+
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
 
+  const google = useTimers(G, runId, "QUERY", isInView);
+
+  const showResults = [
+    "RESULT1",
+    "RESULT2",
+    "RESULT3",
+    "RESULT4",
+    "RESULT5",
+    "SCROLL",
+    "LOWER_RESULTS",
+    "YOUR_BUSINESS",
+    "FADE",
+    "CLICK",
+    "DONE",
+  ].includes(google.step);
+
+  const ai = useTimers(A, runId, "QUERY", isInView);
+
+  const GOOGLE_RESULTS = [
+    {
+      name: "Your Competitor Website 1",
+      url: "yourcompetitorwebsite1.com",
+      description:
+        "Professional website with strong online presence and clear customer information.",
+    },
+    {
+      name: "Your Competitor Website 2",
+      url: "yourcompetitorwebsite2.com",
+      description:
+        "Trusted business website helping customers find services quickly.",
+    },
+    {
+      name: "Your Competitor Website 3",
+      url: "yourcompetitorwebsite3.com",
+      description:
+        "Established online presence with useful content and better visibility.",
+    },
+  ];
+
+  const aiMessages = {
+    MESSAGE1:
+      "I found the most trusted providers based on visibility, reputation, and customer signals.",
+    MESSAGE2:
+      "These businesses appear higher because they have stronger online trust signals.",
+    MESSAGE3: "Here are the providers customers are most likely to see:",
+  };
+
+  const aiTyping = useTypeWriter(
+    aiMessages[ai.step],
+    ai.step.startsWith("MESSAGE")
+  );
+
+  const aiResults = [
+    "Your Competitor Website 1 — strongest online presence",
+    "Your Competitor Website 2 — trusted reputation",
+    "Your Competitor Website 3 — better visibility",
+  ];
+
   useEffect(() => {
-    if (!isInView) return undefined;
+    if (google.step !== "LOADING") {
+      setLoadingIndex(0);
+      return;
+    }
 
-    setStageIndex(0);
-    const t1 = setTimeout(() => setStageIndex(1), STAGES[1].delay);
-    const t2 = setTimeout(() => setStageIndex(2), STAGES[2].delay);
+    let i = 0;
+    const interval = setInterval(() => {
+      i++;
+      if (i < GOOGLE_LOADING.length) {
+        setLoadingIndex(i);
+      } else {
+        clearInterval(interval);
+      }
+    }, 400);
 
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
-  }, [isInView, runId]);
-
-  const showResults = stageIndex >= 2;
+    return () => clearInterval(interval);
+  }, [google.step, runId]);
 
   return (
     <section
       ref={sectionRef}
-      className="border-t border-white/10 bg-[#08090A] py-20 text-[#F1F0ED] sm:py-28"
+      className="relative border-t border-black/10 bg-[#F6F4EF] py-12 lg:py-16"
     >
-      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
-        <div className="text-center">
-          <h2 className="font-display text-4xl font-medium leading-[1.04] tracking-[-0.045em] text-[#F1F0ED] sm:text-5xl md:text-7xl">
-            They search two ways.
-            <br />
-            You <span className="text-red-400">disappear</span> both times.
+      <div className="max-w-6xl mx-auto px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center"
+        >
+          <h2 className="font-display text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.05] text-[#171717]">
+            They Search Two Ways. <br />
+            You <span className="text-[#C87543]">Disappear</span> Both Times.
           </h2>
-          <p className="mt-5 text-base text-[#A5A49F] sm:text-lg">
-            Traditional search and AI answer systems favor clarity and visible
-            authority.
+          <p className="mt-4 sm:mt-6 text-base sm:text-lg text-[#66645F]">
+            Google. AI assistants. Same outcome without a plan.
           </p>
+        </motion.div>
 
-          {/* Interactive Step Jump Controls */}
-          <div className="mt-8 inline-flex flex-wrap justify-center gap-2 rounded-full border border-white/15 bg-[#101112] p-1">
-            {STAGES.map((stage, idx) => (
-              <button
-                key={stage.key}
-                type="button"
-                onClick={() => setStageIndex(idx)}
-                className={`cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs transition-colors ${
-                  stageIndex === idx
-                    ? "bg-[#EAE9E5] text-[#111210]"
-                    : "text-[#92928D] hover:text-white"
-                }`}
-              >
-                {stage.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-12 grid gap-6 md:grid-cols-2 sm:mt-14">
-          {/* Google Search Panel */}
-          <Card className="overflow-hidden rounded-none border-white/10 bg-[#101112] py-0">
-            <div className="flex items-center gap-2 border-b border-white/10 bg-[#141517] px-4 py-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-              <span className="ml-2 flex-1 truncate rounded-full border border-white/10 bg-[#08090A] px-3 py-1 font-mono text-xs text-[#92928D]">
-                search · best service provider near me
+        <div className="mt-12 sm:mt-16 grid gap-6 md:grid-cols-2">
+          {/* ---------------- GOOGLE PANEL ---------------- */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_25px_70px_rgba(16,24,40,0.08)]"
+          >
+            <div className="flex items-center gap-2 border-b border-slate-200 bg-[#FBFBFD] px-4 py-3">
+              <span className="h-2.5 w-2.5 rounded-full bg-red-300" />
+              <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
+              <span className="h-2.5 w-2.5 rounded-full bg-green-300" />
+              <span className="ml-2 flex-1 truncate rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-[11px] text-slate-400">
+                google.com/search?q=best+provider+near+me
               </span>
             </div>
 
-            <div className="min-h-[340px] p-6">
-              <p className="font-mono text-xs text-[#777873]">Search Engines</p>
+            <div className="min-h-[380px] p-6">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-slate-400">
+                Google Search
+              </p>
 
-              {stageIndex === 0 && (
-                <div className="mt-6 border border-white/15 bg-[#08090A] px-4 py-2.5 font-mono text-sm text-[#F1F0ED]">
-                  best provider near me
-                </div>
-              )}
+              <AnimatePresence mode="wait">
+                {google.step === "QUERY" && (
+                  <motion.div
+                    key="q"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="mt-6 rounded-full border border-slate-300 px-4 py-2.5 font-mono text-sm text-slate-500"
+                  >
+                    best provider near me
+                    <span className="ml-0.5 inline-block h-[13px] w-[2px] translate-y-[2px] animate-pulse bg-slate-400" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-              {stageIndex === 1 && (
-                <div className="mt-8 border border-white/10 bg-[#141517] p-5">
-                  <p className="text-sm font-medium text-[#F1F0ED]">
-                    Evaluating websites &amp; trust signals...
+              {google.step === "LOADING" && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5"
+                >
+                  <p className="font-semibold text-slate-800">
+                    Searching Google...
                   </p>
-                  <div className="mt-4 h-1 overflow-hidden bg-white/10">
+                  <div className="mt-4 h-1 overflow-hidden rounded-full bg-slate-200">
                     <motion.div
                       initial={{ width: "0%" }}
                       animate={{ width: "100%" }}
-                      transition={{ duration: 1.1, ease: "linear" }}
-                      className="h-full bg-[#EAE9E5]"
+                      transition={{ duration: 2.4, ease: "linear" }}
+                      className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400"
                     />
                   </div>
-                </div>
-              )}
-
-              {showResults && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, ease }}
-                  className="mt-5 space-y-3.5"
-                >
-                  {COMPETITORS.map((r, i) => (
-                    <div
-                      key={r.name}
-                      className="border border-white/10 bg-[#141517] p-4"
-                    >
-                      <p className="font-mono text-xs text-emerald-400">
-                        {r.url}
-                      </p>
-                      <h3 className="mt-1 text-base font-medium text-[#F1F0ED]">
-                        {r.name}
-                      </h3>
-                      <p className="mt-1 text-xs leading-5 text-[#92928D]">
-                        {r.description}
-                      </p>
-                      {i === 0 && (
-                        <Badge className="mt-2.5 bg-emerald-500/15 font-mono text-[11px] text-emerald-300 hover:bg-emerald-500/15">
-                          Clicked first
-                        </Badge>
-                      )}
-                    </div>
-                  ))}
-
-                  <div className="border border-dashed border-red-500/40 bg-red-500/10 px-4 py-3">
-                    <p className="text-sm font-medium text-red-300">
-                      Your Business — Missing from top results
-                    </p>
-                    <p className="mt-1 text-xs text-red-300/80">
-                      Unclear site structure keeps strong businesses hidden.
-                    </p>
+                  <div className="mt-5 space-y-3">
+                    {GOOGLE_LOADING.slice(0, loadingIndex + 1).map((item) => (
+                      <motion.div
+                        key={item}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.35 }}
+                        className="flex items-center gap-3"
+                      >
+                        <motion.div
+                          animate={{ scale: [1, 1.3, 1] }}
+                          transition={{ repeat: Infinity, duration: 1.2 }}
+                          className="h-2.5 w-2.5 rounded-full bg-blue-500"
+                        />
+                        <span className="text-sm text-slate-600">{item}</span>
+                      </motion.div>
+                    ))}
                   </div>
                 </motion.div>
               )}
-            </div>
-          </Card>
-
-          {/* AI Panel */}
-          <Card className="flex flex-col justify-between overflow-hidden rounded-none border-white/10 bg-[#101112] py-0">
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#141517] px-5 py-3.5">
-              <div className="flex items-center gap-3">
-                <div className="flex h-8 w-8 items-center justify-center border border-white/10 bg-[#08090A] text-[#D4D2CC]">
-                  <Cpu className="size-4" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-[#F1F0ED]">AI Answer</p>
-                  <p className="text-xs text-[#777873]">Answer engines</p>
-                </div>
-              </div>
-              <Badge className="bg-emerald-500/15 font-mono text-[11px] text-emerald-400 hover:bg-emerald-500/15">
-                Active
-              </Badge>
-            </div>
-
-            <div className="flex flex-1 flex-col p-6">
-              <div className="flex justify-end">
-                <div className="max-w-[82%] border border-white/10 bg-[#141517] px-4 py-3 text-sm text-[#F1F0ED]">
-                  Who&rsquo;s the best provider for this service?
-                </div>
-              </div>
-
-              {stageIndex === 1 && (
-                <div className="mt-5 border border-white/10 bg-[#141517] p-4">
-                  <p className="text-sm text-[#A5A49F]">
-                    Scanning service clarity and entity consistency...
-                  </p>
-                </div>
-              )}
 
               {showResults && (
                 <motion.div
+                  className="mt-5 space-y-4"
+                  initial="hidden"
+                  animate="show"
+                  variants={{
+                    hidden: {},
+                    show: { transition: { staggerChildren: 0.18 } },
+                  }}
+                >
+                  {GOOGLE_RESULTS.map((r, i) => (
+                    <motion.div
+                      key={r.name}
+                      variants={{
+                        hidden: {
+                          opacity: 0,
+                          y: 20,
+                          scale: 0.97,
+                          filter: "blur(8px)",
+                        },
+                        show: {
+                          opacity: 1,
+                          y: 0,
+                          scale: 1,
+                          filter: "blur(0px)",
+                        },
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 120,
+                        damping: 18,
+                      }}
+                      whileHover={{
+                        y: -3,
+                        scale: 1.015,
+                        boxShadow: "0 15px 35px rgba(15,23,42,0.12)",
+                      }}
+                      className="rounded-2xl border border-slate-200 bg-white p-4 cursor-pointer transition"
+                    >
+                      <p className="text-[13px] font-medium text-green-700">
+                        {r.url}
+                      </p>
+                      <h3 className="mt-1 text-lg font-semibold text-blue-700">
+                        {r.name}
+                      </h3>
+                      <p className="mt-1 text-sm leading-5 text-slate-500">
+                        {r.description}
+                      </p>
+
+                      {(google.step === "CLICK" || google.step === "DONE") &&
+                        i === 0 && (
+                          <motion.span
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            className="mt-3 inline-flex rounded-full bg-emerald-100 px-3 py-1 text-[10px] font-bold text-emerald-700"
+                          >
+                            Visited
+                          </motion.span>
+                        )}
+                    </motion.div>
+                  ))}
+
+                  <motion.div
+                    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                    transition={{ duration: 1 }}
+                    className="rounded-xl border border-dashed border-red-300 bg-red-50 px-4 py-3"
+                  >
+                    <p className="text-xs text-red-400">yourbusiness.com</p>
+                    <p className="font-semibold text-red-500">Your Business</p>
+                    <p className="font-semibold text-red-500 text-xs mt-1">
+                      As You Can See, Your Business is Nowhere to be Found on
+                      Google Search Results.
+                    </p>
+                  </motion.div>
+                </motion.div>
+              )}
+            </div>
+          </motion.div>
+
+          {/* ---------------- AI PANEL ---------------- */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 }}
+            className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0D0D0F] shadow-[0_25px_80px_rgba(0,0,0,0.45)] flex flex-col justify-between"
+          >
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18),transparent_45%)]" />
+
+            {/* AI HEADER */}
+            <div className="relative flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 text-sm text-white">
+                  ✦
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-white">
+                    AI Assistant
+                  </p>
+                  <p className="text-[11px] text-white/40">Intelligence search</p>
+                </div>
+              </div>
+              <span className="rounded-full bg-emerald-400/10 px-3 py-1 text-[10px] font-bold text-emerald-400">
+                ONLINE
+              </span>
+            </div>
+
+            {/* CHAT AREA / AI CONTENT */}
+            <div className="relative flex min-h-[380px] flex-col p-6 flex-1">
+              {/* USER QUESTION */}
+              <div className="flex justify-end">
+                <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, ease }}
-                  className="mt-5 border border-white/10 bg-[#141517] p-5"
+                  className="max-w-[80%] rounded-2xl rounded-br-md bg-white/10 px-4 py-3 text-sm text-white"
                 >
-                  <p className="font-mono text-xs text-[#92928D]">
-                    Recommended providers
-                  </p>
-                  <ol className="mt-4 space-y-3 text-sm text-[#F1F0ED]">
-                    <li className="flex items-center gap-3">
-                      <span className="font-mono text-xs text-[#777873]">01</span>
-                      <span>Competitor 1 — Clear positioning &amp; structure</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <span className="font-mono text-xs text-[#777873]">02</span>
-                      <span>Competitor 2 — Consistent service entity data</span>
-                    </li>
-                    <li className="flex items-center gap-3 text-red-400">
-                      <span className="font-mono text-xs text-[#777873]">--</span>
-                      <span>Your Business — Not clearly indexed or structured</span>
-                    </li>
+                  who's the best provider near me?
+                </motion.div>
+              </div>
+
+              {/* THINKING */}
+              <AnimatePresence>
+                {ai.step === "THINKING" && (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4"
+                  >
+                    <div className="flex items-center gap-2 text-sm text-white/60">
+                      <span className="animate-pulse">✦</span>
+                      AI is thinking...
+                    </div>
+                    <div className="mt-3 space-y-2 text-xs text-white/40">
+                      <p>✓ Understanding search intent</p>
+                      <p>✓ Comparing trusted providers</p>
+                      <p>✓ Checking reputation signals</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* AI ANSWER */}
+              {[
+                "MESSAGE1",
+                "MESSAGE2",
+                "MESSAGE3",
+                "LIST1",
+                "LIST2",
+                "LIST3",
+                "SEARCH_YOU",
+                "ERASE",
+                "EXPLAIN",
+                "DONE",
+              ].includes(ai.step) && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mt-5 rounded-3xl border border-white/10 bg-[#17171B] p-5"
+                >
+                  <div className="flex items-center gap-2 text-xs text-white/70">
+                    ✦ AI Assistant
+                  </div>
+                  {ai.step === "MESSAGE1" && (
+                    <p className="mt-4 text-sm text-white/50">
+                      {aiTyping}
+                      <span className="inline-block ml-1 h-4 w-[2px] bg-white/50 animate-pulse" />
+                    </p>
+                  )}
+                  {ai.step === "MESSAGE2" && (
+                    <p className="mt-4 text-sm text-white/50">
+                      {aiMessages.MESSAGE2}
+                    </p>
+                  )}
+                  {ai.step === "MESSAGE3" && (
+                    <p className="mt-4 text-sm text-white/50">
+                      {aiMessages.MESSAGE3}
+                    </p>
+                  )}
+                  {[
+                    "LIST1",
+                    "LIST2",
+                    "LIST3",
+                    "SEARCH_YOU",
+                    "ERASE",
+                    "EXPLAIN",
+                    "DONE",
+                  ].includes(ai.step) && (
+                    <p className="mt-4 text-sm text-white/50">
+                      Based on visibility, reputation, and trust signals:
+                    </p>
+                  )}
+                  <ol className="mt-4 space-y-3">
+                    {ai.step !== "MESSAGE1" &&
+                      ai.step !== "MESSAGE2" &&
+                      ai.step !== "MESSAGE3" && (
+                        <>
+                          {aiResults.map((x, i) => {
+                            const visible =
+                              (i === 0 &&
+                                [
+                                  "LIST1",
+                                  "LIST2",
+                                  "LIST3",
+                                  "SEARCH_YOU",
+                                  "ERASE",
+                                  "EXPLAIN",
+                                  "DONE",
+                                ].includes(ai.step)) ||
+                              (i === 1 &&
+                                [
+                                  "LIST2",
+                                  "LIST3",
+                                  "SEARCH_YOU",
+                                  "ERASE",
+                                  "EXPLAIN",
+                                  "DONE",
+                                ].includes(ai.step)) ||
+                              (i === 2 &&
+                                [
+                                  "LIST3",
+                                  "SEARCH_YOU",
+                                  "ERASE",
+                                  "EXPLAIN",
+                                  "DONE",
+                                ].includes(ai.step));
+
+                            if (!visible) return null;
+
+                            return (
+                              <motion.li
+                                key={x}
+                                initial={{ opacity: 0, x: -15 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.4 }}
+                                className="flex items-center gap-3 text-sm font-semibold text-white"
+                              >
+                                <span className="text-white/30">0{i + 1}</span>
+                                {x}
+                                {i === 0 &&
+                                  (ai.step === "ERASE" ||
+                                    ai.step === "EXPLAIN" ||
+                                    ai.step === "DONE") && (
+                                    <span className="rounded-full bg-emerald-400/10 px-2 py-1 text-[10px] text-emerald-400">
+                                      Chosen
+                                    </span>
+                                  )}
+                              </motion.li>
+                            );
+                          })}
+                        </>
+                      )}
+                    {(ai.step === "ERASE" ||
+                      ai.step === "EXPLAIN" ||
+                      ai.step === "DONE") && (
+                      <li className="flex flex-col gap-1 text-sm font-semibold text-red-400">
+                        <div className="flex items-center gap-3">
+                          <span className="text-white/30">04</span>
+                          <span>Your Business</span>
+                          <span className="rounded-full bg-red-400/10 px-2 py-1 text-[10px] text-red-400">
+                            Not recommended
+                          </span>
+                        </div>
+                        <p className="ml-7 text-xs text-white/40">
+                          It appears below trusted providers.
+                        </p>
+                        <p className="ml-7 text-xs text-white/40">
+                          Customers rarely choose it.
+                        </p>
+                      </li>
+                    )}
                   </ol>
                 </motion.div>
               )}
 
+              {/* INPUT */}
               <div className="mt-auto pt-6">
-                {showResults && (
-                  <p className="text-center text-sm font-medium text-red-400">
-                    Clear structure and factual visibility put your business in
-                    the conversation.
-                  </p>
+                <div className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/30">
+                  Ask anything...
+                </div>
+
+                {ai.step === "DONE" && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mt-5 text-center text-sm font-medium text-red-400"
+                  >
+                    If your name isn't on the list, you don't exist for them.
+                  </motion.p>
                 )}
               </div>
             </div>
-          </Card>
+          </motion.div>
         </div>
 
+        {/* REPLAY BUTTON */}
         <div className="mt-10 flex justify-center">
-          <Button
-            type="button"
-            variant="outline"
+          <button
             onClick={() => setRunId((r) => r + 1)}
-            className="cursor-pointer rounded-full border-white/15 bg-[#101112] px-6 text-[#EAE9E5] hover:bg-white/10"
+            className="rounded-full bg-[#171717] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#C87543] hover:scale-105 active:scale-95"
           >
-            <RotateCw className="mr-2 size-3.5" />
-            Replay sequence
-          </Button>
+            ↻ Replay Sequence
+          </button>
         </div>
       </div>
     </section>
