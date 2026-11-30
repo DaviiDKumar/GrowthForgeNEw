@@ -11,6 +11,8 @@ import Pricing from "./pages/Pricing";
 import ContactMPage from "./pages/ContactPage";
 import BlogPage from "./pages/BlogPage";
 import BlogPostPage from "./pages/BlogPostPage";
+import WhyMetaAdsPage from "./pages/WhyMetaAdsPage";
+import WhyWebsitePage from "./pages/WhyWebsitePage";
 
 import ServicePage from "./pages/miniPages/ServicePage";
 
@@ -32,6 +34,8 @@ function App() {
         <Route path="/contactus" element={<ContactMPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:id" element={<BlogPostPage />} />
+        <Route path="/why-meta-ads" element={<WhyMetaAdsPage />} />
+        <Route path="/why-website" element={<WhyWebsitePage />} />
 
         {/* =========================
             SERVICE PAGES

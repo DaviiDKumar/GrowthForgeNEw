@@ -88,20 +88,29 @@ const Navbar = () => {
 
           <Link
             to="/"
-            className="group z-[110] cursor-pointer"
+            className="group z-[110] flex shrink-0 cursor-pointer items-center gap-2.5 sm:gap-3"
             onClick={closeMenu}
           >
-            <div className="flex flex-col leading-none navlogo">
-              <div className="flex h-20 items-center">
-                <img
-                  src="/gb4.png"
-                  alt="growthbasket"
-                  className={`w-auto transition-all duration-500 ${
-                    scrolled ? "h-20 md:h-18" : "h-24 md:h-22"
-                  }`}
-                />
-              </div>
-            </div>
+            <img
+              src="/gb3.png"
+              alt=""
+              width={512}
+              height={512}
+              className={`shrink-0 object-contain select-none transition-all duration-500 ${
+                scrolled
+                  ? "h-9 w-9 sm:h-10 sm:w-10"
+                  : "h-10 w-10 sm:h-11 sm:w-11 md:h-12 md:w-12"
+              }`}
+            />
+            <img
+              src="/gb4.png"
+              alt="GrowthBasket"
+              width={1000}
+              height={405}
+              className={`w-auto shrink-0 object-contain select-none transition-all duration-500 ${
+                scrolled ? "h-8 sm:h-9" : "h-9 sm:h-10 md:h-11"
+              }`}
+            />
           </Link>
 
           {/* MENU TRIGGER */}

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FiArrowDown } from "react-icons/fi";
+import { FiArrowDown, FiArrowRight } from "react-icons/fi";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -144,6 +144,24 @@ export default function Hero() {
                   It&rsquo;s that your competitors are getting noticed first.
                 </p>
 
+                <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                  <Link
+                    to="/why-meta-ads"
+                    className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-slate-900 px-6 py-3.5 text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:bg-accent"
+                  >
+                    See Why You Need Meta Ads
+                    <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+
+                  <Link
+                    to="/why-website"
+                    className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-xs sm:text-sm font-semibold text-slate-900 transition-all duration-300 hover:border-accent hover:text-accent"
+                  >
+                    Why Do You Need a Website
+                    <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                </div>
+
                 <Link
                   to="/contactus"
                   className="mt-6 sm:mt-8 inline-block border-b border-slate-300 pb-0.5 text-xs sm:text-sm font-semibold text-slate-500 transition-colors hover:border-accent hover:text-accent"
@@ -165,7 +183,7 @@ export default function Hero() {
             className="absolute bottom-6 sm:bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 sm:gap-3"
           >
             <span className="font-display text-xs sm:text-sm font-semibold text-slate-800">
-              Keep scrolling. It gets worse.
+              Keep scrolling.
             </span>
             <motion.div
               animate={{ y: [0, 8, 0] }}
