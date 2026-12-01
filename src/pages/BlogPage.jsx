@@ -216,7 +216,7 @@ const BlogPage = () => {
                 <div className="flex items-center justify-between border-t border-white/10 px-7 py-4 text-xs text-[#777873]">
                   <span>{post.date}</span>
                   <span className="inline-flex items-center gap-1.5 text-[#EAE9E5] group-hover:text-white">
-                    Read
+                  Read article
                     <ArrowUpRight className="size-3.5" />
                   </span>
                 </div>
