@@ -1,33 +1,53 @@
+
+# GrowthBasket — Search and AI Crawler Policy
+# Canonical: https://growthbasket.online/
+
+# General search engine crawlers
 User-agent: *
 Allow: /
 
-# Search & AI Answer Engine Crawlers
+# AI search and discovery — ALLOWED
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: GPTBot
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
+# Apple search discovery — ALLOWED
+User-agent: Applebot
+Allow: /
+
+# AI model training and data-use controls — DISALLOWED
+User-agent: GPTBot
+Disallow: /
+
 User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
+Disallow: /
 
 User-agent: Google-Extended
-Allow: /
+Disallow: /
 
 User-agent: Applebot-Extended
-Allow: /
+Disallow: /
 
+# Common Crawl dataset collection — DISALLOWED
+User-agent: CCBot
+Disallow: /
+
+# Sitemap
 Sitemap: https://growthbasket.online/sitemap.xml
-# LLMs & AI Answer Index: https://growthbasket.online/llms.txt
+
+# AI-readable website overview
+# https://growthbasket.online/llms.txt
