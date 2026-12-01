@@ -17,7 +17,7 @@ function WhyWebsitePage() {
         </Link>
       </div>
 
-      <TrustBuilt />
+      <TrustBuilt headingAs="h1" />
       <TrustBuilt2 />
       <ProblemSearch />
 

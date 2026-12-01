@@ -48,17 +48,12 @@ const ContactPage = () => {
     return (
         <div className="min-h-screen bg-black/90 flex flex-col  px-3 lg:px-6 pt-16 pb-5">
             {/* Subheading */}
-            <h4 className="text-base text-blue-600 ml-4 lg:ml-0 uppercase tracking-widest mb-8">
+            <p className="text-base text-blue-600 ml-4 lg:ml-0 uppercase tracking-widest mb-8">
                 Contact Us
-            </h4>
-            <h2 className="hidden lg:block lg:text-6xl text-white/80 navlogo uppercase tracking-widest mb-8">
-                Let's Work Together
-            </h2>
-            <h2 className="text-4xl lg:hidden text-white/80 navlogo ml-4 uppercase tracking-widest mb-8">
-                Let's Work 
-            </h2>
-            <h2 className="text-4xl lg:hidden text-white/80 navlogo ml-4 uppercase tracking-widest mb-8">
-                Together
+            </p>
+            <h2 className="text-4xl lg:text-6xl text-white/80 navlogo ml-4 lg:ml-0 uppercase tracking-widest mb-8">
+                Let&apos;s Work{" "}
+                <span className="mt-8 block lg:mt-0 lg:inline">Together</span>
             </h2>
 
             {/* Main Section */}

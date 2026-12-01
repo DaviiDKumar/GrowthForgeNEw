@@ -128,6 +128,24 @@ const Navbar = () => {
             />
           </Link>
 
+          {/* Crawlable primary & service navigation links preserved in initial DOM */}
+          <ul className="sr-only">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link to={link.href} tabIndex={-1}>
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+            {expertises.map((item) => (
+              <li key={item.href}>
+                <Link to={item.href} tabIndex={-1}>
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
           {/* RIGHT ACTIONS */}
           <div className="z-[110] flex items-center gap-5">
             <button

@@ -8,8 +8,8 @@ import {
 /**
  * Global Framer Motion configuration honoring user reduced-motion preferences.
  */
-export function StudioMotionProvider({ children }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+export function StudioMotionProvider({ children, reducedMotion = "user" }) {
+  return <MotionConfig reducedMotion={reducedMotion}>{children}</MotionConfig>;
 }
 
 /**

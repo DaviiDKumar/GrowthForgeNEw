@@ -37,7 +37,7 @@ function RouteFallback() {
   );
 }
 
-function App() {
+function App({ prerender = false }) {
   const { pathname } = useLocation();
   const { theme, isSubpage } = getRouteMeta(pathname);
 
@@ -45,10 +45,10 @@ function App() {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  useSmoothScroll({ pathname, enabled: true });
+  useSmoothScroll({ pathname, enabled: !prerender });
 
   return (
-    <StudioMotionProvider>
+    <StudioMotionProvider reducedMotion={prerender ? "always" : "user"}>
       <div data-theme={theme} className="min-h-screen gb-surface">
         <SeoHead />
         <ScrollToTop />
@@ -57,7 +57,7 @@ function App() {
 
         <Suspense fallback={<RouteFallback />}>
           <Routes>
-            <Route path="/" element={<Homepage />} />
+            <Route path="/" element={<Homepage prerender={prerender} />} />
             <Route path="/aboutus" element={<AboutUs />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/contactus" element={<ContactMPage />} />

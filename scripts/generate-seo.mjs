@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createServer } from "vite";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -16,122 +17,10 @@ const canonicalOrigin = (process.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(
   ""
 );
 
-// Import blog posts directly so article metadata stays single-sourced.
-const { blogPosts } = await import("../src/data/blogPosts.js");
+// Import single-source SEO & blog configuration
+const { resolvePageSeo, getAllIndexablePaths } = await import("../src/config/seo.js");
 
-const staticPages = [
-  {
-    route: "/",
-    title: "GrowthBasket — High-Converting Websites, Meta Ads & Search Visibility",
-    description:
-      "Digital growth agency building fast conversion-focused websites, targeted Meta Ads campaigns, UI/UX design, and search visibility systems.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/aboutus",
-    title: "About GrowthBasket — Connected Digital Growth Studio",
-    description:
-      "Learn how GrowthBasket connects discovery, first impressions, website clarity, and enquiry conversion into one cohesive system.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/services",
-    title: "Services — Websites, Meta Ads, SEO, UI/UX & CRO | GrowthBasket",
-    description:
-      "Explore GrowthBasket's five core disciplines: custom high-converting websites, Meta Ads campaigns, SEO & search visibility, UI/UX design, and CRO.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/services/high-converting-websites",
-    title: "High-Converting Websites & Custom Web Development | GrowthBasket",
-    description:
-      "Custom, fast, mobile-first websites engineered to clarify your offer, earn visitor trust, and convert traffic into enquiries.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/services/meta-ads",
-    title: "Meta Ads Campaigns & Lead Generation | GrowthBasket",
-    description:
-      "Targeted Meta Ads strategy, creative direction, and conversion tracking built to turn paid attention into real customer enquiries.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/services/seo-visibility",
-    title: "SEO & Search Visibility Architecture | GrowthBasket",
-    description:
-      "Technical SEO, structured data, and search-intent content architecture built for Google, Bing, and modern AI answer systems.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/services/ui-ux-design",
-    title: "UI/UX Design & Interface Systems | GrowthBasket",
-    description:
-      "Intentional UI/UX design, responsive layouts, and cohesive design systems built around clarity and usability.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/services/conversion-optimisation",
-    title: "Conversion Rate Optimisation (CRO) | GrowthBasket",
-    description:
-      "Turn more of your existing website and ad traffic into real enquiries by fixing clarity, trust signals, and funnel friction.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/pricing",
-    title: "Pricing & Engagement Scope | GrowthBasket",
-    description:
-      "Compare GrowthBasket's Meta Ads, Website, and Scale engagement tiers side-by-side and request a tailored scope.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/blog",
-    title: "Insights & Strategy Journal | GrowthBasket",
-    description:
-      "Practical notes on Meta Ads efficiency, 10-second website clarity, trust signals, search visibility, and conversion optimisation.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/why-meta-ads",
-    title: "Why Meta Ads Fail Without Funnel Alignment | GrowthBasket",
-    description:
-      "Interactive Meta Ads efficiency model showing how ad clicks leak without clear landing pages and offer alignment.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/why-website",
-    title: "Why Your Website & Search Visibility Decide Trust | GrowthBasket",
-    description:
-      "Compare outdated vs modern website experiences and see how search engines and AI answer systems evaluate clarity and trust.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  {
-    route: "/contactus",
-    title: "Contact GrowthBasket — Start Your Project",
-    description:
-      "Share a brief about your website, Meta Ads, or conversion goals and connect directly with the GrowthBasket team.",
-    ogType: "website",
-    robots: "index, follow",
-  },
-  ...blogPosts.map((post) => ({
-    route: `/blog/${post.id}`,
-    title: `${post.title} | GrowthBasket`,
-    description: post.excerpt,
-    ogType: "article",
-    robots: "index, follow",
-  })),
-];
+const indexableRoutes = getAllIndexablePaths();
 
 function escapeHtml(str = "") {
   return String(str)
@@ -141,47 +30,48 @@ function escapeHtml(str = "") {
     .replace(/>/g, "&gt;");
 }
 
-function buildHeadTags({ route, title, description, ogType, robots }) {
-  const isIndexable = !String(robots).includes("noindex");
+function buildHeadTags(route) {
+  const seo = resolvePageSeo(route);
+  const isIndexable = !String(seo.robots).includes("noindex");
   const canonicalUrl =
     canonicalOrigin && isIndexable
       ? `${canonicalOrigin}${route === "/" ? "/" : route}`
       : "";
 
-  const orgSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "GrowthBasket",
-    sameAs: ["https://www.instagram.com/growthbasket.in/"],
-    ...(canonicalOrigin
-      ? { url: `${canonicalOrigin}/`, logo: `${canonicalOrigin}/gb3.png` }
-      : {}),
-  };
-
   const lines = [
-    `<meta name="description" content="${escapeHtml(description)}" />`,
-    `<meta name="robots" content="${escapeHtml(robots)}" />`,
+    `<meta name="description" content="${escapeHtml(seo.description)}" />`,
+    `<meta name="robots" content="${escapeHtml(seo.robots)}" />`,
     `<meta property="og:site_name" content="GrowthBasket" />`,
-    `<meta property="og:title" content="${escapeHtml(title)}" />`,
-    `<meta property="og:description" content="${escapeHtml(description)}" />`,
-    `<meta property="og:type" content="${escapeHtml(ogType)}" />`,
+    `<meta property="og:title" content="${escapeHtml(seo.title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(seo.description)}" />`,
+    `<meta property="og:type" content="${escapeHtml(seo.ogType)}" />`,
     canonicalUrl ? `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />` : "",
     `<meta name="twitter:card" content="summary" />`,
-    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
-    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
+    `<meta name="twitter:title" content="${escapeHtml(seo.title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,
     canonicalUrl ? `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />` : "",
-    `<script type="application/ld+json" data-gb-jsonld="true">${JSON.stringify(orgSchema)}</script>`,
+    ...seo.schemas.map(
+      (schema) =>
+        `<script type="application/ld+json" data-gb-jsonld="true">${JSON.stringify(
+          schema
+        )}</script>`
+    ),
   ].filter(Boolean);
 
-  return lines.join("\n  ");
+  return { title: seo.title, headTags: lines.join("\n  ") };
 }
 
-function injectMetadata(templateHtml, page) {
+function injectPageHtml(templateHtml, route, bodyHtml) {
+  const { title, headTags } = buildHeadTags(route);
   let html = templateHtml.replace(
     /<title>[\s\S]*?<\/title>/i,
-    `<title>${escapeHtml(page.title)}</title>`
+    `<title>${escapeHtml(title)}</title>`
   );
-  html = html.replace("</head>", `  ${buildHeadTags(page)}\n</head>`);
+  html = html.replace("</head>", `  ${headTags}\n</head>`);
+  html = html.replace(
+    /<div id="root"><\/div>/i,
+    `<div id="root">${bodyHtml}</div>`
+  );
   return html;
 }
 
@@ -193,34 +83,62 @@ if (!fs.existsSync(templatePath)) {
 
 const templateHtml = fs.readFileSync(templatePath, "utf8");
 
-for (const page of staticPages) {
-  const html = injectMetadata(templateHtml, page);
-  if (page.route === "/") {
-    fs.writeFileSync(templatePath, html, "utf8");
-  } else {
-    const outPath = path.join(distDir, page.route.replace(/^\/+/, ""), "index.html");
-    fs.mkdirSync(path.dirname(outPath), { recursive: true });
-    fs.writeFileSync(outPath, html, "utf8");
+// Start Vite SSR module loader for genuine React body prerendering
+const vite = await createServer({
+  root: rootDir,
+  server: { middlewareMode: true },
+  appType: "custom",
+  logLevel: "silent",
+});
+
+try {
+  const { render } = await vite.ssrLoadModule("/src/entry-server.jsx");
+
+  for (const route of indexableRoutes) {
+    const bodyHtml = await render(route);
+    const html = injectPageHtml(templateHtml, route, bodyHtml);
+    if (route === "/") {
+      fs.writeFileSync(templatePath, html, "utf8");
+    } else {
+      // Emit clean-URL .html files (e.g. /aboutus -> dist/aboutus.html)
+      // so Cloudflare Pages serves HTTP 200 directly without 307 trailing-slash redirects.
+      const cleanName = route.replace(/^\/+/, "");
+      const outPath = path.join(distDir, `${cleanName}.html`);
+      fs.mkdirSync(path.dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, html, "utf8");
+    }
   }
+
+  // Emit prerendered 404.html for Cloudflare Pages real HTTP 404 status on unknown paths
+  const notFoundBodyHtml = await render("/404");
+  const notFoundHtml = injectPageHtml(templateHtml, "/404", notFoundBodyHtml);
+  fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf8");
+} finally {
+  await vite.close();
 }
 
-// Emit dedicated 404.html for Cloudflare Pages real HTTP 404 status on unknown paths
-const notFoundHtml = injectMetadata(templateHtml, {
-  route: "/404",
-  title: "Page Not Found | GrowthBasket",
-  description: "The requested page could not be found on GrowthBasket.",
-  ogType: "website",
-  robots: "noindex, nofollow",
-});
-fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf8");
+// Emit Cloudflare Pages _redirects for canonical trailing-slash normalization and real 404 fallback
+const trailingSlashRedirects = indexableRoutes
+  .filter((route) => route !== "/")
+  .map((route) => `${route}/ ${route} 301`);
 
-// Emit sitemap.xml only when VITE_SITE_URL is explicitly configured
+const redirectsContent = [
+  "# Normalize trailing slashes to canonical non-trailing-slash URLs",
+  ...trailingSlashRedirects,
+  "",
+  "# Serve custom 404.html with real HTTP 404 status for unknown paths",
+  "/* /404.html 404",
+  "",
+].join("\n");
+fs.writeFileSync(path.join(distDir, "_redirects"), redirectsContent, "utf8");
+
+// Emit sitemap.xml and robots.txt with canonical origin
 if (canonicalOrigin) {
-  const urls = staticPages
+  const urls = indexableRoutes
     .map(
-      (page) =>
+      (route) =>
         `  <url>\n    <loc>${escapeHtml(
-          `${canonicalOrigin}${page.route === "/" ? "/" : page.route}`
+          `${canonicalOrigin}${route === "/" ? "/" : route}`
         )}</loc>\n  </url>`
     )
     .join("\n");
@@ -233,7 +151,5 @@ if (canonicalOrigin) {
 }
 
 console.log(
-  `Generated static SEO head HTML for ${staticPages.length} routes + 404.html in ${distDir}${
-    canonicalOrigin ? ` (canonicalOrigin=${canonicalOrigin})` : " (canonicalOrigin unset)"
-  }`
+  `Prerendered ${indexableRoutes.length} routes + 404.html + _redirects in ${distDir} (canonicalOrigin=${canonicalOrigin})`
 );

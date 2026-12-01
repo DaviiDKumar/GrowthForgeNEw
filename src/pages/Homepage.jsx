@@ -7,10 +7,10 @@ import FAQPage from "./Faq";
 import BlogSection from "./Blog";
 import ContactPage from "./Contact";
 
-function Homepage() {
+function Homepage({ prerender = false }) {
   return (
     <main>
-      <Hero />
+      <Hero prerender={prerender} />
       <Howwework />
       <ServicesShowcase />
       <ProjectSection />

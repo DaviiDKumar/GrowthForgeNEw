@@ -120,9 +120,9 @@ function WebsitePreview({ mode, replayKey }) {
                     Trusted website
                   </span>
 
-                  <h3 className="mt-3 sm:mt-5 text-xl sm:text-2xl font-bold leading-tight text-slate-900">
+                  <p className="mt-3 sm:mt-5 text-xl sm:text-2xl font-bold leading-tight text-slate-900">
                     Turn Visitors <br /> Into Customers
-                  </h3>
+                  </p>
 
                   <p className="mt-2 sm:mt-3 text-[11px] sm:text-xs leading-4 sm:leading-5 text-slate-500">
                     A website designed to build trust and generate enquiries.
@@ -172,9 +172,9 @@ function WebsitePreview({ mode, replayKey }) {
                   <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-emerald-50 text-base font-semibold text-emerald-600">
                     ✓
                   </div>
-                  <h3 className="mt-3 text-sm sm:text-base font-bold text-slate-900">
+                  <p className="mt-3 text-sm sm:text-base font-bold text-slate-900">
                     Trust Established
-                  </h3>
+                  </p>
                   <p className="mt-2 text-xs leading-4 sm:leading-5 text-slate-500">
                     Visitor stayed, explored and contacted you.
                   </p>
@@ -202,9 +202,9 @@ function WebsitePreview({ mode, replayKey }) {
                   <div className="mx-auto flex h-9 w-9 items-center justify-center rounded-full bg-red-50 text-base text-red-500">
                     ✕
                   </div>
-                  <h3 className="mt-3 text-sm sm:text-base font-bold text-slate-900">
+                  <p className="mt-3 text-sm sm:text-base font-bold text-slate-900">
                     Website Never Loaded
-                  </h3>
+                  </p>
                   <p className="mt-2 text-xs leading-4 sm:leading-5 text-slate-500">
                     Your visitor waited... then left before seeing your business.
                   </p>
@@ -269,8 +269,9 @@ function WebsitePreview({ mode, replayKey }) {
   );
 }
 
-export default function TrustBuilt() {
+export default function TrustBuilt({ headingAs = "h2" }) {
   const [replayKey, setReplayKey] = useState(0);
+  const HeadingTag = headingAs === "h1" ? "h1" : "h2";
 
   const compareAgain = () => {
     setReplayKey((k) => k + 1);
@@ -285,10 +286,10 @@ export default function TrustBuilt() {
           viewport={{ once: true, amount: 0.2 }}
           variants={fadeUp}
         >
-          <h2 className="mt-4 sm:mt-6 font-display text-3xl sm:text-5xl md:text-7xl font-bold leading-tight tracking-tight text-[#171717] text-center">
+          <HeadingTag className="mt-4 sm:mt-6 font-display text-3xl sm:text-5xl md:text-7xl font-bold leading-tight tracking-tight text-[#171717] text-center">
             People Visit Your Website. <br className="hidden sm:inline" />
             <span className="text-[#C87543]">Then They Decide.</span>
-          </h2>
+          </HeadingTag>
 
           <p className="mt-4 sm:mt-8 max-w-3xl mx-auto text-base sm:text-xl leading-relaxed text-[#66645F] text-center">
             Your website isn't just a digital brochure. It's your first impression,

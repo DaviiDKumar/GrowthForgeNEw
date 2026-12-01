@@ -318,9 +318,9 @@ export default function TrustBuilt3() {
                       <p className="text-[13px] font-medium text-green-700">
                         {r.url}
                       </p>
-                      <h3 className="mt-1 text-lg font-semibold text-blue-700">
+                      <p className="mt-1 text-lg font-semibold text-blue-700">
                         {r.name}
-                      </h3>
+                      </p>
                       <p className="mt-1 text-sm leading-5 text-slate-500">
                         {r.description}
                       </p>
