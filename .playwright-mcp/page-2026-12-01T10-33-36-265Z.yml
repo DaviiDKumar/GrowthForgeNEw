@@ -1,0 +1,1189 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e3]:
+    - navigation [ref=f5e6]:
+      - generic [ref=f5e8]:
+        - link [ref=f5e10] [cursor=pointer]:
+          - /url: ./
+          - img "Brand Logo" [ref=f5e12]
+        - generic [ref=f5e15] [cursor=pointer]
+        - link [ref=f5e20] [cursor=pointer]:
+          - /url: ./contact-us
+          - paragraph [ref=f5e22]: Get started
+    - main [ref=f5e25]:
+      - generic [ref=f5e26]:
+        - generic [ref=f5e27]:
+          - generic [ref=f5e28]:
+            - generic [ref=f5e30]:
+              - img "Icon" [ref=f5e33]
+              - paragraph [ref=f5e35]: Digital Agency
+              - img "Icon" [ref=f5e38]
+            - heading "We design brands that move people" [level=1] [ref=f5e40]
+            - paragraph [ref=f5e42]: We combine strategy, design, and technology to help ambitious brands stand out & create meaningful digital experiences.
+            - generic [ref=f5e43]:
+              - link [ref=f5e46] [cursor=pointer]:
+                - /url: ./contact-us
+                - paragraph [ref=f5e48]: Book a free call
+              - link [ref=f5e51] [cursor=pointer]:
+                - /url: ./#service
+                - paragraph [ref=f5e53]: View services
+              - generic [ref=f5e54]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Vector"
+                - paragraph [ref=f5e56]:
+                  - generic [ref=f5e57]:
+                    - generic [ref=f5e58]: S
+                    - generic [ref=f5e59]: c
+                    - generic [ref=f5e60]: h
+                    - generic [ref=f5e61]: e
+                    - generic [ref=f5e62]: d
+                    - generic [ref=f5e63]: u
+                    - generic [ref=f5e64]: l
+                    - generic [ref=f5e65]: e
+                  - generic [ref=f5e66]: a
+                  - generic [ref=f5e68]:
+                    - generic [ref=f5e69]: f
+                    - generic [ref=f5e70]: r
+                    - generic [ref=f5e71]: e
+                    - generic [ref=f5e72]: e
+                  - generic [ref=f5e73]:
+                    - generic [ref=f5e74]: c
+                    - generic [ref=f5e75]: a
+                    - generic [ref=f5e76]: l
+                    - generic [ref=f5e77]: l
+                  - generic [ref=f5e78]:
+                    - generic [ref=f5e79]: "n"
+                    - generic [ref=f5e80]: o
+                    - generic [ref=f5e81]: w
+          - generic [ref=f5e82]:
+            - paragraph [ref=f5e85]: Trusted by 54+ global leaders
+            - generic [ref=f5e86]:
+              - img "Client Image" [ref=f5e91]
+              - img "Client Image" [ref=f5e96]
+              - img "Client Image" [ref=f5e101]
+              - img "Client Image" [ref=f5e106]
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - img "Icon"
+      - generic [ref=f5e107]:
+        - list [ref=f5e110]:
+          - listitem [ref=f5e111]:
+            - generic [ref=f5e113]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+          - listitem [ref=f5e114]:
+            - generic [ref=f5e116]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+          - listitem [ref=f5e117]:
+            - generic [ref=f5e119]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+          - listitem [ref=f5e120]:
+            - generic [ref=f5e122]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+          - listitem [ref=f5e123]:
+            - generic [ref=f5e125]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+          - listitem [ref=f5e126]:
+            - generic [ref=f5e128]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+        - list [ref=f5e131]:
+          - listitem [ref=f5e132]:
+            - generic [ref=f5e134]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+          - listitem [ref=f5e135]:
+            - generic [ref=f5e137]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+          - listitem [ref=f5e138]:
+            - generic [ref=f5e140]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+          - listitem [ref=f5e141]:
+            - generic [ref=f5e143]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+          - listitem [ref=f5e144]:
+            - generic [ref=f5e146]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+          - listitem [ref=f5e147]:
+            - generic [ref=f5e149]:
+              - generic:
+                - generic:
+                  - img "Gallery Image"
+        - generic [ref=f5e152]:
+          - img "Icon" [ref=f5e156]
+          - heading "54+ Premium Designs" [level=2] [ref=f5e159]
+          - link [ref=f5e162] [cursor=pointer]:
+            - /url: ./projects
+            - paragraph [ref=f5e164]: Explore all Projects
+      - generic [ref=f5e169]:
+        - generic [ref=f5e170]:
+          - heading "We know choosing the right agency is hard because few truly deliver." [level=2] [ref=f5e172]
+          - generic [ref=f5e173]:
+            - generic [ref=f5e174]: So
+            - generic [ref=f5e176]: we
+            - generic [ref=f5e178]: made
+            - generic [ref=f5e180]: it
+            - generic [ref=f5e182]: simple
+            - generic [ref=f5e184]: to
+            - generic [ref=f5e186]: compare
+            - generic [ref=f5e188]: how
+            - generic [ref=f5e190]: we
+            - generic [ref=f5e192]: work
+            - generic [ref=f5e195] [cursor=pointer]
+            - generic [ref=f5e196]: versus
+            - generic [ref=f5e198]: what
+            - generic [ref=f5e200]: you
+            - generic [ref=f5e202]: usually
+            - generic [ref=f5e204]: get
+            - generic [ref=f5e206]: in
+            - generic [ref=f5e208]: the
+            - generic [ref=f5e210]: market.
+        - generic [ref=f5e212]:
+          - generic [ref=f5e213]:
+            - heading "Other agencies" [level=2] [ref=f5e216]
+            - generic [ref=f5e217]:
+              - generic [ref=f5e219]:
+                - img "Icon" [ref=f5e223]
+                - paragraph [ref=f5e225]: Slow, unclear timelines
+              - generic [ref=f5e227]:
+                - img "Icon" [ref=f5e231]
+                - paragraph [ref=f5e233]: Extra charges for changes
+              - generic [ref=f5e235]:
+                - img "Icon" [ref=f5e239]
+                - paragraph [ref=f5e241]: No clear process
+              - generic [ref=f5e243]:
+                - img "Icon" [ref=f5e247]
+                - paragraph [ref=f5e249]: Designs break in dev
+              - generic [ref=f5e251]:
+                - img "Icon" [ref=f5e255]
+                - paragraph [ref=f5e257]: Complex, hard builds
+          - generic [ref=f5e258]:
+            - heading "Agnos agency" [level=2] [ref=f5e261]
+            - generic [ref=f5e262]:
+              - generic [ref=f5e264]:
+                - img "Icon" [ref=f5e268]
+                - paragraph [ref=f5e270]: Clear weekly updates
+              - generic [ref=f5e272]:
+                - img "Icon" [ref=f5e276]
+                - paragraph [ref=f5e278]: Transparent pricing
+              - generic [ref=f5e280]:
+                - img "Icon" [ref=f5e284]
+                - paragraph [ref=f5e286]: Documented workflow
+              - generic [ref=f5e288]:
+                - img "Icon" [ref=f5e292]
+                - paragraph [ref=f5e294]: Design-dev alignment
+              - generic [ref=f5e296]:
+                - img "Icon" [ref=f5e300]
+                - paragraph [ref=f5e302]: Clean, scalable builds
+        - generic [ref=f5e303]:
+          - link [ref=f5e305] [cursor=pointer]:
+            - /url: ./about-us
+            - paragraph [ref=f5e307]: Read our story
+          - generic [ref=f5e308]:
+            - generic [ref=f5e310]:
+              - img "Avatar" [ref=f5e316]
+              - img "Avatar" [ref=f5e322]
+              - img "Avatar" [ref=f5e328]
+              - img "Avatar" [ref=f5e334]
+              - img "Avatar" [ref=f5e340]
+              - img "Avatar" [ref=f5e346]
+              - generic [ref=f5e350]:
+                - generic:
+                  - generic:
+                    - generic: +
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic: "5"
+                          - generic: "1"
+            - generic [ref=f5e351]:
+              - generic [ref=f5e352]:
+                - img "Star" [ref=f5e355]
+                - paragraph [ref=f5e357]: 4.9/5
+              - paragraph [ref=f5e359]: Trusted by 54+ visionary brands
+      - generic [ref=f5e362]:
+        - generic [ref=f5e363]:
+          - generic [ref=f5e364]:
+            - generic [ref=f5e365]:
+              - heading "CSAT" [level=2] [ref=f5e367]
+              - paragraph [ref=f5e369]: Measures and improves client satisfaction.
+            - generic [ref=f5e372]:
+              - paragraph [ref=f5e374]: Excellent
+              - generic [ref=f5e375]:
+                - img "Emoji" [ref=f5e380] [cursor=pointer]
+                - img "Emoji" [ref=f5e385] [cursor=pointer]
+                - img "Emoji" [ref=f5e390] [cursor=pointer]
+                - img "Emoji" [ref=f5e395] [cursor=pointer]
+                - img "Emoji" [ref=f5e400] [cursor=pointer]
+          - generic [ref=f5e404]:
+            - generic [ref=f5e405]:
+              - img "Icon" [ref=f5e409]
+              - img "Icon" [ref=f5e413] [cursor=pointer]
+            - generic [ref=f5e415]:
+              - img "Thumbnail" [ref=f5e419]
+              - generic [ref=f5e420]:
+                - generic "Social Link" [ref=f5e421]:
+                  - img "Icon" [ref=f5e424]
+                - generic [ref=f5e425]:
+                  - heading "Strategy that matters" [level=2] [ref=f5e427]
+                  - paragraph [ref=f5e429]: Thoughtful direction aligned with real business goals.
+        - generic [ref=f5e430]:
+          - generic [ref=f5e431]:
+            - heading "Discuss your project" [level=2] [ref=f5e434]
+            - generic [ref=f5e435]:
+              - link [ref=f5e438] [cursor=pointer]:
+                - /url: https://cal.com/
+                - paragraph [ref=f5e440]: Book a free call
+              - paragraph [ref=f5e442]: No pressure, just a thoughtful chat.
+            - generic [ref=f5e446]:
+              - generic [ref=f5e449]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - paragraph: Grace Thompson
+                - generic [ref=f5e450]:
+                  - img "Avatar" [ref=f5e453]
+                  - generic:
+                    - generic:
+                      - link "Social Link":
+                        - /url: https://www.linkedin.com/
+                        - generic:
+                          - generic:
+                            - img "Social Icon"
+              - generic [ref=f5e456]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - paragraph: Ava Morgan
+                - generic [ref=f5e457]:
+                  - img "Avatar" [ref=f5e460]
+                  - generic:
+                    - generic:
+                      - link "Social Link":
+                        - /url: https://www.linkedin.com/
+                        - generic:
+                          - generic:
+                            - img "Social Icon"
+              - generic [ref=f5e463]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - paragraph: Ethan Cole
+                - generic [ref=f5e464]:
+                  - img "Avatar" [ref=f5e467]
+                  - generic:
+                    - generic:
+                      - link "Social Link":
+                        - /url: https://www.linkedin.com/
+                        - generic:
+                          - generic:
+                            - img "Social Icon"
+              - generic [ref=f5e470]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - paragraph: Maya Clarke
+                - generic [ref=f5e471]:
+                  - img "Avatar" [ref=f5e474]
+                  - generic:
+                    - generic:
+                      - link "Social Link":
+                        - /url: https://www.linkedin.com/
+                        - generic:
+                          - generic:
+                            - img "Social Icon"
+          - generic [ref=f5e475]:
+            - generic [ref=f5e476]:
+              - heading "SEO ready & fast performance" [level=2] [ref=f5e478]
+              - paragraph [ref=f5e480]: Optimized for search rankings and blazing-fast speed.
+            - generic [ref=f5e481]:
+              - generic [ref=f5e482]:
+                - generic [ref=f5e483]: 0%
+                - paragraph [ref=f5e490]: Performance
+              - generic [ref=f5e491]:
+                - generic [ref=f5e492]: 0%
+                - paragraph [ref=f5e499]: SEO
+              - generic [ref=f5e500]:
+                - generic [ref=f5e501]: 0%
+                - paragraph [ref=f5e508]: Accessibility
+        - generic [ref=f5e509]:
+          - link "Agency website rebuild 120% more inquiries BG Image View Case" [ref=f5e512] [cursor=pointer]:
+            - /url: ./projects
+            - generic [ref=f5e513]:
+              - generic [ref=f5e514]: Agency website rebuild
+              - paragraph [ref=f5e517]: 120% more inquiries
+            - generic [ref=f5e518]:
+              - img "BG Image" [ref=f5e521]
+              - generic:
+                - paragraph: View Case
+          - generic [ref=f5e522]:
+            - heading "Industries we work with" [level=2] [ref=f5e524]
+            - list [ref=f5e528]:
+              - listitem [ref=f5e529]:
+                - paragraph [ref=f5e535]: Healthcare & Wellness
+              - listitem [ref=f5e537]
+              - listitem [ref=f5e539]:
+                - paragraph [ref=f5e545]: Finance & Fintech
+              - listitem [ref=f5e547]
+              - listitem [ref=f5e549]:
+                - paragraph [ref=f5e555]: SaaS & Tech
+              - listitem [ref=f5e557]
+              - listitem [ref=f5e559]:
+                - paragraph [ref=f5e565]: E-Commerce & D2C
+              - listitem [ref=f5e567]
+              - listitem [ref=f5e569]:
+                - paragraph [ref=f5e575]: Architecture & Interiors
+              - listitem [ref=f5e577]
+              - listitem [ref=f5e579]:
+                - paragraph [ref=f5e585]: Education & Learning
+              - listitem [ref=f5e587]
+              - listitem [ref=f5e589]:
+                - paragraph [ref=f5e595]: Hospitality & Events
+              - listitem [ref=f5e597]
+              - listitem [ref=f5e599]:
+                - paragraph [ref=f5e605]: Lifestyle & Luxury
+              - listitem [ref=f5e607]
+          - generic [ref=f5e610]:
+            - paragraph [ref=f5e612]: Ethan Cole
+            - paragraph [ref=f5e614]: Founder & UX Visionary
+      - generic [ref=f5e617]:
+        - generic [ref=f5e618]:
+          - generic [ref=f5e620]:
+            - img "Icon" [ref=f5e623]
+            - paragraph [ref=f5e625]: What we do
+            - img "Icon" [ref=f5e628]
+          - heading "Services built to drive impact" [level=2] [ref=f5e630]
+          - link [ref=f5e633] [cursor=pointer]:
+            - /url: ./contact-us
+            - paragraph [ref=f5e635]: Get started
+          - generic [ref=f5e636]:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Vector"
+            - paragraph [ref=f5e638]:
+              - generic [ref=f5e639]:
+                - generic [ref=f5e640]: L
+                - generic [ref=f5e641]: e
+                - generic [ref=f5e642]: t
+                - generic [ref=f5e643]: "'"
+                - generic [ref=f5e644]: s
+              - generic [ref=f5e645]:
+                - generic [ref=f5e646]: g
+                - generic [ref=f5e647]: e
+                - generic [ref=f5e648]: t
+              - generic [ref=f5e649]:
+                - generic [ref=f5e650]: s
+                - generic [ref=f5e651]: t
+                - generic [ref=f5e652]: a
+                - generic [ref=f5e653]: r
+                - generic [ref=f5e654]: t
+                - generic [ref=f5e655]: e
+                - generic [ref=f5e656]: d
+        - generic [ref=f5e657]:
+          - generic [ref=f5e660]:
+            - generic [ref=f5e661]:
+              - generic [ref=f5e662]:
+                - heading "Branding & Identity" [level=2] [ref=f5e665]
+                - generic "Social Link" [ref=f5e666]:
+                  - img "Service Icon" [ref=f5e669]
+              - paragraph [ref=f5e671]: From concept to prototype, we create user-centered interfaces that balance beauty with performance, ensuring every interaction feels effortless.
+            - generic [ref=f5e672]:
+              - paragraph [ref=f5e676]: Identity
+              - paragraph [ref=f5e680]: Positioning
+              - paragraph [ref=f5e684]: Voice
+          - generic [ref=f5e687]:
+            - generic [ref=f5e688]:
+              - generic [ref=f5e689]:
+                - heading "UI/UX Design" [level=2] [ref=f5e692]
+                - generic "Social Link" [ref=f5e693]:
+                  - img "Service Icon" [ref=f5e696]
+              - paragraph [ref=f5e698]: Crafting intuitive, user-centered interfaces that blend clarity, beauty, and effortless interaction.
+            - generic [ref=f5e699]:
+              - paragraph [ref=f5e703]: Web
+              - paragraph [ref=f5e707]: Product
+              - paragraph [ref=f5e711]: App
+          - generic [ref=f5e714]:
+            - generic [ref=f5e715]:
+              - generic [ref=f5e716]:
+                - heading "Web Development" [level=2] [ref=f5e719]
+                - generic "Social Link" [ref=f5e720]:
+                  - img "Service Icon" [ref=f5e723]
+              - paragraph [ref=f5e725]: We build fast, scalable, and fully responsive websites that perform beautifully, whether it’s a simple portfolio or a full digital platform
+            - generic [ref=f5e726]:
+              - paragraph [ref=f5e730]: Framer
+              - paragraph [ref=f5e734]: Front-end
+              - paragraph [ref=f5e738]: CMS
+      - generic [ref=f5e739]:
+        - generic [ref=f5e741]:
+          - generic [ref=f5e743]:
+            - img "Icon" [ref=f5e746]
+            - paragraph [ref=f5e748]: Featured Projects
+            - img "Icon" [ref=f5e751]
+          - heading "Refined projects with purpose" [level=2] [ref=f5e753]
+          - generic [ref=f5e754]:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Vector"
+            - paragraph [ref=f5e756]:
+              - generic [ref=f5e757]:
+                - generic [ref=f5e758]: W
+                - generic [ref=f5e759]: h
+                - generic [ref=f5e760]: e
+                - generic [ref=f5e761]: r
+                - generic [ref=f5e762]: e
+              - generic [ref=f5e763]:
+                - generic [ref=f5e764]: i
+                - generic [ref=f5e765]: d
+                - generic [ref=f5e766]: e
+                - generic [ref=f5e767]: a
+                - generic [ref=f5e768]: s
+              - generic [ref=f5e769]:
+                - generic [ref=f5e770]: t
+                - generic [ref=f5e771]: a
+                - generic [ref=f5e772]: k
+                - generic [ref=f5e773]: e
+              - generic [ref=f5e774]:
+                - generic [ref=f5e775]: s
+                - generic [ref=f5e776]: h
+                - generic [ref=f5e777]: a
+                - generic [ref=f5e778]: p
+                - generic [ref=f5e779]: e
+        - generic [ref=f5e782]:
+          - list [ref=f5e784]:
+            - listitem [ref=f5e785]:
+              - link [ref=f5e789] [cursor=pointer]:
+                - /url: ./projects/atelier-nine
+                - generic [ref=f5e790]:
+                  - generic [ref=f5e791]:
+                    - heading "Atelier Nine" [level=2] [ref=f5e793]
+                    - generic [ref=f5e794]:
+                      - generic [ref=f5e796]:
+                        - paragraph [ref=f5e798]: "Industry:"
+                        - paragraph [ref=f5e800]: Luxury Fashion
+                      - generic [ref=f5e802]:
+                        - paragraph [ref=f5e804]: "Scope:"
+                        - paragraph [ref=f5e806]: Brand Identity + Website
+                  - generic [ref=f5e807]:
+                    - paragraph [ref=f5e809]: Elevated the portfolio design to showcase craftsmanship with greater clarity, cohesion, and visual impact.
+                    - paragraph [ref=f5e812]: View project detail
+                - img "Project Image" [ref=f5e816]
+            - listitem [ref=f5e817]:
+              - link [ref=f5e821] [cursor=pointer]:
+                - /url: ./projects/nova-studio
+                - generic [ref=f5e822]:
+                  - generic [ref=f5e823]:
+                    - heading "Nova Studio" [level=2] [ref=f5e825]
+                    - generic [ref=f5e826]:
+                      - generic [ref=f5e828]:
+                        - paragraph [ref=f5e830]: "Industry:"
+                        - paragraph [ref=f5e832]: Creative & Consulting
+                      - generic [ref=f5e834]:
+                        - paragraph [ref=f5e836]: "Scope:"
+                        - paragraph [ref=f5e838]: Website Design + Brand Refresh
+                  - generic [ref=f5e839]:
+                    - paragraph [ref=f5e841]: Unified the brand and service experience to better express value, improve navigation, and strengthen conversions.
+                    - paragraph [ref=f5e844]: View project detail
+                - img "Project Image" [ref=f5e848]
+            - listitem [ref=f5e849]:
+              - link [ref=f5e853] [cursor=pointer]:
+                - /url: ./projects/haven-living
+                - generic [ref=f5e854]:
+                  - generic [ref=f5e855]:
+                    - heading "Haven Living" [level=2] [ref=f5e857]
+                    - generic [ref=f5e858]:
+                      - generic [ref=f5e860]:
+                        - paragraph [ref=f5e862]: "Industry:"
+                        - paragraph [ref=f5e864]: Home & Lifestyle
+                      - generic [ref=f5e866]:
+                        - paragraph [ref=f5e868]: "Scope:"
+                        - paragraph [ref=f5e870]: Brand Direction + Visual System
+                  - generic [ref=f5e871]:
+                    - paragraph [ref=f5e873]: Created a warm, lifestyle-driven digital presence that highlights interior quality, storytelling, and modern aesthetics.
+                    - paragraph [ref=f5e876]: View project detail
+                - img "Project Image" [ref=f5e880]
+            - listitem [ref=f5e881]:
+              - link [ref=f5e885] [cursor=pointer]:
+                - /url: ./projects/orion-fitness
+                - generic [ref=f5e886]:
+                  - generic [ref=f5e887]:
+                    - heading "Orion Fitness" [level=2] [ref=f5e889]
+                    - generic [ref=f5e890]:
+                      - generic [ref=f5e892]:
+                        - paragraph [ref=f5e894]: "Industry:"
+                        - paragraph [ref=f5e896]: Health & Wellness
+                      - generic [ref=f5e898]:
+                        - paragraph [ref=f5e900]: "Scope:"
+                        - paragraph [ref=f5e902]: Brand Identity + Mobile App UI
+                  - generic [ref=f5e903]:
+                    - paragraph [ref=f5e905]: Designed a motivating mobile experience with clearer progress tracking, smoother usability, and stronger daily engagement.
+                    - paragraph [ref=f5e908]: View project detail
+                - img "Project Image" [ref=f5e912]
+          - group "Slideshow pagination controls":
+            - generic:
+              - button "Scroll to page 1" [disabled]
+              - button "Scroll to page 2" [disabled]
+              - button "Scroll to page 3" [disabled]
+              - button "Scroll to page 4" [disabled]
+      - generic [ref=f5e916]:
+        - generic [ref=f5e917]:
+          - generic [ref=f5e919]:
+            - img "Icon" [ref=f5e922]
+            - paragraph [ref=f5e924]: Process
+            - img "Icon" [ref=f5e927]
+          - heading "A collaborative approach" [level=2] [ref=f5e929]
+        - generic [ref=f5e932]:
+          - generic [ref=f5e933]:
+            - generic [ref=f5e934]:
+              - generic [ref=f5e935]:
+                - heading "Strategy" [level=2] [ref=f5e937]
+                - paragraph [ref=f5e939]: We define direction, structure, and positioning to support every design decision.
+              - generic [ref=f5e940]:
+                - paragraph [ref=f5e942]: Brand Strategy
+                - paragraph [ref=f5e945]: Messaging
+                - paragraph [ref=f5e948]: Roadmap
+            - link [ref=f5e950] [cursor=pointer]:
+              - /url: ./contact-us
+              - paragraph [ref=f5e952]: Get started
+            - generic [ref=f5e954]:
+              - paragraph [ref=f5e957]: "01"
+              - paragraph [ref=f5e959]: /05
+          - generic [ref=f5e966]:
+            - generic [ref=f5e969]:
+              - paragraph [ref=f5e971]: Step
+              - generic [ref=f5e972]: "01"
+            - generic [ref=f5e975]: "02"
+            - generic [ref=f5e980]: "03"
+            - generic [ref=f5e985]: "04"
+            - generic [ref=f5e990]: "05"
+      - generic [ref=f5e997]:
+        - generic [ref=f5e998]:
+          - generic [ref=f5e1000]:
+            - img "Icon" [ref=f5e1003]
+            - paragraph [ref=f5e1005]: Pricing
+            - img "Icon" [ref=f5e1008]
+          - heading "Plan that fits" [level=2] [ref=f5e1010]
+        - generic [ref=f5e1011]:
+          - generic [ref=f5e1014]:
+            - generic [ref=f5e1015]:
+              - generic [ref=f5e1016]:
+                - generic [ref=f5e1017]:
+                  - paragraph [ref=f5e1019]: Starter
+                  - generic [ref=f5e1020]:
+                    - heading "$999" [level=2] [ref=f5e1022]
+                    - paragraph [ref=f5e1025]: / project
+                - paragraph [ref=f5e1027]: Perfect for startups and small teams launching their first project.
+              - generic [ref=f5e1029]:
+                - generic [ref=f5e1031]:
+                  - img "Icon" [ref=f5e1035]
+                  - paragraph [ref=f5e1037]: 1 Landing Page Design
+                - generic [ref=f5e1039]:
+                  - img "Icon" [ref=f5e1043]
+                  - paragraph [ref=f5e1045]: Basic Brand Guidelines
+                - generic [ref=f5e1047]:
+                  - img "Icon" [ref=f5e1051]
+                  - paragraph [ref=f5e1053]: Mobile Responsive Layout
+                - generic [ref=f5e1055]:
+                  - img "Icon" [ref=f5e1059]
+                  - paragraph [ref=f5e1061]: 2 Revisions
+                - generic [ref=f5e1063]:
+                  - img "Icon" [ref=f5e1067]
+                  - paragraph [ref=f5e1069]: Delivery in 7 days
+            - link [ref=f5e1071] [cursor=pointer]:
+              - /url: ./contact-us
+              - paragraph [ref=f5e1073]: Get started
+            - generic:
+              - generic:
+                - img "Vector"
+          - generic [ref=f5e1076]:
+            - generic [ref=f5e1077]:
+              - generic [ref=f5e1078]:
+                - paragraph [ref=f5e1082]: Popular
+                - generic [ref=f5e1083]:
+                  - paragraph [ref=f5e1085]: Growth
+                  - generic [ref=f5e1086]:
+                    - heading "$2,499" [level=2] [ref=f5e1088]
+                    - paragraph [ref=f5e1091]: / project
+                - paragraph [ref=f5e1093]: Best for growing brands looking to scale their digital presence.
+              - generic [ref=f5e1095]:
+                - generic [ref=f5e1097]:
+                  - img "Icon" [ref=f5e1101]
+                  - paragraph [ref=f5e1103]: Multi-page Website Design
+                - generic [ref=f5e1105]:
+                  - img "Icon" [ref=f5e1109]
+                  - paragraph [ref=f5e1111]: Brand Strategy Session
+                - generic [ref=f5e1113]:
+                  - img "Icon" [ref=f5e1117]
+                  - paragraph [ref=f5e1119]: Web Animations & Interactions
+                - generic [ref=f5e1121]:
+                  - img "Icon" [ref=f5e1125]
+                  - paragraph [ref=f5e1127]: 4 Revisions
+                - generic [ref=f5e1129]:
+                  - img "Icon" [ref=f5e1133]
+                  - paragraph [ref=f5e1135]: Delivery in 14 days
+            - link [ref=f5e1137] [cursor=pointer]:
+              - /url: ./contact-us
+              - paragraph [ref=f5e1139]: Get started
+            - generic:
+              - generic:
+                - img "Vector"
+            - generic:
+              - generic:
+                - img "BG Image"
+        - generic [ref=f5e1140]:
+          - paragraph [ref=f5e1142]: For agencies and enterprises needing custom strategy and execution.
+          - link [ref=f5e1145] [cursor=pointer]:
+            - /url: ./contact-us
+            - paragraph [ref=f5e1147]: Contact us
+            - img "Icon" [ref=f5e1151]
+      - generic [ref=f5e1152]:
+        - generic [ref=f5e1154]:
+          - generic [ref=f5e1156]:
+            - img "Icon" [ref=f5e1159]
+            - paragraph [ref=f5e1161]: Testimonials
+            - img "Icon" [ref=f5e1164]
+          - heading "What clients say" [level=2] [ref=f5e1166]
+        - generic [ref=f5e1170]:
+          - list [ref=f5e1172]:
+            - listitem [ref=f5e1173]:
+              - generic [ref=f5e1177]:
+                - generic [ref=f5e1178]: Working with this team was effortless as they understood our brand vision & turned it into a digital experience that truly represents who we are.
+                - generic [ref=f5e1180]:
+                  - img "Avatar" [ref=f5e1184]
+                  - generic [ref=f5e1185]:
+                    - paragraph [ref=f5e1187]: Olivia Carter
+                    - paragraph [ref=f5e1189]: "-"
+                    - paragraph [ref=f5e1191]: Brand Director
+                  - img "Star" [ref=f5e1194]
+            - listitem [ref=f5e1195]:
+              - generic [ref=f5e1199]:
+                - generic [ref=f5e1200]: They translated our ideas into a clean, modern digital presence that feels exactly right for our brand.
+                - generic [ref=f5e1202]:
+                  - img "Avatar" [ref=f5e1206]
+                  - generic [ref=f5e1207]:
+                    - paragraph [ref=f5e1209]: Ethan Miller
+                    - paragraph [ref=f5e1211]: "-"
+                    - paragraph [ref=f5e1213]: Director
+                  - img "Star" [ref=f5e1216]
+            - listitem [ref=f5e1217]:
+              - generic [ref=f5e1221]:
+                - generic [ref=f5e1222]: The team instantly grasped what we needed and delivered a seamless experience that exceeded every expectation.
+                - generic [ref=f5e1224]:
+                  - img "Avatar" [ref=f5e1228]
+                  - generic [ref=f5e1229]:
+                    - paragraph [ref=f5e1231]: Sophia Reyes
+                    - paragraph [ref=f5e1233]: "-"
+                    - paragraph [ref=f5e1235]: Data Science Consultant
+                  - img "Star" [ref=f5e1238]
+            - listitem [ref=f5e1239]:
+              - generic [ref=f5e1243]:
+                - generic [ref=f5e1244]: Their process was smooth, collaborative, and incredibly intuitive, the final result reflects our identity perfectly.
+                - generic [ref=f5e1246]:
+                  - img "Avatar" [ref=f5e1250]
+                  - generic [ref=f5e1251]:
+                    - paragraph [ref=f5e1253]: Jackson Carter
+                    - paragraph [ref=f5e1255]: "-"
+                    - paragraph [ref=f5e1257]: Founder
+                  - img "Star" [ref=f5e1260]
+            - listitem [ref=f5e1261]:
+              - generic [ref=f5e1265]:
+                - generic [ref=f5e1266]: From concept to execution, they understood our goals and crafted a digital experience that feels uniquely ours.
+                - generic [ref=f5e1268]:
+                  - img "Avatar" [ref=f5e1272]
+                  - generic [ref=f5e1273]:
+                    - paragraph [ref=f5e1275]: Olivia Bennett
+                    - paragraph [ref=f5e1277]: "-"
+                    - paragraph [ref=f5e1279]: Manager
+                  - img "Star" [ref=f5e1282]
+            - listitem [ref=f5e1283]:
+              - generic [ref=f5e1287]:
+                - generic [ref=f5e1288]: They made everything simple and efficient, turning our brand vision into a polished product that elevates our online presence.
+                - generic [ref=f5e1290]:
+                  - img "Avatar" [ref=f5e1294]
+                  - generic [ref=f5e1295]:
+                    - paragraph [ref=f5e1297]: Noah Brooks
+                    - paragraph [ref=f5e1299]: "-"
+                    - paragraph [ref=f5e1301]: CEO
+                  - img "Star" [ref=f5e1304]
+          - group "Slideshow pagination controls":
+            - generic:
+              - button "Previous" [disabled]:
+                - img "Back Arrow"
+              - button "Next" [disabled]:
+                - img "Next Arrow"
+      - generic [ref=f5e1306]:
+        - heading "Latest blog" [level=2] [ref=f5e1309]
+        - generic [ref=f5e1310]:
+          - link [ref=f5e1315] [cursor=pointer]:
+            - /url: ./blog/why-storytelling-shapes-brand-success
+            - generic [ref=f5e1316]:
+              - generic [ref=f5e1317]:
+                - generic [ref=f5e1318]:
+                  - paragraph [ref=f5e1320]: Branding
+                  - heading "Why storytelling shapes brand success" [level=2] [ref=f5e1322]
+                - paragraph [ref=f5e1325]: Dec 20, 2025
+              - generic [ref=f5e1326]:
+                - img "Avatar" [ref=f5e1330]
+                - paragraph [ref=f5e1333]: Mason Clark
+            - generic:
+              - generic:
+                - generic:
+                  - img "Blog Image"
+          - generic [ref=f5e1334]:
+            - link [ref=f5e1338] [cursor=pointer]:
+              - /url: ./blog/the-future-of-scalable-design-systems-in-2025
+              - generic [ref=f5e1340]:
+                - generic [ref=f5e1341]:
+                  - paragraph [ref=f5e1343]: Design
+                  - heading "The future of scalable design systems in 2025" [level=2] [ref=f5e1345]
+                - paragraph [ref=f5e1348]: Jan 2, 2026
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Blog Image"
+            - link [ref=f5e1352] [cursor=pointer]:
+              - /url: ./blog/built-for-high-performance-in-framer
+              - generic [ref=f5e1354]:
+                - generic [ref=f5e1355]:
+                  - paragraph [ref=f5e1357]: Development
+                  - heading "Built for High-Performance in Framer" [level=2] [ref=f5e1359]
+                - paragraph [ref=f5e1362]: Dec 6, 2025
+              - generic:
+                - generic:
+                  - generic:
+                    - img "Blog Image"
+      - generic [ref=f5e1364]:
+        - generic [ref=f5e1365]:
+          - generic [ref=f5e1367]:
+            - img "Icon" [ref=f5e1370]
+            - paragraph [ref=f5e1372]: Got questions
+            - img "Icon" [ref=f5e1375]
+          - heading "We’ve got answers" [level=2] [ref=f5e1377]
+          - generic [ref=f5e1378]:
+            - paragraph [ref=f5e1380]:
+              - generic [ref=f5e1381]:
+                - generic [ref=f5e1382]: L
+                - generic [ref=f5e1383]: e
+                - generic [ref=f5e1384]: t
+                - generic [ref=f5e1385]: ’
+                - generic [ref=f5e1386]: s
+              - generic [ref=f5e1387]:
+                - generic [ref=f5e1388]: c
+                - generic [ref=f5e1389]: l
+                - generic [ref=f5e1390]: e
+                - generic [ref=f5e1391]: a
+                - generic [ref=f5e1392]: r
+              - generic [ref=f5e1393]:
+                - generic [ref=f5e1394]: t
+                - generic [ref=f5e1395]: h
+                - generic [ref=f5e1396]: i
+                - generic [ref=f5e1397]: "n"
+                - generic [ref=f5e1398]: g
+                - generic [ref=f5e1399]: s
+              - generic [ref=f5e1400]:
+                - generic [ref=f5e1401]: u
+                - generic [ref=f5e1402]: p
+            - generic:
+              - generic:
+                - generic:
+                  - img "Vector"
+        - generic [ref=f5e1406]:
+          - generic [ref=f5e1407]: 1. How long does a typical project take?
+          - generic [ref=f5e1415]: 2. Do you work with startups or only large brands?
+          - generic [ref=f5e1423]: 3. What’s included in your design packages?
+          - generic [ref=f5e1431]: 4. Do you provide development services too?
+          - generic [ref=f5e1439]: 5. How do we start a project?
+          - generic [ref=f5e1447]: 6. Can you help with ongoing updates after launch?
+        - generic [ref=f5e1455]:
+          - heading "Still have questions?" [level=2] [ref=f5e1473]
+          - link [ref=f5e1476] [cursor=pointer]:
+            - /url: ./contact-us
+            - paragraph [ref=f5e1478]: Book a free call
+    - contentinfo [ref=f5e1481]:
+      - generic [ref=f5e1482]:
+        - generic [ref=f5e1485]:
+          - img "BG Image" [ref=f5e1487]
+          - generic [ref=f5e1488]:
+            - generic [ref=f5e1489]:
+              - paragraph [ref=f5e1491]: Let’s Build Something Great
+              - heading "Ready to start your next project?" [level=2] [ref=f5e1493]
+            - link [ref=f5e1495] [cursor=pointer]:
+              - /url: ./contact-us
+              - paragraph [ref=f5e1497]: Get started
+          - generic [ref=f5e1499]:
+            - paragraph [ref=f5e1505]: Available for project
+            - generic [ref=f5e1506]:
+              - img "Avatar" [ref=f5e1510]
+              - generic [ref=f5e1511]: +
+              - paragraph [ref=f5e1515]: You
+            - generic [ref=f5e1516]:
+              - heading "Quick 15-minute call" [level=3] [ref=f5e1518]
+              - paragraph [ref=f5e1520]: Pick a time that works for you.
+            - link [ref=f5e1522] [cursor=pointer]:
+              - /url: https://cal.com/
+              - paragraph [ref=f5e1524]: Book a free call
+          - generic:
+            - generic:
+              - img "Vector"
+          - generic:
+            - generic:
+              - img "Vector"
+          - generic:
+            - generic:
+              - img "Element Image"
+        - generic [ref=f5e1525]:
+          - generic [ref=f5e1526]:
+            - generic [ref=f5e1527]:
+              - generic [ref=f5e1528]:
+                - link [ref=f5e1529] [cursor=pointer]:
+                  - /url: ./
+                  - img "Brand Logo" [ref=f5e1531]
+                - paragraph [ref=f5e1533]: Crafting digital solutions that move your business forward.
+              - generic [ref=f5e1534]:
+                - paragraph [ref=f5e1536]: Updates that keep you ahead
+                - generic [ref=f5e1537]:
+                  - textbox "Icon" [ref=f5e1539]:
+                    - /placeholder: Enter your email
+                  - button [ref=f5e1542] [cursor=pointer]:
+                    - img "Icon" [ref=f5e1545]
+            - generic [ref=f5e1546]:
+              - paragraph [ref=f5e1548]: Quick links
+              - generic [ref=f5e1549]:
+                - generic [ref=f5e1550]:
+                  - paragraph [ref=f5e1552]:
+                    - link "Home" [ref=f5e1553] [cursor=pointer]:
+                      - /url: ./
+                  - paragraph [ref=f5e1555]:
+                    - link "About us" [ref=f5e1556] [cursor=pointer]:
+                      - /url: ./about-us
+                  - paragraph [ref=f5e1558]:
+                    - link "Projects" [ref=f5e1559] [cursor=pointer]:
+                      - /url: ./projects
+                  - paragraph [ref=f5e1561]:
+                    - link "Blog" [ref=f5e1562] [cursor=pointer]:
+                      - /url: ./blog
+                - generic [ref=f5e1563]:
+                  - paragraph [ref=f5e1565]:
+                    - link "Contact us" [ref=f5e1566] [cursor=pointer]:
+                      - /url: ./contact-us
+                  - paragraph [ref=f5e1568]:
+                    - link "Privacy Policy" [ref=f5e1569] [cursor=pointer]:
+                      - /url: ./legal-pages/privacy-policy
+                  - paragraph [ref=f5e1571]:
+                    - link "Error 404" [ref=f5e1572] [cursor=pointer]:
+                      - /url: ./404
+            - generic [ref=f5e1573]:
+              - generic [ref=f5e1574]:
+                - paragraph [ref=f5e1576]: Get in touch
+                - generic [ref=f5e1577]:
+                  - paragraph [ref=f5e1579]:
+                    - link "+1 (234) 567-8901" [ref=f5e1580] [cursor=pointer]:
+                      - /url: tel:+1 (234) 567-89-01
+                  - paragraph [ref=f5e1582]:
+                    - link "support@example.com" [ref=f5e1583] [cursor=pointer]:
+                      - /url: mailto:support@example.com
+                  - paragraph [ref=f5e1585]:
+                    - link "1238 Echo Ridge Blvd, Suite 400 San Francisco, CA 94103, US" [ref=f5e1586] [cursor=pointer]:
+                      - /url: https://www.google.com/maps
+              - generic [ref=f5e1587]:
+                - paragraph [ref=f5e1589]: Follow us on
+                - generic [ref=f5e1590]:
+                  - link "Social Link" [ref=f5e1592] [cursor=pointer]:
+                    - /url: https://www.facebook.com/
+                    - img "Social Icon" [ref=f5e1595]
+                  - link "Social Link" [ref=f5e1597] [cursor=pointer]:
+                    - /url: https://www.instagram.com/
+                    - img "Social Icon" [ref=f5e1600]
+                  - link "Social Link" [ref=f5e1602] [cursor=pointer]:
+                    - /url: https://www.linkedin.com/
+                    - img "Social Icon" [ref=f5e1605]
+                  - link "Social Link" [ref=f5e1607] [cursor=pointer]:
+                    - /url: https://x.com/
+                    - img "Social Icon" [ref=f5e1610]
+          - generic [ref=f5e1612]:
+            - paragraph [ref=f5e1614]: © 2026 Agnos. All rights reserved
+            - paragraph [ref=f5e1616]:
+              - text: Designed by
+              - link "Webestica" [ref=f5e1617] [cursor=pointer]:
+                - /url: https://www.webestica.com/
+              - text: ", Powered by"
+              - link "Framer" [ref=f5e1618] [cursor=pointer]:
+                - /url: https://framer.com/
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - img "Icon"
+    - link [ref=f5e1620] [cursor=pointer]:
+      - /url: https://framer.link/agnos
+      - generic [ref=f5e1621]:
+        - paragraph [ref=f5e1623]: Get it for FREE
+        - paragraph [ref=f5e1625]: Get it for FREE
+      - img "Icon" [ref=f5e1629]
+  - link [ref=f5e1630] [cursor=pointer]:
+    - /url: https://www.framer.com
+    - paragraph [ref=f5e1635]: Create a free website with Framer, the website builder loved by startups, designers and agencies.

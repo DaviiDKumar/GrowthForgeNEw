@@ -1,0 +1,470 @@
+- generic [ref=e3]:
+  - navigation "Primary" [ref=e4]:
+    - generic [ref=e5]:
+      - link [ref=e6] [cursor=pointer]:
+        - /url: /
+        - img "GrowthBasket" [ref=e7]
+      - list [ref=e8]:
+        - listitem [ref=e9]:
+          - link "Home" [ref=e10] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=e11]:
+          - link "Services" [ref=e12] [cursor=pointer]:
+            - /url: /services
+        - listitem [ref=e13]:
+          - link "Pricing" [ref=e14] [cursor=pointer]:
+            - /url: /pricing
+        - listitem [ref=e15]:
+          - link "About Us" [ref=e16] [cursor=pointer]:
+            - /url: /aboutus
+        - listitem [ref=e17]:
+          - link "Blog" [ref=e18] [cursor=pointer]:
+            - /url: /blog
+        - listitem [ref=e19]:
+          - link "Contact" [ref=e20] [cursor=pointer]:
+            - /url: /contactus
+        - listitem [ref=e21]:
+          - link "High-Converting Websites" [ref=e22] [cursor=pointer]:
+            - /url: /services/high-converting-websites
+        - listitem [ref=e23]:
+          - link "Meta Ads Campaigns" [ref=e24] [cursor=pointer]:
+            - /url: /services/meta-ads
+        - listitem [ref=e25]:
+          - link "SEO & Visibility" [ref=e26] [cursor=pointer]:
+            - /url: /services/seo-visibility
+        - listitem [ref=e27]:
+          - link "UI/UX Design" [ref=e28] [cursor=pointer]:
+            - /url: /services/ui-ux-design
+        - listitem [ref=e29]:
+          - link "Conversion Optimisation" [ref=e30] [cursor=pointer]:
+            - /url: /services/conversion-optimisation
+      - button "Open navigation menu" [ref=e32] [cursor=pointer]:
+        - generic [ref=e33]: Menu
+  - main [ref=e37]:
+    - generic [ref=e38]:
+      - generic [ref=e41]:
+        - heading [level=1] [ref=e43]:
+          - text: Your Business Isn’t Invisible.It’s Just Being
+          - generic [ref=e44]: Ignored.
+        - generic [ref=e45]:
+          - paragraph [ref=e46]: People are searching for businesses like yours every day. The problem isn’t demand. It’s that your competitors are getting noticed first.
+          - generic [ref=e47]:
+            - link "See Why You Need Meta Ads" [ref=e48] [cursor=pointer]:
+              - /url: /why-meta-ads
+            - link "Why Do You Need a Website" [ref=e51] [cursor=pointer]:
+              - /url: /why-website
+          - link "Or skip ahead — get a free consultation and website audit." [ref=e54] [cursor=pointer]:
+            - /url: /contactus
+      - generic [ref=e55]:
+        - button "Skip" [ref=e56] [cursor=pointer]
+        - generic [ref=e57]:
+          - paragraph [ref=e60]: You’ve probably told yourself
+          - generic [ref=e62]: We're doing fine.
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - generic [ref=e71]:
+          - paragraph [ref=e72]: Our process
+          - heading "HOW WE SOLVE YOUR PROBLEMS." [level=2] [ref=e73]:
+            - generic [ref=e74]: HOW
+            - generic [ref=e75]: WE SOLVE
+            - generic [ref=e76]: YOUR
+            - generic [ref=e77]: PROBLEMS.
+        - paragraph [ref=e78]: Your customers need to find you, understand you, trust you, and know what to do next. That is what we focus on.
+        - link "Get Started" [ref=e79] [cursor=pointer]:
+          - /url: /contactus
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - paragraph [ref=e86]: Meta Campaign
+            - generic [ref=e87]:
+              - paragraph [ref=e92]: Audience
+              - paragraph [ref=e101]: Clicks
+            - generic [ref=e104]:
+              - generic [ref=e105]: +
+              - generic [ref=e110]:
+                - paragraph [ref=e111]: People discovering you
+                - paragraph [ref=e112]: Targeted reach
+          - generic [ref=e117]:
+            - heading "Get You Discovered" [level=3] [ref=e118]
+            - paragraph [ref=e119]: We put your business in front of the right people through targeted Meta Ads, so more potential customers can discover what you offer.
+        - generic [ref=e120]:
+          - generic [ref=e121]:
+            - generic [ref=e122]: yourbusiness.com
+            - generic [ref=e173]:
+              - paragraph [ref=e174]: Clear in seconds
+              - paragraph [ref=e175]: No confusion. No guessing.
+          - generic [ref=e176]:
+            - heading "Make Your Website Work" [level=3] [ref=e177]
+            - paragraph [ref=e178]: We make your website clear and easy to understand, so visitors quickly know what you do, what you offer, and why they should choose you.
+        - generic [ref=e179]:
+          - generic [ref=e180]:
+            - generic [ref=e182]:
+              - paragraph [ref=e183]: First impression
+              - generic [ref=e184]: "4.9"
+              - generic [ref=e185]: ★★★★★
+            - generic [ref=e191]:
+              - paragraph [ref=e192]: Looks professional.
+              - paragraph [ref=e193]: Clear • Reliable • Worth trusting
+          - generic [ref=e198]:
+            - heading "Make Your Business Trustworthy" [level=3] [ref=e199]
+            - paragraph [ref=e200]: We create a professional first impression that makes your business feel credible, reliable, and worth considering.
+        - generic [ref=e201]:
+          - generic [ref=e202]:
+            - paragraph [ref=e203]: The next step
+            - generic [ref=e216]:
+              - generic [ref=e217]:
+                - paragraph [ref=e220]: Call
+                - paragraph [ref=e221]: Talk directly
+              - generic [ref=e222]:
+                - paragraph [ref=e225]: Message
+                - paragraph [ref=e226]: Start chat
+          - generic [ref=e227]:
+            - heading "Make It Easy to Enquire" [level=3] [ref=e228]
+            - paragraph [ref=e229]: We make the next step obvious and effortless, whether someone wants to call, message, book, or send an enquiry.
+    - generic [ref=e231]:
+      - generic [ref=e232]: The Craftsmanship
+      - generic [ref=e235]:
+        - link "01 High-Converting Websites Fast, conversion-focused websites built to make people understand what you offer, trust your business, and take the next step." [ref=e236] [cursor=pointer]:
+          - /url: /services/high-converting-websites
+          - generic [ref=e237]: "01"
+          - heading "High-Converting Websites" [level=3] [ref=e239]
+          - paragraph [ref=e243]: Fast, conversion-focused websites built to make people understand what you offer, trust your business, and take the next step.
+        - link "02 Meta Ads Campaigns Targeted Meta Ads setup and creative direction built to reach high-intent prospects and turn attention into qualified enquiries." [ref=e244] [cursor=pointer]:
+          - /url: /services/meta-ads
+          - generic [ref=e245]: "02"
+          - heading "Meta Ads Campaigns" [level=3] [ref=e247]
+          - paragraph [ref=e251]: Targeted Meta Ads setup and creative direction built to reach high-intent prospects and turn attention into qualified enquiries.
+        - link "03 SEO & Search Visibility Clean technical SEO, search-intent page structure, and clear authority signals for Google, Bing, and AI answer engines." [ref=e252] [cursor=pointer]:
+          - /url: /services/seo-visibility
+          - generic [ref=e253]: "03"
+          - heading "SEO & Search Visibility" [level=3] [ref=e255]
+          - paragraph [ref=e259]: Clean technical SEO, search-intent page structure, and clear authority signals for Google, Bing, and AI answer engines.
+      - link "Explore all capabilities" [ref=e261] [cursor=pointer]:
+        - /url: /services
+    - generic [ref=e266]:
+      - generic [ref=e267]:
+        - generic [ref=e268]: Selected work / 2026
+        - heading "Selected projects." [level=2] [ref=e271]
+      - generic [ref=e272]:
+        - article [ref=e273]:
+          - generic [ref=e274]:
+            - link "Explore Jaipur Moorti" [ref=e275] [cursor=pointer]:
+              - /url: /services/high-converting-websites
+              - img "Jaipur Moorti — Heritage Storefront · Brand & Web" [ref=e276]
+            - generic [ref=e281]:
+              - generic [ref=e282]:
+                - heading "Jaipur Moorti" [level=3] [ref=e283]
+                - paragraph [ref=e284]: Heritage Storefront · Brand & Web
+              - link "Explore" [ref=e285] [cursor=pointer]:
+                - /url: /services/high-converting-websites
+        - article [ref=e289]:
+          - generic [ref=e290]:
+            - link "Explore Code Lab" [ref=e291] [cursor=pointer]:
+              - /url: /services/ui-ux-design
+              - img "Code Lab — EdTech Platform · UI/UX & Web" [ref=e292]
+            - generic [ref=e297]:
+              - generic [ref=e298]:
+                - heading "Code Lab" [level=3] [ref=e299]
+                - paragraph [ref=e300]: EdTech Platform · UI/UX & Web
+              - link "Explore" [ref=e301] [cursor=pointer]:
+                - /url: /services/ui-ux-design
+        - article [ref=e305]:
+          - generic [ref=e306]:
+            - link "Explore CoinBridge CTC" [ref=e307] [cursor=pointer]:
+              - /url: /services/ui-ux-design
+              - img "CoinBridge CTC — Fintech Portal · Dashboard UI" [ref=e308]
+            - generic [ref=e313]:
+              - generic [ref=e314]:
+                - heading "CoinBridge CTC" [level=3] [ref=e315]
+                - paragraph [ref=e316]: Fintech Portal · Dashboard UI
+              - link "Explore" [ref=e317] [cursor=pointer]:
+                - /url: /services/ui-ux-design
+        - article [ref=e321]:
+          - generic [ref=e322]:
+            - link "Explore Data Tech Service" [ref=e323] [cursor=pointer]:
+              - /url: /services/conversion-optimisation
+              - img "Data Tech Service — IT Services · Conversion Website" [ref=e324]
+            - generic [ref=e329]:
+              - generic [ref=e330]:
+                - heading "Data Tech Service" [level=3] [ref=e331]
+                - paragraph [ref=e332]: IT Services · Conversion Website
+              - link "Explore" [ref=e333] [cursor=pointer]:
+                - /url: /services/conversion-optimisation
+        - article [ref=e337]:
+          - generic [ref=e338]:
+            - link "Explore CSV Studio" [ref=e339] [cursor=pointer]:
+              - /url: /services/high-converting-websites
+              - img "CSV Studio — SaaS Workspace · Product UI" [ref=e340]
+            - generic [ref=e345]:
+              - generic [ref=e346]:
+                - heading "CSV Studio" [level=3] [ref=e347]
+                - paragraph [ref=e348]: SaaS Workspace · Product UI
+              - link "Explore" [ref=e349] [cursor=pointer]:
+                - /url: /services/high-converting-websites
+        - article [ref=e353]:
+          - generic [ref=e354]:
+            - link "Explore TechnoData Services" [ref=e355] [cursor=pointer]:
+              - /url: /services/high-converting-websites
+              - img "TechnoData Services — Enterprise Services · Website" [ref=e356]
+            - generic [ref=e361]:
+              - generic [ref=e362]:
+                - heading "TechnoData Services" [level=3] [ref=e363]
+                - paragraph [ref=e364]: Enterprise Services · Website
+              - link "Explore" [ref=e365] [cursor=pointer]:
+                - /url: /services/high-converting-websites
+        - article [ref=e369]:
+          - generic [ref=e370]:
+            - link "Explore Archive Of Souls" [ref=e371] [cursor=pointer]:
+              - /url: /services/ui-ux-design
+              - img "Archive Of Souls — Interactive Experience · Web" [ref=e372]
+            - generic [ref=e377]:
+              - generic [ref=e378]:
+                - heading "Archive Of Souls" [level=3] [ref=e379]
+                - paragraph [ref=e380]: Interactive Experience · Web
+              - link "Explore" [ref=e381] [cursor=pointer]:
+                - /url: /services/ui-ux-design
+        - article [ref=e385]:
+          - generic [ref=e386]:
+            - link "Explore Always Beyond Time" [ref=e387] [cursor=pointer]:
+              - /url: /services/ui-ux-design
+              - img "Always Beyond Time — Interactive Storytelling · UI/UX" [ref=e388]
+            - generic [ref=e393]:
+              - generic [ref=e394]:
+                - heading "Always Beyond Time" [level=3] [ref=e395]
+                - paragraph [ref=e396]: Interactive Storytelling · UI/UX
+              - link "Explore" [ref=e397] [cursor=pointer]:
+                - /url: /services/ui-ux-design
+        - article [ref=e401]:
+          - generic [ref=e402]:
+            - link "Explore Digital Wedding Invitation" [ref=e403] [cursor=pointer]:
+              - /url: /services/high-converting-websites
+              - img "Digital Wedding Invitation — Custom Microsite · Event" [ref=e404]
+            - generic [ref=e409]:
+              - generic [ref=e410]:
+                - heading "Digital Wedding Invitation" [level=3] [ref=e411]
+                - paragraph [ref=e412]: Custom Microsite · Event
+              - link "Explore" [ref=e413] [cursor=pointer]:
+                - /url: /services/high-converting-websites
+        - article [ref=e417]:
+          - generic [ref=e418]:
+            - link "Explore Galaxy Gym" [ref=e419] [cursor=pointer]:
+              - /url: /services/high-converting-websites
+              - img "Galaxy Gym — Local Business · Website" [ref=e420]
+            - generic [ref=e425]:
+              - generic [ref=e426]:
+                - heading "Galaxy Gym" [level=3] [ref=e427]
+                - paragraph [ref=e428]: Local Business · Website
+              - link "Explore" [ref=e429] [cursor=pointer]:
+                - /url: /services/high-converting-websites
+      - generic [ref=e433]:
+        - generic [ref=e434]: "01"
+        - generic [ref=e436]: "10"
+    - generic [ref=e438]:
+      - generic [ref=e439]:
+        - generic [ref=e440]:
+          - generic [ref=e441]: Client Feedback
+          - heading "What clients say after working with us." [level=2] [ref=e444]
+        - generic [ref=e445]:
+          - generic [ref=e446]: "01"
+          - generic [ref=e447]: /
+          - generic [ref=e448]: "05"
+      - generic [ref=e450]:
+        - blockquote [ref=e451]:
+          - paragraph [ref=e452]: “They've been managing our Meta Ads for over a year, and the biggest difference has been consistency. We're able to generate relevant leads on a regular basis without constantly having to worry about the campaigns.”
+        - generic [ref=e453]:
+          - generic [ref=e454]: Meta Ads · 1+ Year
+          - generic [ref=e455]:
+            - paragraph [ref=e456]: Meta Ads Client
+            - paragraph [ref=e457]: India
+      - generic [ref=e458]:
+        - generic [ref=e459]:
+          - button "View testimonial 1" [ref=e460] [cursor=pointer]
+          - button "View testimonial 2" [ref=e461] [cursor=pointer]
+          - button "View testimonial 3" [ref=e462] [cursor=pointer]
+          - button "View testimonial 4" [ref=e463] [cursor=pointer]
+          - button "View testimonial 5" [ref=e464] [cursor=pointer]
+        - generic [ref=e465]:
+          - button "Previous testimonial" [ref=e466] [cursor=pointer]
+          - button "Next testimonial" [ref=e469] [cursor=pointer]
+    - generic [ref=e474]:
+      - generic [ref=e475]:
+        - generic [ref=e476]: Common Questions
+        - heading "Clear answers before we start." [level=2] [ref=e479]
+        - paragraph [ref=e480]: Everything business owners typically ask about timelines, ownership, deliverables, and getting started.
+        - img "GrowthBasket design and engineering workspace" [ref=e482]
+      - generic [ref=e483]:
+        - generic [ref=e484]:
+          - button "01 What services do you offer?" [expanded] [ref=e485] [cursor=pointer]:
+            - generic [ref=e486]:
+              - generic [ref=e487]: "01"
+              - generic [ref=e488]: What services do you offer?
+          - paragraph [ref=e493]: We specialize in high-converting websites, brand & UI/UX design, SEO and search visibility, conversion optimisation, and performance-focused Meta Ads campaigns.
+        - generic [ref=e494]:
+          - button "02 How long does a project take?" [ref=e495] [cursor=pointer]:
+            - generic [ref=e496]:
+              - generic [ref=e497]: "02"
+              - generic [ref=e498]: How long does a project take?
+          - paragraph [ref=e501]: Focused single-page or starter builds typically launch within 3–5 days, while comprehensive custom websites and multi-channel setups are usually delivered within 2 weeks.
+        - generic [ref=e502]:
+          - button "03 What is your pricing structure?" [ref=e503] [cursor=pointer]:
+            - generic [ref=e504]:
+              - generic [ref=e505]: "03"
+              - generic [ref=e506]: What is your pricing structure?
+          - paragraph [ref=e509]: Our pricing is transparent and aligned with scope. We offer fixed-scope project builds for websites and structured management models for ongoing Meta Ads and optimisation.
+        - generic [ref=e510]:
+          - button "04 Do I own the work?" [ref=e511] [cursor=pointer]:
+            - generic [ref=e512]:
+              - generic [ref=e513]: "04"
+              - generic [ref=e514]: Do I own the work?
+          - paragraph [ref=e517]: Yes. All custom source code, design assets, and ad account data built for your engagement belong to you upon completion with no vendor lock-in.
+        - generic [ref=e518]:
+          - button "05 Can I request revisions?" [ref=e519] [cursor=pointer]:
+            - generic [ref=e520]:
+              - generic [ref=e521]: "05"
+              - generic [ref=e522]: Can I request revisions?
+          - paragraph [ref=e525]: Yes. We iterate closely with your feedback during design and development so the final launch reflects your business accurately and clearly.
+        - generic [ref=e526]:
+          - button "06 How do I get started?" [ref=e527] [cursor=pointer]:
+            - generic [ref=e528]:
+              - generic [ref=e529]: "06"
+              - generic [ref=e530]: How do I get started?
+          - paragraph [ref=e533]: Send us a short brief through the contact page or email us directly. We review your current website or campaign setup and outline a clear next step within 24 hours.
+    - generic [ref=e534]:
+      - paragraph [ref=e535]: Contact Us
+      - heading "Let's Work Together" [level=2] [ref=e536]
+      - generic [ref=e537]:
+        - generic [ref=e538]:
+          - generic [ref=e540]:
+            - img "Profile" [ref=e541]
+            - heading "Speak With Us Now" [level=3] [ref=e542]
+            - paragraph [ref=e543]: Schedule a call with our expert team to discuss your project requirements in detail. We’ll understand your goals, suggest the best solutions, and provide a clear roadmap to help you achieve results efficiently and effectively.
+            - generic [ref=e545]:
+              - button "Book a Call" [ref=e546] [cursor=pointer]
+              - button "Chat on WhatsApp" [ref=e551] [cursor=pointer]
+          - heading "Connect With Us" [level=2] [ref=e556]
+          - generic [ref=e557]:
+            - link [ref=e558] [cursor=pointer]:
+              - /url: mailto:david.bkbiet2025@gmail.com
+              - paragraph [ref=e561]: david.bkbiet2025@gmail.com
+            - paragraph [ref=e565]: "Mon-Sat: 9AM - 6PM"
+            - link [ref=e566] [cursor=pointer]:
+              - /url: https://www.instagram.com/growthbasket.in/
+              - paragraph [ref=e570]: "@growthbasket.in"
+            - link [ref=e571] [cursor=pointer]:
+              - /url: https://wa.me/917976853420
+              - paragraph [ref=e574]: WhatsApp Direct
+        - generic [ref=e576]:
+          - generic [ref=e577]:
+            - paragraph [ref=e578]: Fill The Form To Reach Out
+            - heading "Write Us Your Message" [level=2] [ref=e579]
+          - textbox "Your Name" [ref=e581]
+          - textbox "Your Email" [ref=e584]
+          - textbox "What Work Needs To Be Done? (e.g. Website, Meta Ads, SEO)" [ref=e587]
+          - textbox "Your Message" [ref=e590]
+          - generic [ref=e592]:
+            - button "Send Message" [ref=e593] [cursor=pointer]
+            - button "Chat on WhatsApp" [ref=e596] [cursor=pointer]
+    - generic [ref=e602]:
+      - generic [ref=e603]:
+        - generic [ref=e604]:
+          - generic [ref=e605]: Insights & Strategy
+          - heading "Notes on conversion, clarity, and getting discovered." [level=2] [ref=e608]
+        - link "All articles" [ref=e609] [cursor=pointer]:
+          - /url: /blog
+      - generic [ref=e613]:
+        - link "Your Ads Get Clicks. But Are They Getting Customers? META ADS 6 min read Your Ads Get Clicks. But Are They Getting Customers? Clicks are easy to measure. What matters is what happens after someone sees your ad and decides whether your business is worth contacting. Read article" [ref=e614] [cursor=pointer]:
+          - /url: /blog/01
+          - generic [ref=e615]:
+            - img "Your Ads Get Clicks. But Are They Getting Customers?" [ref=e617]
+            - generic [ref=e618]:
+              - generic [ref=e619]:
+                - generic [ref=e620]: META ADS
+                - generic [ref=e621]: 6 min read
+              - heading "Your Ads Get Clicks. But Are They Getting Customers?" [level=3] [ref=e625]
+              - paragraph [ref=e626]: Clicks are easy to measure. What matters is what happens after someone sees your ad and decides whether your business is worth contacting.
+          - generic [ref=e627]: Read article
+        - link "What Should Someone Understand in the First 10 Seconds? WEBSITES 5 min read What Should Someone Understand in the First 10 Seconds? A visitor shouldn't have to figure out what your business does. Your website should make the answer obvious. Read article" [ref=e632] [cursor=pointer]:
+          - /url: /blog/02
+          - generic [ref=e633]:
+            - img "What Should Someone Understand in the First 10 Seconds?" [ref=e635]
+            - generic [ref=e636]:
+              - generic [ref=e637]:
+                - generic [ref=e638]: WEBSITES
+                - generic [ref=e639]: 5 min read
+              - heading "What Should Someone Understand in the First 10 Seconds?" [level=3] [ref=e643]
+              - paragraph [ref=e644]: A visitor shouldn't have to figure out what your business does. Your website should make the answer obvious.
+          - generic [ref=e645]: Read article
+        - link "Why Your Website Is Part of Your First Impression TRUST 7 min read Why Your Website Is Part of Your First Impression Before someone calls, messages, or visits your business, they may already have formed an opinion from your website. Read article" [ref=e650] [cursor=pointer]:
+          - /url: /blog/03
+          - generic [ref=e651]:
+            - img "Why Your Website Is Part of Your First Impression" [ref=e653]
+            - generic [ref=e654]:
+              - generic [ref=e655]:
+                - generic [ref=e656]: TRUST
+                - generic [ref=e657]: 7 min read
+              - heading "Why Your Website Is Part of Your First Impression" [level=3] [ref=e661]
+              - paragraph [ref=e662]: Before someone calls, messages, or visits your business, they may already have formed an opinion from your website.
+          - generic [ref=e663]: Read article
+  - contentinfo [ref=e668]:
+    - generic [ref=e669]:
+      - generic [ref=e670]:
+        - generic [ref=e671]:
+          - link [ref=e672] [cursor=pointer]:
+            - /url: /
+            - img "GrowthBasket" [ref=e673]
+          - paragraph [ref=e674]: Websites, Meta Ads, UI/UX design, and search visibility engineered to turn attention into measurable business enquiries.
+        - generic [ref=e675]:
+          - generic [ref=e676]:
+            - paragraph [ref=e677]: Studio
+            - list [ref=e678]:
+              - listitem [ref=e679]:
+                - link "Home" [ref=e680] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e681]:
+                - link "About Us" [ref=e682] [cursor=pointer]:
+                  - /url: /aboutus
+              - listitem [ref=e683]:
+                - link "Services" [ref=e684] [cursor=pointer]:
+                  - /url: /services
+              - listitem [ref=e685]:
+                - link "Pricing" [ref=e686] [cursor=pointer]:
+                  - /url: /pricing
+              - listitem [ref=e687]:
+                - link "Blog" [ref=e688] [cursor=pointer]:
+                  - /url: /blog
+              - listitem [ref=e689]:
+                - link "Contact" [ref=e690] [cursor=pointer]:
+                  - /url: /contactus
+          - generic [ref=e691]:
+            - paragraph [ref=e692]: Services
+            - list [ref=e693]:
+              - listitem [ref=e694]:
+                - link "High-Converting Websites" [ref=e695] [cursor=pointer]:
+                  - /url: /services/high-converting-websites
+              - listitem [ref=e696]:
+                - link "Meta Ads Campaigns" [ref=e697] [cursor=pointer]:
+                  - /url: /services/meta-ads
+              - listitem [ref=e698]:
+                - link "SEO & Visibility" [ref=e699] [cursor=pointer]:
+                  - /url: /services/seo-visibility
+              - listitem [ref=e700]:
+                - link "UI/UX Design" [ref=e701] [cursor=pointer]:
+                  - /url: /services/ui-ux-design
+              - listitem [ref=e702]:
+                - link "Conversion Optimisation" [ref=e703] [cursor=pointer]:
+                  - /url: /services/conversion-optimisation
+          - generic [ref=e704]:
+            - paragraph [ref=e705]: Diagnostics
+            - list [ref=e706]:
+              - listitem [ref=e707]:
+                - link "Why Meta Ads" [ref=e708] [cursor=pointer]:
+                  - /url: /why-meta-ads
+              - listitem [ref=e709]:
+                - link "Why a Website" [ref=e710] [cursor=pointer]:
+                  - /url: /why-website
+              - listitem [ref=e711]:
+                - link "david.bkbiet2025@gmail.com" [ref=e712] [cursor=pointer]:
+                  - /url: mailto:david.bkbiet2025@gmail.com
+      - generic [ref=e713]:
+        - paragraph [ref=e714]: © 2026 GrowthBasket. All rights reserved.
+        - paragraph [ref=e715]: Designing Growth, One Pixel at a Time.

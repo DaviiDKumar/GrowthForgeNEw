@@ -51,9 +51,11 @@ export default function SeoHead() {
     upsertMetaTag("property", "og:description", seo.description);
     upsertMetaTag("property", "og:type", seo.ogType);
     upsertMetaTag("property", "og:url", seo.canonical);
+    upsertMetaTag("property", "og:image", seo.image);
     upsertMetaTag("name", "twitter:card", "summary");
     upsertMetaTag("name", "twitter:title", seo.title);
     upsertMetaTag("name", "twitter:description", seo.description);
+    upsertMetaTag("name", "twitter:image", seo.image);
     upsertCanonical(seo.canonical);
 
     document.head

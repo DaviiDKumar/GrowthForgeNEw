@@ -20,6 +20,9 @@ const BlogPage = lazy(() => import("./pages/BlogPage"));
 const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
 const WhyMetaAdsPage = lazy(() => import("./pages/WhyMetaAdsPage"));
 const WhyWebsitePage = lazy(() => import("./pages/WhyWebsitePage"));
+const AISearchVisibilityPage = lazy(() =>
+  import("./pages/AISearchVisibilityPage")
+);
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
 const ServicePage = lazy(() => import("./pages/miniPages/ServicePage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
@@ -65,6 +68,10 @@ function App({ prerender = false }) {
             <Route path="/blog/:id" element={<BlogPostPage />} />
             <Route path="/why-meta-ads" element={<WhyMetaAdsPage />} />
             <Route path="/why-website" element={<WhyWebsitePage />} />
+            <Route
+              path="/ai-search-visibility"
+              element={<AISearchVisibilityPage />}
+            />
             <Route path="/services" element={<ServicesPage />} />
 
             <Route

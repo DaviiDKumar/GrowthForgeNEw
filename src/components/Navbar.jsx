@@ -27,6 +27,7 @@ const Navbar = () => {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
+    { name: "AI Search Visibility", href: "/ai-search-visibility" },
     { name: "Pricing", href: "/pricing" },
     { name: "About Us", href: "/aboutus" },
     { name: "Blog", href: "/blog" },

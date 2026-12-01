@@ -46,9 +46,11 @@ function buildHeadTags(route) {
     `<meta property="og:description" content="${escapeHtml(seo.description)}" />`,
     `<meta property="og:type" content="${escapeHtml(seo.ogType)}" />`,
     canonicalUrl ? `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />` : "",
+    seo.image ? `<meta property="og:image" content="${escapeHtml(seo.image)}" />` : "",
     `<meta name="twitter:card" content="summary" />`,
     `<meta name="twitter:title" content="${escapeHtml(seo.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,
+    seo.image ? `<meta name="twitter:image" content="${escapeHtml(seo.image)}" />` : "",
     canonicalUrl ? `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />` : "",
     ...seo.schemas.map(
       (schema) =>
@@ -132,21 +134,27 @@ const redirectsContent = [
 ].join("\n");
 fs.writeFileSync(path.join(distDir, "_redirects"), redirectsContent, "utf8");
 
-// Emit sitemap.xml and robots.txt with canonical origin
+// Emit sitemap.xml and sync robots.txt with canonical origin
 if (canonicalOrigin) {
+  const lastmod = new Date().toISOString().split("T")[0];
   const urls = indexableRoutes
     .map(
       (route) =>
         `  <url>\n    <loc>${escapeHtml(
           `${canonicalOrigin}${route === "/" ? "/" : route}`
-        )}</loc>\n  </url>`
+        )}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`
     )
     .join("\n");
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf8");
 
   const robotsPath = path.join(distDir, "robots.txt");
-  const robotsTxt = `User-agent: *\nAllow: /\nSitemap: ${canonicalOrigin}/sitemap.xml\n`;
+  const publicRobotsPath = path.join(rootDir, "public", "robots.txt");
+  const robotsTxt = fs.existsSync(publicRobotsPath)
+    ? fs
+        .readFileSync(publicRobotsPath, "utf8")
+        .replace(/https:\/\/growthbasket\.online/g, canonicalOrigin)
+    : `User-agent: *\nAllow: /\nSitemap: ${canonicalOrigin}/sitemap.xml\n`;
   fs.writeFileSync(robotsPath, robotsTxt, "utf8");
 }
 

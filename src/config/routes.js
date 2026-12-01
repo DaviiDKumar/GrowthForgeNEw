@@ -76,6 +76,14 @@ export const ROUTE_CONFIG = [
     title: "Why a Website | GrowthBasket",
   },
   {
+    path: "/ai-search-visibility",
+    theme: THEME_WORLDS.ARCHITECTURAL,
+    isSubpage: true,
+    seoKey: "ai-search-visibility",
+    indexable: true,
+    title: "AI Search Visibility | GrowthBasket",
+  },
+  {
     path: "/services",
     theme: THEME_WORLDS.ARCHITECTURAL,
     isSubpage: true,

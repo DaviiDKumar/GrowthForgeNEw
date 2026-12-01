@@ -1,0 +1,70 @@
+- generic [ref=f3e3]:
+  - navigation "Primary" [ref=f3e4]:
+    - generic [ref=f3e5]:
+      - link [ref=f3e6] [cursor=pointer]:
+        - /url: /
+        - img "GrowthBasket" [ref=f3e7]
+      - list [ref=f3e8]:
+        - listitem [ref=f3e9]:
+          - link "Home" [ref=f3e10] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=f3e11]:
+          - link "Services" [ref=f3e12] [cursor=pointer]:
+            - /url: /services
+        - listitem [ref=f3e13]:
+          - link "Pricing" [ref=f3e14] [cursor=pointer]:
+            - /url: /pricing
+        - listitem [ref=f3e15]:
+          - link "About Us" [ref=f3e16] [cursor=pointer]:
+            - /url: /aboutus
+        - listitem [ref=f3e17]:
+          - link "Blog" [ref=f3e18] [cursor=pointer]:
+            - /url: /blog
+        - listitem [ref=f3e19]:
+          - link "Contact" [ref=f3e20] [cursor=pointer]:
+            - /url: /contactus
+        - listitem [ref=f3e21]:
+          - link "High-Converting Websites" [ref=f3e22] [cursor=pointer]:
+            - /url: /services/high-converting-websites
+        - listitem [ref=f3e23]:
+          - link "Meta Ads Campaigns" [ref=f3e24] [cursor=pointer]:
+            - /url: /services/meta-ads
+        - listitem [ref=f3e25]:
+          - link "SEO & Visibility" [ref=f3e26] [cursor=pointer]:
+            - /url: /services/seo-visibility
+        - listitem [ref=f3e27]:
+          - link "UI/UX Design" [ref=f3e28] [cursor=pointer]:
+            - /url: /services/ui-ux-design
+        - listitem [ref=f3e29]:
+          - link "Conversion Optimisation" [ref=f3e30] [cursor=pointer]:
+            - /url: /services/conversion-optimisation
+      - button "Open navigation menu" [ref=f3e32] [cursor=pointer]
+  - generic [ref=f3e36]: Loading
+  - contentinfo [ref=f3e38]:
+    - generic [ref=f3e39]:
+      - generic [ref=f3e40]:
+        - link "GrowthBasket home" [ref=f3e41] [cursor=pointer]:
+          - /url: /
+          - img "GrowthBasket" [ref=f3e42]
+          - generic [ref=f3e43]: GrowthBasket
+        - navigation "Footer navigation" [ref=f3e44]:
+          - link "Home" [ref=f3e45] [cursor=pointer]:
+            - /url: /
+          - link "About Us" [ref=f3e46] [cursor=pointer]:
+            - /url: /aboutus
+          - link "Services" [ref=f3e47] [cursor=pointer]:
+            - /url: /services
+          - link "Pricing" [ref=f3e48] [cursor=pointer]:
+            - /url: /pricing
+          - link "Blog" [ref=f3e49] [cursor=pointer]:
+            - /url: /blog
+          - link "Contact" [ref=f3e50] [cursor=pointer]:
+            - /url: /contactus
+          - link "Why Meta Ads" [ref=f3e51] [cursor=pointer]:
+            - /url: /why-meta-ads
+          - link "Why a Website" [ref=f3e52] [cursor=pointer]:
+            - /url: /why-website
+      - generic [ref=f3e53]:
+        - paragraph [ref=f3e54]: © 2026 GrowthBasket. All rights reserved.
+        - link "david.bkbiet2025@gmail.com" [ref=f3e55] [cursor=pointer]:
+          - /url: mailto:david.bkbiet2025@gmail.com

@@ -26,6 +26,7 @@ export const siteConfig = {
     { name: "Home", href: "/" },
     { name: "About Us", href: "/aboutus" },
     { name: "Services", href: "/services" },
+    { name: "AI Search Visibility", href: "/ai-search-visibility" },
     { name: "Pricing", href: "/pricing" },
     { name: "Blog", href: "/blog" },
     { name: "Contact", href: "/contactus" },

@@ -1,0 +1,222 @@
+- generic [ref=f1e3]:
+  - navigation "Primary" [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - link [ref=f1e6] [cursor=pointer]:
+        - /url: /
+        - img "GrowthBasket" [ref=f1e7]
+      - list [ref=f1e8]:
+        - listitem [ref=f1e9]:
+          - link "Home" [ref=f1e10] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=f1e11]:
+          - link "Services" [ref=f1e12] [cursor=pointer]:
+            - /url: /services
+        - listitem [ref=f1e13]:
+          - link "Pricing" [ref=f1e14] [cursor=pointer]:
+            - /url: /pricing
+        - listitem [ref=f1e15]:
+          - link "About Us" [ref=f1e16] [cursor=pointer]:
+            - /url: /aboutus
+        - listitem [ref=f1e17]:
+          - link "Blog" [ref=f1e18] [cursor=pointer]:
+            - /url: /blog
+        - listitem [ref=f1e19]:
+          - link "Contact" [ref=f1e20] [cursor=pointer]:
+            - /url: /contactus
+        - listitem [ref=f1e21]:
+          - link "High-Converting Websites" [ref=f1e22] [cursor=pointer]:
+            - /url: /services/high-converting-websites
+        - listitem [ref=f1e23]:
+          - link "Meta Ads Campaigns" [ref=f1e24] [cursor=pointer]:
+            - /url: /services/meta-ads
+        - listitem [ref=f1e25]:
+          - link "SEO & Visibility" [ref=f1e26] [cursor=pointer]:
+            - /url: /services/seo-visibility
+        - listitem [ref=f1e27]:
+          - link "UI/UX Design" [ref=f1e28] [cursor=pointer]:
+            - /url: /services/ui-ux-design
+        - listitem [ref=f1e29]:
+          - link "Conversion Optimisation" [ref=f1e30] [cursor=pointer]:
+            - /url: /services/conversion-optimisation
+      - button "Open navigation menu" [expanded] [active] [ref=f1e32] [cursor=pointer]:
+        - generic [ref=f1e33]: Menu
+  - dialog "Site navigation" [ref=f1e57]:
+    - generic [ref=f1e58]:
+      - generic [ref=f1e59]: Navigation
+      - button "Close navigation menu" [ref=f1e60] [cursor=pointer]:
+        - generic [ref=f1e61]: Close
+    - generic [ref=f1e67]:
+      - generic [ref=f1e68]:
+        - link "01 Home" [ref=f1e70] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f1e71]: "01"
+          - generic [ref=f1e72]: Home
+        - link "02 Services" [ref=f1e75] [cursor=pointer]:
+          - /url: /services
+          - generic [ref=f1e76]: "02"
+          - generic [ref=f1e77]: Services
+        - link "03 Pricing" [ref=f1e80] [cursor=pointer]:
+          - /url: /pricing
+          - generic [ref=f1e81]: "03"
+          - generic [ref=f1e82]: Pricing
+        - link "04 About Us" [ref=f1e85] [cursor=pointer]:
+          - /url: /aboutus
+          - generic [ref=f1e86]: "04"
+          - generic [ref=f1e87]: About Us
+        - link "05 Blog" [ref=f1e90] [cursor=pointer]:
+          - /url: /blog
+          - generic [ref=f1e91]: "05"
+          - generic [ref=f1e92]: Blog
+        - link "06 Contact" [ref=f1e95] [cursor=pointer]:
+          - /url: /contactus
+          - generic [ref=f1e96]: "06"
+          - generic [ref=f1e97]: Contact
+      - generic [ref=f1e99]:
+        - generic [ref=f1e100]:
+          - generic [ref=f1e101]: Capabilities
+          - generic [ref=f1e102]:
+            - link "High-Converting Websites" [ref=f1e104] [cursor=pointer]:
+              - /url: /services/high-converting-websites
+            - link "Meta Ads Campaigns" [ref=f1e110] [cursor=pointer]:
+              - /url: /services/meta-ads
+            - link "SEO & Visibility" [ref=f1e116] [cursor=pointer]:
+              - /url: /services/seo-visibility
+            - link "UI/UX Design" [ref=f1e122] [cursor=pointer]:
+              - /url: /services/ui-ux-design
+            - link "Conversion Optimisation" [ref=f1e128] [cursor=pointer]:
+              - /url: /services/conversion-optimisation
+        - generic [ref=f1e133]:
+          - generic [ref=f1e134]: Let's Talk
+          - paragraph [ref=f1e135]: Every business has hidden growth opportunities. Let's find yours.
+          - link "Start a conversation" [ref=f1e136] [cursor=pointer]:
+            - /url: /contactus
+          - generic [ref=f1e140]:
+            - link "Instagram" [ref=f1e141] [cursor=pointer]:
+              - /url: https://www.instagram.com/growthbasket.in/
+            - link "WhatsApp" [ref=f1e145] [cursor=pointer]:
+              - /url: https://wa.me/917976853420
+            - link "Email" [ref=f1e148] [cursor=pointer]:
+              - /url: mailto:david.bkbiet2025@gmail.com
+  - main [ref=f1e152]:
+    - link "Back to Home" [ref=f1e154] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f1e157]:
+      - generic [ref=f1e159]:
+        - heading "People Visit Your Website. Then They Decide." [level=1] [ref=f1e160]
+        - paragraph [ref=f1e161]: Your website isn't just a digital brochure. It's your first impression, your salesperson, and often your only chance to earn trust. Compare what happens when visitors land on an outdated website versus a modern one.
+        - paragraph [ref=f1e162]: This happens every day — whether you notice it or not.
+        - generic [ref=f1e163]:
+          - generic [ref=f1e164]:
+            - paragraph [ref=f1e166]: ❌ Losing Trust
+            - generic [ref=f1e167]:
+              - generic [ref=f1e168]: yourbusiness.com
+              - generic [ref=f1e180]:
+                - paragraph [ref=f1e181]: Visitor Journey
+                - generic [ref=f1e182]:
+                  - generic [ref=f1e183]:
+                    - generic [ref=f1e184]: 👤
+                    - paragraph [ref=f1e185]: Arrived
+                  - generic [ref=f1e186]:
+                    - generic [ref=f1e187]: ⏳
+                    - paragraph [ref=f1e188]: Waiting
+                  - generic [ref=f1e189]:
+                    - generic [ref=f1e190]: →
+                    - paragraph [ref=f1e191]: Outcome
+          - generic [ref=f1e192]:
+            - paragraph [ref=f1e194]: ✅ Building Trust
+            - generic [ref=f1e195]:
+              - generic [ref=f1e196]: yourbusiness.com
+              - generic [ref=f1e208]:
+                - paragraph [ref=f1e209]: Visitor Journey
+                - generic [ref=f1e210]:
+                  - generic [ref=f1e211]:
+                    - generic [ref=f1e212]: 👤
+                    - paragraph [ref=f1e213]: Arrived
+                  - generic [ref=f1e214]:
+                    - generic [ref=f1e215]: ⏳
+                    - paragraph [ref=f1e216]: Waiting
+                  - generic [ref=f1e217]:
+                    - generic [ref=f1e218]: →
+                    - paragraph [ref=f1e219]: Outcome
+        - button "↻ Compare Again" [ref=f1e221]
+      - generic [ref=f1e222]: And what if you don't even have a bad/outdated website? Scroll down to see
+    - generic [ref=f1e228]:
+      - generic [ref=f1e229]:
+        - heading "They Search Two Ways. You Disappear Both Times." [level=2] [ref=f1e230]
+        - paragraph [ref=f1e231]: Google. AI assistants. Same outcome without a plan.
+      - generic [ref=f1e232]:
+        - generic [ref=f1e233]:
+          - generic [ref=f1e234]: google.com/search?q=best+provider+near+me
+          - generic [ref=f1e239]:
+            - paragraph [ref=f1e240]: Google Search
+            - generic [ref=f1e241]: best provider near me
+        - generic [ref=f1e243]:
+          - generic [ref=f1e244]:
+            - generic [ref=f1e245]:
+              - generic [ref=f1e246]: ✦
+              - generic [ref=f1e247]:
+                - paragraph [ref=f1e248]: AI Assistant
+                - paragraph [ref=f1e249]: Intelligence search
+            - generic [ref=f1e250]: ONLINE
+          - generic [ref=f1e251]:
+            - generic [ref=f1e252]: who's the best provider near me?
+            - generic [ref=f1e254]: Ask anything...
+      - button "↻ Replay Sequence" [ref=f1e257]
+    - generic [ref=f1e259]:
+      - generic [ref=f1e260]:
+        - generic [ref=f1e261]: The Conclusion
+        - heading "Your problem was never getting customers. It was getting discovered." [level=2] [ref=f1e262]: Your problem was never getting customers.It was getting discovered.
+        - paragraph [ref=f1e263]:
+          - text: Customers are already searching. AI is already answering. Google is already ranking.
+          - generic [ref=f1e264]: Is your business part of that decision?
+      - generic [ref=f1e265]:
+        - generic [ref=f1e266]:
+          - generic [ref=f1e267]: "01"
+          - heading "Google Search" [level=3] [ref=f1e268]
+          - paragraph [ref=f1e269]: Customers search actively every day. Without optimizing for intent, your competitors appear first.
+        - generic [ref=f1e270]:
+          - generic [ref=f1e271]: "02"
+          - heading "AI Recommendations" [level=3] [ref=f1e272]
+          - paragraph [ref=f1e273]: AI engines favor structured authority signals and pull businesses with established trust networks.
+        - generic [ref=f1e274]:
+          - generic [ref=f1e275]: "03"
+          - heading "Customer Choice" [level=3] [ref=f1e276]
+          - paragraph [ref=f1e277]: Modern buyers rarely look past top results. The business they see first is the business they choose.
+      - generic [ref=f1e278]:
+        - heading "Being invisible is no longer an option." [level=3] [ref=f1e279]
+        - paragraph [ref=f1e280]: The future belongs to businesses that remain visible everywhere customers search.
+        - generic [ref=f1e281]: ↓
+        - paragraph [ref=f1e282]: Every Problem Has A Better Solution.Discover how we build that visibility.
+    - generic [ref=f1e285]:
+      - link "See Why You Need Meta Ads" [ref=f1e286] [cursor=pointer]:
+        - /url: /why-meta-ads
+      - link "Get a Free Consultation" [ref=f1e289] [cursor=pointer]:
+        - /url: /contactus
+  - contentinfo [ref=f1e39]:
+    - generic [ref=f1e40]:
+      - generic [ref=f1e41]:
+        - link "GrowthBasket home" [ref=f1e42] [cursor=pointer]:
+          - /url: /
+          - img "GrowthBasket" [ref=f1e43]
+          - generic [ref=f1e44]: GrowthBasket
+        - navigation "Footer navigation" [ref=f1e45]:
+          - link "Home" [ref=f1e46] [cursor=pointer]:
+            - /url: /
+          - link "About Us" [ref=f1e47] [cursor=pointer]:
+            - /url: /aboutus
+          - link "Services" [ref=f1e48] [cursor=pointer]:
+            - /url: /services
+          - link "Pricing" [ref=f1e49] [cursor=pointer]:
+            - /url: /pricing
+          - link "Blog" [ref=f1e50] [cursor=pointer]:
+            - /url: /blog
+          - link "Contact" [ref=f1e51] [cursor=pointer]:
+            - /url: /contactus
+          - link "Why Meta Ads" [ref=f1e52] [cursor=pointer]:
+            - /url: /why-meta-ads
+          - link "Why a Website" [ref=f1e53] [cursor=pointer]:
+            - /url: /why-website
+      - generic [ref=f1e54]:
+        - paragraph [ref=f1e55]: © 2026 GrowthBasket. All rights reserved.
+        - link "david.bkbiet2025@gmail.com" [ref=f1e56] [cursor=pointer]:
+          - /url: mailto:david.bkbiet2025@gmail.com

@@ -1,0 +1,36 @@
+- generic [ref=f10e3]:
+  - navigation "Primary" [ref=f10e4]:
+    - generic [ref=f10e5]:
+      - link [ref=f10e6] [cursor=pointer]:
+        - /url: /
+        - img "GrowthBasket" [ref=f10e7]
+      - button "Open navigation menu" [ref=f10e9] [cursor=pointer]
+  - generic [ref=f10e13]: Loading
+  - contentinfo [ref=f10e15]:
+    - generic [ref=f10e16]:
+      - generic [ref=f10e17]:
+        - link "GrowthBasket home" [ref=f10e18] [cursor=pointer]:
+          - /url: /
+          - img "GrowthBasket" [ref=f10e19]
+          - generic [ref=f10e20]: GrowthBasket
+        - navigation "Footer navigation" [ref=f10e21]:
+          - link "Home" [ref=f10e22] [cursor=pointer]:
+            - /url: /
+          - link "About Us" [ref=f10e23] [cursor=pointer]:
+            - /url: /aboutus
+          - link "Services" [ref=f10e24] [cursor=pointer]:
+            - /url: /services
+          - link "Pricing" [ref=f10e25] [cursor=pointer]:
+            - /url: /pricing
+          - link "Blog" [ref=f10e26] [cursor=pointer]:
+            - /url: /blog
+          - link "Contact" [ref=f10e27] [cursor=pointer]:
+            - /url: /contactus
+          - link "Why Meta Ads" [ref=f10e28] [cursor=pointer]:
+            - /url: /why-meta-ads
+          - link "Why a Website" [ref=f10e29] [cursor=pointer]:
+            - /url: /why-website
+      - generic [ref=f10e30]:
+        - paragraph [ref=f10e31]: © 2026 GrowthBasket. All rights reserved.
+        - link "david.bkbiet2025@gmail.com" [ref=f10e32] [cursor=pointer]:
+          - /url: mailto:david.bkbiet2025@gmail.com

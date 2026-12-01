@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { FiArrowDown, FiArrowRight } from "react-icons/fi";
+import { FiArrowDown, FiArrowUpRight } from "react-icons/fi";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import CtaButtons from "./CtaButtons";
 
 const ASSUMPTIONS = [
   "We're doing fine.",
@@ -108,29 +109,26 @@ export default function Hero({ prerender = false }) {
               It&rsquo;s that your competitors are getting noticed first.
             </p>
 
-            <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-              <Link
-                to="/why-meta-ads"
-                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-slate-900 px-6 py-3.5 text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:bg-accent"
-              >
-                See Why You Need Meta Ads
-                <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-
-              <Link
-                to="/why-website"
-                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-xs sm:text-sm font-semibold text-slate-900 transition-all duration-300 hover:border-accent hover:text-accent"
-              >
-                Why Do You Need a Website
-                <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </div>
+            {/* The Hero already fades this block in after the intro,
+                so the buttons skip their own entrance animation. */}
+            <CtaButtons entrance={false} />
 
             <Link
               to="/contactus"
-              className="mt-6 sm:mt-8 inline-block border-b border-slate-300 pb-1 text-xs sm:text-sm font-semibold text-slate-500 transition-colors hover:border-accent hover:text-accent"
+              className="group mt-6 sm:mt-8 inline-flex max-w-[20rem] items-center gap-3 text-left text-xs sm:max-w-none sm:text-sm font-semibold text-slate-400 transition-colors duration-300 hover:text-slate-900 focus-visible:text-slate-900 focus-visible:outline-none"
             >
-              Or skip ahead — get a free consultation and website audit.
+              <span className="grid size-8 shrink-0 place-items-center rounded-full border border-slate-300 bg-white text-slate-500 shadow-sm transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white group-hover:shadow-[0_10px_22px_-10px_rgba(200,117,67,0.8)] group-focus-visible:border-accent group-focus-visible:bg-accent group-focus-visible:text-white group-active:scale-95">
+                <FiArrowUpRight className="transition-transform duration-300 group-hover:rotate-45 group-focus-visible:rotate-45" />
+              </span>
+
+              <span className="leading-relaxed">
+                Or skip ahead &mdash;{" "}
+                <span
+                  className="text-slate-700 group-hover:text-slate-900 [box-decoration-break:clone] [-webkit-box-decoration-break:clone] bg-[linear-gradient(#cbd5e1,#cbd5e1),linear-gradient(var(--gb-accent),var(--gb-accent))] bg-[length:100%_1px,0%_2px] bg-[position:0_100%,0_100%] bg-no-repeat pb-0.5 transition-[background-size,color] duration-500 ease-out group-hover:bg-[length:100%_1px,100%_2px] group-focus-visible:bg-[length:100%_1px,100%_2px]"
+                >
+                  get a free consultation and website audit.
+                </span>
+              </span>
             </Link>
           </motion.div>
         </div>

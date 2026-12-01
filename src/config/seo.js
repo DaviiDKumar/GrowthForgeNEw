@@ -104,6 +104,17 @@ const BASE_ROUTE_SEO = {
       { name: "Why a Website", path: "/why-website" },
     ],
   },
+  "/ai-search-visibility": {
+    title: "AI Search Visibility (AEO & GEO) | GrowthBasket",
+    description:
+      "See how buyers discover businesses across traditional search results, AI summaries, and AI assistants through AEO and GEO.",
+    type: "website",
+    indexable: true,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "AI Search Visibility", path: "/ai-search-visibility" },
+    ],
+  },
   "/contactus": {
     title: "Contact GrowthBasket — Start Your Project",
     description:
@@ -123,7 +134,28 @@ function buildOrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.brandName,
+    description:
+      "Digital growth agency building high-converting websites, targeted Meta Ads campaigns, UI/UX design, conversion optimisation, and SEO / AI search visibility foundations.",
+    email: siteConfig.contact.email,
     sameAs: [siteConfig.contact.instagramHref],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: siteConfig.contact.email,
+      availableLanguage: ["English"],
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "GrowthBasket Digital Growth Services",
+      itemListElement: SERVICES_DATA.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          url: buildCanonicalUrl(service.href) || service.href,
+        },
+      })),
+    },
   };
 
   if (canonical) {
@@ -190,6 +222,10 @@ export function resolvePageSeo(pathname = "/") {
   const normalized =
     pathname === "/" ? "/" : `/${pathname.replace(/^\/+/, "").replace(/\/+$/, "")}`;
 
+  const defaultImage = siteConfig.canonicalOrigin
+    ? `${siteConfig.canonicalOrigin}/gb3.png`
+    : "/gb3.png";
+
   // Service detail routes
   const matchedService = SERVICES_DATA.find((s) => s.href === normalized);
   if (matchedService) {
@@ -225,6 +261,7 @@ export function resolvePageSeo(pathname = "/") {
       title: matchedService.seo.title,
       description: matchedService.seo.description,
       canonical,
+      image: defaultImage,
       robots: "index, follow",
       ogType: "website",
       schemas,
@@ -281,6 +318,7 @@ export function resolvePageSeo(pathname = "/") {
       title: `${post.title} | GrowthBasket`,
       description: post.excerpt,
       canonical,
+      image: defaultImage,
       robots: "index, follow",
       ogType: "article",
       schemas: [
@@ -306,6 +344,7 @@ export function resolvePageSeo(pathname = "/") {
       title: base.title,
       description: base.description,
       canonical,
+      image: defaultImage,
       robots: base.indexable ? "index, follow" : "noindex, nofollow",
       ogType: base.type,
       schemas,
@@ -317,6 +356,7 @@ export function resolvePageSeo(pathname = "/") {
     title: "Page Not Found | GrowthBasket",
     description: "The requested page could not be found on GrowthBasket.",
     canonical: "",
+    image: "",
     robots: "noindex, nofollow",
     ogType: "website",
     schemas: [],
