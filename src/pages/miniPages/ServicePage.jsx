@@ -8,6 +8,7 @@ import {
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SERVICES_BY_KEY } from "../../data/services";
+import NotFoundPage from "../NotFoundPage";
 
 const EDITORIAL_COPY = {
   websites: {
@@ -61,6 +62,40 @@ const EDITORIAL_COPY = {
     closingSub:
       "Tell us what your customers search for. We’ll uncover the technical and structural gaps holding back visibility.",
   },
+  "ui-ux": {
+    introEyebrow: "Clarity by design",
+    introLead: "Interfaces should never",
+    introMuted: "make visitors work to understand.",
+    introSecondary:
+      "Every layout, typographic hierarchy, and responsive breakpoint is crafted so prospective customers feel confident navigating your business.",
+    processEyebrow: "Design discipline",
+    processLead: "Structured around real users.",
+    processMuted: "Refined in every detail.",
+    processSub:
+      "We combine clear information architecture with calm visual craft so every interaction moves visitors closer to an enquiry.",
+    closingEyebrow: "Ready to refine your interface?",
+    closingLead: "Let’s design an experience",
+    closingMuted: "visitors trust at first glance.",
+    closingSub:
+      "Share your current website or product flow. We’ll identify where usability friction is slowing users down.",
+  },
+  conversion: {
+    introEyebrow: "Fewer leaks, more enquiries",
+    introLead: "Traffic means little",
+    introMuted: "when visitors hesitate to act.",
+    introSecondary:
+      "We align your ad promises, landing-page clarity, trust signals, and contact flows so existing attention converts into real conversations.",
+    processEyebrow: "Optimisation cycle",
+    processLead: "Diagnose the drop-off.",
+    processMuted: "Make the next step obvious.",
+    processSub:
+      "By removing friction across copy, proof, and enquiry forms, every rupee spent on acquisition works harder.",
+    closingEyebrow: "Want more from existing traffic?",
+    closingLead: "Let’s turn hesitant clicks",
+    closingMuted: "into confident enquiries.",
+    closingSub:
+      "Tell us where visitors currently land and drop off. We’ll pinpoint the highest-impact conversion fixes.",
+  },
 };
 
 const ServicePage = ({ service }) => {
@@ -75,7 +110,7 @@ const ServicePage = ({ service }) => {
     damping: 30,
   });
 
-  if (!data) return null;
+  if (!data) return <NotFoundPage />;
 
   const steps = data.process.slice(0, 3);
 

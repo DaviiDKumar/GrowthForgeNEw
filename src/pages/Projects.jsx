@@ -1,7 +1,6 @@
 
-"use client";
-
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   motion,
   useScroll,
@@ -10,50 +9,52 @@ import {
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-const projects = [
-  {
-    image: "/img1.jpg",
-    name: "Project One",
-    category: "Brand Identity · Website",
-    link: "#",
+import { SELECTED_WORK } from "../data/work";
+
+const PROJECT_MEDIA = {
+  "meta-ads-growth": {
+    image: "/b2.jpg",
+    href: "/services/meta-ads",
+    width: 1200,
+    height: 800,
   },
-  {
-    image: "/img2.jpg",
-    name: "Project Two",
-    category: "Digital Experience · UI/UX",
-    link: "#",
+  "data-entry-dashboard": {
+    image: "/Faq2.jpg",
+    href: "/services/high-converting-websites",
+    width: 1200,
+    height: 900,
   },
-  {
-    image: "/img3.jpg",
-    name: "Project Three",
-    category: "Creative Direction · Website",
-    link: "#",
+  "hotel-booking-ux": {
+    image: "/b4.jpg",
+    href: "/services/ui-ux-design",
+    width: 1200,
+    height: 800,
   },
-  {
-    image: "/img4.jpg",
-    name: "Project Four",
-    category: "Branding · Development",
-    link: "#",
+  "brand-print-identity": {
+    image: "/b3.jpg",
+    href: "/contactus",
+    width: 1200,
+    height: 800,
   },
-  {
-    image: "/img5.jpg",
-    name: "Project Five",
-    category: "Web Design · Development",
-    link: "#",
-  },
-  {
-    image: "/img6.jpg",
-    name: "Project Six",
-    category: "Digital Strategy · Website",
-    link: "#",
-  },
-  {
-    image: "/img7.jpg",
-    name: "Project Seven",
-    category: "Creative · Digital",
-    link: "#",
-  },
-];
+};
+
+const projects = SELECTED_WORK.map((item) => {
+  const media = PROJECT_MEDIA[item.id] || {
+    image: "/b1.jpg",
+    href: "/services",
+    width: 1200,
+    height: 800,
+  };
+  return {
+    id: item.id,
+    image: media.image,
+    width: media.width,
+    height: media.height,
+    name: item.title,
+    category: item.category,
+    href: media.href,
+  };
+});
 
 export default function Projects() {
   const ref = useRef(null);
@@ -142,23 +143,23 @@ export default function Projects() {
         >
           {projects.map((project, i) => (
             <article
-              key={project.image}
+              key={project.id}
               className={`w-[82vw] shrink-0 sm:w-[65vw] md:w-[42vw] lg:w-[36vw] ${
                 i % 2 ? "md:translate-y-8" : ""
               }`}
             >
               {/* Project Image */}
 
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`View ${project.name}`}
+              <Link
+                to={project.href}
+                aria-label={`Explore ${project.name}`}
                 className="group relative block h-[43svh] overflow-hidden bg-[#E8E5DE] sm:h-[48svh]"
               >
                 <img
                   src={project.image}
-                  alt={project.name}
+                  alt={`${project.name} — ${project.category}`}
+                  width={project.width}
+                  height={project.height}
                   loading={i < 2 ? "eager" : "lazy"}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
@@ -166,7 +167,7 @@ export default function Projects() {
                 <span className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full bg-[#F6F4EF] text-[#171717] transition-all duration-300 group-hover:bg-[#C87543] group-hover:text-white">
                   <ArrowUpRight size={19} />
                 </span>
-              </a>
+              </Link>
 
               {/* Project Information */}
 
@@ -181,15 +182,13 @@ export default function Projects() {
                   </p>
                 </div>
 
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to={project.href}
                   className="flex shrink-0 items-center gap-2 rounded-full border border-[#171717]/20 px-4 py-2.5 text-xs font-medium transition-all duration-300 hover:border-[#C87543] hover:bg-[#C87543] hover:text-white sm:px-5"
                 >
-                  View Site
+                  Explore
                   <ArrowUpRight size={14} />
-                </a>
+                </Link>
               </div>
             </article>
           ))}
@@ -210,7 +209,7 @@ export default function Projects() {
           </div>
 
           <span className="font-mono text-xs text-[#89857E]">
-            07
+            {String(projects.length).padStart(2, "0")}
           </span>
         </div>
       </div>

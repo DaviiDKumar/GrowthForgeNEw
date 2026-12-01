@@ -10,7 +10,11 @@ const distDir = distDirArg
   ? path.resolve(distDirArg.slice("--outDir=".length))
   : path.join(rootDir, "dist");
 
-const canonicalOrigin = (process.env.VITE_SITE_URL || "").replace(/\/+$/, "");
+const DEFAULT_SITE_URL = "https://growthbasket.online";
+const canonicalOrigin = (process.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(
+  /\/+$/,
+  ""
+);
 
 // Import blog posts directly so article metadata stays single-sourced.
 const { blogPosts } = await import("../src/data/blogPosts.js");
@@ -138,9 +142,11 @@ function escapeHtml(str = "") {
 }
 
 function buildHeadTags({ route, title, description, ogType, robots }) {
-  const canonicalUrl = canonicalOrigin
-    ? `${canonicalOrigin}${route === "/" ? "/" : route}`
-    : "";
+  const isIndexable = !String(robots).includes("noindex");
+  const canonicalUrl =
+    canonicalOrigin && isIndexable
+      ? `${canonicalOrigin}${route === "/" ? "/" : route}`
+      : "";
 
   const orgSchema = {
     "@context": "https://schema.org",

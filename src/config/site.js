@@ -1,8 +1,9 @@
 /**
  * Centralized site configuration.
- * Canonical production URL is intentionally blank until explicitly confirmed
- * and can be provided via VITE_SITE_URL or updated here in one place.
+ * Canonical production URL defaults to https://growthbasket.online
+ * and can be overridden via VITE_SITE_URL.
  */
+const DEFAULT_SITE_URL = "https://growthbasket.online";
 const DEFAULT_WHATSAPP_NUMBER = "917976853420";
 const rawWhatsappNumber = (
   import.meta.env?.VITE_WHATSAPP_NUMBER || DEFAULT_WHATSAPP_NUMBER
@@ -15,8 +16,10 @@ const isPlaceholderKey =
 
 export const siteConfig = {
   brandName: "GrowthBasket",
-  // Leave empty until production domain is confirmed; override with VITE_SITE_URL.
-  canonicalOrigin: (import.meta.env?.VITE_SITE_URL || "").replace(/\/+$/, ""),
+  canonicalOrigin: (import.meta.env?.VITE_SITE_URL || DEFAULT_SITE_URL).replace(
+    /\/+$/,
+    ""
+  ),
   web3FormsAccessKey: isPlaceholderKey ? "" : rawWeb3FormsKey,
   defaultTitle: "GrowthBasket",
   navLinks: [
@@ -43,13 +46,22 @@ export const siteConfig = {
       name: "SEO & Visibility",
       href: "/services/seo-visibility",
     },
-  
+    {
+      key: "ui-ux",
+      name: "UI/UX Design",
+      href: "/services/ui-ux-design",
+    },
+    {
+      key: "conversion",
+      name: "Conversion Optimisation",
+      href: "/services/conversion-optimisation",
+    },
   ],
   contact: {
     email: "david.bkbiet2025@gmail.com",
     deliveryEmail: "david.bkbiet2025@gmail.com",
-    // Only exposed when a verified WhatsApp number is configured via VITE_WHATSAPP_NUMBER.
-    whatsappHref: rawWhatsappNumber ? `https://wa.me/${7976853420}` : "",
+    whatsappNumber: rawWhatsappNumber,
+    whatsappHref: rawWhatsappNumber ? `https://wa.me/${rawWhatsappNumber}` : "",
     instagramHref: "https://www.instagram.com/growthbasket.in/",
   },
 };

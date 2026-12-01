@@ -1,7 +1,8 @@
 import { useState, useRef } from "react";
 import { FaPhone, FaWhatsapp, FaRegEnvelope, FaRegClock } from "react-icons/fa";
-import { FiInstagram, FiLinkedin } from "react-icons/fi"; // outline brand icons
+import { FiInstagram } from "react-icons/fi"; // outline brand icons
 
+import { siteConfig } from "../config/site";
 import { openWhatsappChat, submitContactMessage } from "../lib/contactForm";
 
 const ContactPage = () => {
@@ -130,12 +131,14 @@ const ContactPage = () => {
                     <h2 className="text-white text-2xl navlogo underline underline-offset-8">Connect With Us</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 w-full">
                         {/* Email Card */}
-
-                        <div className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start">
+                        <a
+                            href={`mailto:${siteConfig.contact.email}`}
+                            className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start transition-colors hover:bg-white/5"
+                        >
                             <FaRegEnvelope className="text-white w-10 h-10 mb-4" />
 
-                            <p className="text-gray-300">dk7641@gmail.com</p>
-                        </div>
+                            <p className="text-gray-300 break-all">{siteConfig.contact.email}</p>
+                        </a>
 
                         {/* Working Hours Card */}
                         <div className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start">
@@ -145,18 +148,30 @@ const ContactPage = () => {
                         </div>
 
                         {/* Instagram Card */}
-                        <div className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start">
+                        <a
+                            href={siteConfig.contact.instagramHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start transition-colors hover:bg-white/5"
+                        >
                             <FiInstagram className="text-white w-10 h-10 mb-4" />
 
                             <p className="text-gray-300">@growthbasket.in</p>
-                        </div>
+                        </a>
 
-                        {/* LinkedIn Card */}
-                        <div className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start">
-                            <FiLinkedin className="text-white w-10 h-10 mb-4" />
+                        {/* WhatsApp Card */}
+                        {siteConfig.contact.whatsappHref && (
+                            <a
+                                href={siteConfig.contact.whatsappHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="bg-white/2 backdrop-blur-sm rounded-2xl shadow-lg p-6 flex flex-col items-start transition-colors hover:bg-white/5"
+                            >
+                                <FaWhatsapp className="text-white w-10 h-10 mb-4" />
 
-                            <p className="text-gray-300">GrowthBasket</p>
-                        </div>
+                                <p className="text-gray-300">WhatsApp Direct</p>
+                            </a>
+                        )}
                     </div>
 
                 </div>
