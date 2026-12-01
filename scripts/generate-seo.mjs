@@ -119,7 +119,8 @@ try {
   await vite.close();
 }
 
-// Emit Cloudflare Pages _redirects for canonical trailing-slash normalization and real 404 fallback
+// Emit Cloudflare Pages _redirects for canonical trailing-slash normalization
+// (Cloudflare Pages automatically serves dist/404.html with HTTP 404 for unknown paths)
 const trailingSlashRedirects = indexableRoutes
   .filter((route) => route !== "/")
   .map((route) => `${route}/ ${route} 301`);
@@ -127,9 +128,6 @@ const trailingSlashRedirects = indexableRoutes
 const redirectsContent = [
   "# Normalize trailing slashes to canonical non-trailing-slash URLs",
   ...trailingSlashRedirects,
-  "",
-  "# Serve custom 404.html with real HTTP 404 status for unknown paths",
-  "/* /404.html 404",
   "",
 ].join("\n");
 fs.writeFileSync(path.join(distDir, "_redirects"), redirectsContent, "utf8");
