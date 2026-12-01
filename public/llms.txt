@@ -1,42 +1,106 @@
 # GrowthBasket
 
-> GrowthBasket is a digital growth agency building high-converting custom websites, Meta Ads lead-generation campaigns, UI/UX design systems, conversion rate optimisation (CRO), and SEO / AI Search Visibility (AEO & GEO) foundations.
+> GrowthBasket is a digital growth agency helping businesses improve their online presence, customer acquisition, and conversion performance through custom website development, Meta Ads, UI/UX design, conversion rate optimisation, SEO, and AI search visibility.
 
-Canonical Website: https://growthbasket.online/
-Contact Email: david.bkbiet2025@gmail.com
-WhatsApp: https://wa.me/917976853420
-Instagram: https://www.instagram.com/growthbasket.in/
+**Canonical Website:** https://growthbasket.online/
 
-## Core Pages
-- Home: https://growthbasket.online/
-- About Us: https://growthbasket.online/aboutus
-- Services Directory: https://growthbasket.online/services
-- Pricing & Engagements: https://growthbasket.online/pricing
-- Insights & Strategy Blog: https://growthbasket.online/blog
-- Contact & Project Brief: https://growthbasket.online/contactus
+**Contact:** david.bkbiet2025@gmail.com  
+**WhatsApp:** https://wa.me/917976853420  
+**Instagram:** https://www.instagram.com/growthbasket.in/
+
+## About GrowthBasket
+
+GrowthBasket focuses on building digital experiences and growth systems that connect business visibility with customer enquiries.
+
+Its services cover website strategy and development, paid advertising, user experience, conversion optimisation, traditional search visibility, and emerging AI-driven search experiences.
+
+## Core Website Pages
+
+- [Homepage](https://growthbasket.online/) — Overview of GrowthBasket and its digital growth services.
+- [About Us](https://growthbasket.online/aboutus) — Agency background and approach.
+- [Services Directory](https://growthbasket.online/services) — Overview of available services.
+- [Pricing and Engagements](https://growthbasket.online/pricing) — Pricing and project engagement information.
+- [Insights and Strategy Blog](https://growthbasket.online/blog) — Articles about websites, advertising, marketing, and digital growth.
+- [Contact and Project Brief](https://growthbasket.online/contactus) — Contact and project enquiry information.
 
 ## Services
-- High-Converting Websites (custom responsive web development, conversion-first hierarchy, fast architecture): https://growthbasket.online/services/high-converting-websites
-- Meta Ads Campaigns (audience targeting, ad creative direction, pixel tracking, ongoing CPC/lead optimisation): https://growthbasket.online/services/meta-ads
-- SEO & Search Visibility (technical SEO, structured data, search-intent structure, AEO & GEO foundations): https://growthbasket.online/services/seo-visibility
-- UI/UX Design (interface architecture, typography hierarchy, responsive layouts, enquiry flow design): https://growthbasket.online/services/ui-ux-design
-- Conversion Optimisation (funnel alignment, trust signals, friction reduction from ad click to enquiry): https://growthbasket.online/services/conversion-optimisation
 
-## Interactive Diagnostics & Explainers
-- AI Search Visibility (AI Search, Answer Engine Optimization / AEO, Generative Engine Optimization / GEO): https://growthbasket.online/ai-search-visibility
-- Why Meta Ads (funnel efficiency & wasted-spend audit): https://growthbasket.online/why-meta-ads
-- Why a Website (modern vs outdated trust & visibility audit): https://growthbasket.online/why-website
+### High-Converting Website Development
 
-## Verified Reported Meta Ads Track Record
-- Active Accounts Managed: 2 active clients
-- Ad Spend Managed: Above ₹3,00,000 (₹3L+)
-- Leads Generated: 44,000+ qualified leads
-- Revenue & Efficiency: Reported client revenue growth of 35–38% alongside lowered cost per click (CPC)
+Custom responsive websites designed around business objectives, clear information hierarchy, user experience, performance, and conversion-focused enquiry journeys.
 
-## Insights & Articles
-- Your Ads Get Clicks. But Are They Getting Customers?: https://growthbasket.online/blog/01
-- What Should Someone Understand in the First 10 Seconds?: https://growthbasket.online/blog/02
-- Why Your Website Is Part of Your First Impression: https://growthbasket.online/blog/03
-- More Traffic Isn't Always the Answer: https://growthbasket.online/blog/04
-- Your Competitors Aren't Always Better. They're Easier to Find.: https://growthbasket.online/blog/05
-- The Digital Journey Between Seeing You and Contacting You: https://growthbasket.online/blog/06
+https://growthbasket.online/services/high-converting-websites
+
+### Meta Ads Campaign Management
+
+Paid advertising campaigns focused on audience targeting, creative direction, campaign tracking, lead generation, and ongoing CPC and lead-cost optimisation.
+
+https://growthbasket.online/services/meta-ads
+
+### SEO and Search Visibility
+
+Technical SEO, structured data, search-intent-focused website architecture, Answer Engine Optimisation (AEO), and Generative Engine Optimisation (GEO) foundations.
+
+https://growthbasket.online/services/seo-visibility
+
+### UI/UX Design
+
+Interface architecture, typography systems, responsive layouts, usability, and enquiry-flow design.
+
+https://growthbasket.online/services/ui-ux-design
+
+### Conversion Rate Optimisation
+
+Funnel alignment, trust signals, friction reduction, and improvements to the journey from advertising click to customer enquiry.
+
+https://growthbasket.online/services/conversion-optimisation
+
+## Interactive Diagnostics and Explainers
+
+- [AI Search Visibility](https://growthbasket.online/ai-search-visibility) — Explains AI search visibility, AEO, and GEO.
+- [Why Meta Ads](https://growthbasket.online/why-meta-ads) — Explores advertising funnel efficiency and wasted ad spend.
+- [Why a Website](https://growthbasket.online/why-website) — Explores how website quality affects business credibility and online visibility.
+
+## Reported Meta Ads Experience
+
+GrowthBasket reports the following Meta Ads campaign-management results:
+
+- **Active accounts managed:** 2 active clients.
+- **Ad spend managed:** More than ₹3,00,000.
+- **Leads generated:** 44,000+ reported leads.
+- **Reported revenue growth:** 35–38% for clients.
+- **Campaign efficiency:** Reported reductions in cost per click (CPC).
+
+These are agency-reported performance figures, not independently audited guarantees or promises of future results.
+
+## Insights and Articles
+
+- [Your Ads Get Clicks. But Are They Getting Customers?](https://growthbasket.online/blog/01)
+- [What Should Someone Understand in the First 10 Seconds?](https://growthbasket.online/blog/02)
+- [Why Your Website Is Part of Your First Impression](https://growthbasket.online/blog/03)
+- [More Traffic Isn't Always the Answer](https://growthbasket.online/blog/04)
+- [Your Competitors Aren't Always Better. They're Easier to Find.](https://growthbasket.online/blog/05)
+- [The Digital Journey Between Seeing You and Contacting You](https://growthbasket.online/blog/06)
+
+## Main Areas of Expertise
+
+- Custom website development
+- Responsive web design
+- Meta Ads and paid social advertising
+- Lead generation
+- UI/UX design
+- Conversion rate optimisation
+- Technical SEO
+- Structured data and search visibility
+- Answer Engine Optimisation (AEO)
+- Generative Engine Optimisation (GEO)
+- AI search visibility
+
+## Contact and Official Profiles
+
+- Website: https://growthbasket.online/
+- Email: david.bkbiet2025@gmail.com
+- WhatsApp: https://wa.me/917976853420
+- Instagram: https://www.instagram.com/growthbasket.in/
+
+For current service details, project information, and official business updates, refer to the relevant pages on the canonical GrowthBasket website.
